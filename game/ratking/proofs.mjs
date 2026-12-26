@@ -1,3 +1,4 @@
+import {possible,split} from './inquest.mjs'
 const enter=['go:green','go:woods','go:fen','go:under','go:bone','go:ratkingJaw','ratking:join']
 const act=s=>s.split(' ').map(v=>'ratking:'+v)
 const little=s=>s.split(' ').map(v=>'rat:'+v)
@@ -6,6 +7,24 @@ const roads=path=>path.map(v=>'go:'+v)
 const house=act('cases case0 open act0 actX actX actX actX actX')
 const breath=act('cases case0 open act0 act0 actX act0')
 const tall=act('cases case1 open act0 act0 act0 act0 act0 act1')
+// Name the pair from public answers alone. Never peek at the envelope.
+function inquiry(c){
+  const h=c.f.hearing,p=possible(h)
+  if(p.length===1)return h.notes?'ratking:withdraw':'ratking:notes'
+  const options=[]
+  for(const w of h.w<0?h.order:[h.w])for(let q=0;q<10;q++){
+    const yes=split(h,w,q,p)
+    if(yes&&yes<p.length)options.push([w,q,Math.abs(p.length-2*yes)+(h.log.some(a=>a.w===w)?3:0)])
+  }
+  const [w,q]=options.sort((a,b)=>a[2]-b[2])[0]
+  return 'ratking:'+(h.w<0?'call'+w:'question'+q)
+}
+const accuse=choice=>[act('trial convene'),Array(16).fill(inquiry),
+  'ratking:charge',...[10,1].map(div=>c=>{
+    const pool=possible(c.f.hearing)
+    if(pool.length!==1)throw Error('Testimony still ambiguous')
+    return 'ratking:point'+Math.floor(pool[0]/div)%10
+  }),'ratking:finding'+choice]
 const voyage=route=>act('sail1 '+route+' return tow')
 const wick=[enter,breath,breath,house,tall,act('well'),
   voyage('to1 load to4 land'),voyage('to2 hold hold load to4 land'),act('speak ask03 say well'),
@@ -13,6 +32,9 @@ const wick=[enter,breath,breath,house,tall,act('well'),
   voyage('to2 to4 to7 to7 build load to4 land'),voyage('to1 axe to3 load to4 land'),act('speak ask15 say well'),
 ]
 export const tests=[
+  {name:'The clerk’s closed envelope',steps:[enter,act('cases case0 open act1 act0 act0 act0 table eat0 back'),house,tall,
+    accuse(1),accuse(0),accuse(0),act('cases case2 open actX holiday')],
+    check:c=>c.has('ratkingLead')&&c.done('ratking:inquest2')&&c.f.run.seat[1]===0},
   {name:'Chop goes to Lorn, Lint comes home',steps:[enter,act('cases case0 open act1 act0 act0 act0 table eat0 back'),roads(outward),
     little('choose ward0 rise duet duetOn faces mask0 back choose ward0 duetmask cw cw cw ccw ccw ccw rise'),
     roads([...outward.slice(0,-1).reverse(),'ratkingJaw']),act('seat puppet puppet0 cases case0 open trick act0')],

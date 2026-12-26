@@ -6,6 +6,8 @@ From Saint Orra’s Keep, go to the Glass Marches and enter **The burnisher’s 
 
 **Let a year pass** takes four hours outside. Nothing grows while you’re away. The map previews each pane’s light and family count now and after a year. A tick means the land gets what it needs. You can start by letting a year pass twice on the original map.
 
+Use **Find a landscape** to browse sources, crops, gifts and growing conditions. A star marks a landscape you’ve seen in flower. Choose a collected plate there to compare all its possible positions.
+
 - Gold travels right from A2. Blue travels down from B1. A plain pane lets both through. A rising mirror turns rightward light up and downward light left. A falling mirror turns rightward light down and downward light right. Forks also let the beam travel straight.
 - Choose a pane to change its mirror, put down another landscape, swap two landscapes, ferry a family or name a settlement. Editing costs no time. A family stays in its pane when you move the land underneath it. Neighbours share a side.
 - On fertile land with at least one family, a new family arrives each year. At three families, the new arrival follows the light to the nearest fertile opening. They can change beams at a crossing. One family leaves by the same route from each pane with unsuitable light. Darkness always lets families stay.
@@ -37,7 +39,7 @@ At [Veil House](mirror.md) your towns can ferry a penny and shelter a horse on t
 
 ### The press
 
-To win the cutter whistle, dock with three prizes in one trip. It opens all town roads. Do this **before** making separate rescues.
+To win the cutter whistle, dock with three prizes in one trip. It opens all town roads. You can do this on the original rescue or in the play after the hearing.
 
 One route starts after two plain years. Set rising mirrors at A2, A1 and B3. Bring one wood. Dive with Linnet, row to C2 and C1, signal Nall, turn A2 plain for free, row to B1 and A1, lift the nursery and feed the stove. Row to A2 then A3. Pull up the band and row straight back through A2 to B2. Dock.
 
@@ -48,6 +50,12 @@ After all four rescues, depose Nall. The permanent ruling lets you copy equipped
 - Nall copies two pieces, at most one point per trait on each.
 - Ida copies one piece, at most three points per trait.
 - The families copy two pieces at two points per trait. Hear their petition and end a year with a whirlpool before deciding. Their copies work while you have at least one town.
+
+### The play
+
+After the ruling, stage the rescue on the water. You have six extra beats and one trip. Start with four towns from the previous year for five berths. Bringing home all four prizes in one trip unlocks a third fork.
+
+Try the same three rising mirrors and wood as for the whistle. Start with the route to the die, then go straight from C2 to C1 for Nall. Continue the whistle route from there.
 
 ### Gown
 

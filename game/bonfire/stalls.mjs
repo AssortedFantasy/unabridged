@@ -1,6 +1,7 @@
 // Pair is destination then source. Table serves as menu, caller and action
 // definitions. One bodily quality in each row. Retuning never consumes goods.
 import {across,cancel,hot,lead,places,tastes} from './body.mjs'
+import {begin} from './other.mjs'
 export const parts=[
   ['sound','ear','Speech +2, spirit +1',{speech:2,spirit:1},
    'The clapper goes through us from back to front. The jawbone opens. Out comes a little note clear enough to split a plum. The fruit sellers put away their stock.'],
@@ -91,6 +92,7 @@ function one(key){return c=>c.f[key]?'Done this festival.':''}
 function waiting(key,hint){return c=>!c.f[key]?hint:''}
 export const stalls={
   ...rites,
+  '34':['Look under the bed','Bring fire to the Bed. Somebody there is wearing your face.',begin,c=>c.f.other?'You have made your arrangements.':''],
   '07':['Cast a bridle bell','Needs the Pyre inside the horse. Keep a bell to ring anywhere in the village.',found,one('cast'),hot],
   '06':['Baptise the steeple','Bring down rain trapped in the bronze. Take a raincloth.',
     c=>unlock(c,'rain','From the four high windows we pour the rain that never fell the year of the drought. The old ones come out with soap and strip to the waist in the road.','bonfireCape'),one('rain')],
@@ -185,17 +187,18 @@ export function offer(c,add){
     if(!stalls[pair])return
     const [label,hint,act,lock,test,input,cost]=stalls[pair]
     const via=pair==='52'?hot(p)?' · public table':' · two shops':''
-    add(proxy?'chime':'taste',label+via+(proxy?' · ring your bell':''),{
+    add(proxy||'taste',label+via+(proxy==='chime'?' · ring your bell':proxy?' · wear your face':''),{
       group:'Through the cloth',hours:pair==='76'||pair==='35'?2:1,hint,input,cost,
       disabled:lock?.(c)||(test&&!test(p)?'Put the Pyre between the ends.':'')
     },answer=>{
       cancel(f)
-      if(proxy)c.log('A handful of bronze takes the place of the tower.')
+      if(proxy)c.log(proxy==='chime'?'A handful of bronze takes the place of the tower.':'You put on the face that sleeps.')
       act(c,answer)
     })
   }
   present(across(p),false)
-  if(p.at(-1)!=='0'&&(c.wears('bonfireBit')||c.state.gear?.charm==='fireBell'))present(p[0]+'0',true)
+  if(p.at(-1)!=='0'&&(c.wears('bonfireBit')||c.state.gear?.charm==='fireBell'))present(p[0]+'0','chime')
+  if(p.at(-1)!=='3'&&c.wears('bonfireFace'))present(p[0]+'3','doze')
 }
 export function kitchen(c,add){
   if(c.f.table==='common')add('dinner','Serve at the long table',{hours:2,hint:'Eat your fill and take two herbs and a loaf.'},()=>{

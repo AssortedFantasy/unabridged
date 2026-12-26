@@ -181,7 +181,7 @@ export function officeScene(c){
   if(f.penny)return stampScene(c)
   const m=makeup(c)
   return 'Accounts   '+Object.entries(writs).map(([id,w])=>w.name+(f.ledgers[id]?' ✓':'')).join(' · ')+
-    '\nYou have '+m.hours+' payments · '+m.hides+' hides · '+m.edges+' edge rolls'+(m.chime?' · a bell':'')+(m.stamps>=3?' · handglass passage':'')+(m.doubles?' · '+m.doubles+' extra prints':'')+
+    '\nPayments '+m.hours+' · hides '+m.hides+' · edge rolls '+m.edges+(m.chime?' · a bell':'')+(m.stamps>=3?' · handglass passage':'')+(m.doubles?' · extra prints '+m.doubles:'')+
     '\n\n'+(f.pennyTab?'Set off from Viol or any friend who’s made a private promise. Your first mark must be '+people[writs[f.pennyTab].trail[0]]+'.':
     Object.keys(f.ledgers).length===3?'The court has all three accounts. The stable lies under the Antler Stair.':
     'Follow a penny through the pockets of the hunt. Each day is a memory. You can try again as often as you like. Finish any two accounts to open the stable under the Antler Stair.')+
@@ -194,7 +194,7 @@ export function officeActions(c,add){
     for(const i of new Set([0,...f.aliases]))add('purse'+i,'Start in '+people[i]+'’s purse',{hint:'The red penny starts with '+people[ring(i,3)]+'.'},()=>begin(c,f.pennyTab,i))
     add('cancelWrit','Put the account back',{hours:0},()=>{f.pennyTab=''})
   }else{
-    for(const [id,w] of Object.entries(writs))if(!f.ledgers[id])add('writ'+id,w.name,{hours:0,hint:w.brief+' '+w.trail.map(i=>people[i]).join(' → ')},()=>{
+    for(const [id,w] of Object.entries(writs))if(!f.ledgers[id])add('writ'+id,w.name,{hours:f.aliases.some(i=>i!==0)?0:1,hint:w.brief+' '+w.trail.map(i=>people[i]).join(' → ')},()=>{
       if(f.aliases.some(i=>i!==0))f.pennyTab=id
       else begin(c,id)
     })

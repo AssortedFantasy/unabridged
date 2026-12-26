@@ -79,10 +79,10 @@ export const crews=[
   ['dolly','Dolly Rusk','Rim changes shift attack odds by 27 points instead of 18.'],
   ['bell','Long Bell','Two notches of free acceleration instead of one.'],
   ['tin','Vern','One extra roll on the whistle. Replace a play’s two referee calls once per shift.'],
-  ['pin','The Pinheads','A second pair of hands. Follow the Lorn rail and take one free rim adjustment each play.']
+  ['pin','The Pinheads','A second pair of hands. Trim the rim for free on any rail.']
 ]
 export const how=[
-  'You move the chimney under two full teams. They commit to their plays before your pull. The five forecasts show what will actually happen at each speed. The percentage is the chance before the referee made the call. A wrap can foul first.',
+  'You move the chimney under two full teams. They commit to their plays before your pull. The forecasts show what will actually happen at each speed. The percentage is the chance before the referee made the call. A wrap can foul first.',
   'Each order gives your new velocity. From 8 go up to 1. Brake to stay put. A crossing moves you to its other end on landing. A brake post sets your next speed to zero. Only the final post counts for work.',
   'Change one notch for free. Each further notch costs one steam immediately. Braking is always free and gains two. Holding a nonzero speed, landing on a steam post or catching a goal each restores one. Capacity six.',
   'Trim the rim before the pull to change the current attack odds by 18 points either way, including passes and runs. Costs one steam on release. The lever returns to level after each play.',

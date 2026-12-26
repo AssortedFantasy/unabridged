@@ -1,5 +1,26 @@
 import {foe as e} from './flight.mjs'
 export const charts={
+  rookery:{
+    name:'The rookery at Needle Fleet',limit:9,hp:8,gates:['A5','C3','E5'],star:'D2',
+    enemy:[e('tower','C5',4,1),e('owl','E3 A3',2,2)],
+    intro:'In a ships’ graveyard on the edge of the sky the last brood of white gryphons is being sold by the pound. Hold the three cranes to lower the cages.',
+    tip:'Park the cub at C3. Land a rider there, call the cub to follow, leap away and tell the cub to stay.',
+    end:'The cranes drop their slings. Most of the buyers run. One goes down on his knees and stays there weeping as a dozen pairs of wings unfold. “I thought you’d be no bigger than a hawk.” He opens his hands to show you the little leather jesses he has made.'
+  },
+  jesses:{
+    name:'Black leather',limit:10,hp:8,cut:['A3','C4','E2'],star:'B5',
+    enemy:[e('tower','C3',4,1),e('hawk','B2 D3 B4 A2',5,0,'The Egg Baron')],
+    intro:'The man who took the eggs wears a fortune in white feathers. One black leash runs from the rings of his left hand to every rookery in Burel. Slice through all three.',
+    tip:'The cub stretches a second line to the moving rider with the spinning trick. Try it on an edge of the board.',
+    end:'They take the feathers off him one by one. There is almost nothing underneath. Six tiny gold rings and the rough clay shape of a man. An old receipt, made out to the royal household.'
+  },
+  whitewing:{
+    name:'The wild reunion',limit:12,hp:9,gates:['A4','D2','D5'],rescue:['E3','B4'],star:'C3',
+    enemy:[e('sun','A3 B2 C1 D2 E3 D4 C5 B4',5),e('tower','C3',4),e('hawk','E5',3,1)],
+    intro:'On a narrow ledge something vast and white has been sitting for seven years. Bring her the last of her eggs. Hold the three cliffs until she can stand.',
+    tip:'A cub trained to draw fire silences any gun that could hit it. Leave it in the path of the sun.',
+    end:'The egg is empty. The old gryphon turns it over in her paws until she finds the little chipped toothmark in the shell. She lifts her head. From everywhere in the sky her children are coming home.'
+  },
   tree:{
     name:'The empty throne',limit:12,hp:10,cut:['B3','D3'],gates:['A3','E3'],
     enemy:[e('sun','C3',7,0,'The Regalia'),e('owl','B4 D4 D2 B2',3,1),e('hawk','D4 D2 B2 B4',2,2)],

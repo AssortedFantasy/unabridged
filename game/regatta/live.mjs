@@ -20,15 +20,15 @@ export function liveScene(f){
   const goalLine=p.score.join('–')+' vs '+sides[i].name+' · beat '+(p.beat+1)+'/'+(i?12:8)
   return goalLine+' · ball with '+who(p)+(p.spent[0]>=0?' · '+ids[p.spent[0]]+' resting':'')+'\n'+chart(p)+'\n'+call(p,opposing(f))+'\n'+(i===0?'Numbers are yours. End each beat with the ball in B5 to score. Bump to swap and take the ball.':'You move first. Choices show the ball after their reply and the current.')
 }
-export function startGame(c,i){
+export function startGame(c,i,field=sides[i].pitch){
   const f=c.f,s=sides[i]
   const rematch=i&&f.won.includes(i)
   const k=rematch?c.rand(3):0
   const away=[...s.boats.slice(k),...s.boats.slice(0,k)]
-  const p=kick(s.pitch,[...f.line,...away],s.first,rematch?c.rand(waters[s.pitch].tide.length):0)
+  const p=kick(field,[...f.line,...away],s.first,rematch?c.rand(waters[field].tide.length):0)
   if(i===0)p.spots=[9,7,5,11,13,3] // Short throw-in. Show a three-stroke finish.
   f.match={i,p,tape:[],ask:false}
-  c.log((rematch?'They’ve put out a new order of boats.':s.intro)+' '+names(away)+'.'+(i===0?' Hen points. “Get number 1 across to B4 first. Then pass up.”':''))
+  c.log((field!==s.pitch?'The little stand has sent for '+s.name+' at '+waters[field].name+'.':rematch?'They’ve put out a new order of boats.':s.intro)+' '+names(away)+'.'+(i===0?' Hen points. “Get number 1 across to B4 first. Then pass up.”':''))
 }
 export function playText(p,m,r,result){
   const {q,reply,ring,finish}=result
@@ -61,7 +61,7 @@ function settle(c){
   c.give('coin',pay)
   c.xp(i===0?'heart':s.style==='bash'?'blade':'guile',first?2:1)
   c.log(score+'. '+s.win+' Your share is '+pay+' coin.')
-  if(i)f.last={i,tape,boats:p.boats,offset:p.offset}
+  if(i)f.last={i,tape,boats:p.boats,offset:p.offset,field:p.field}
   if(i&&!c.done('regatta:strip')){
     c.mark('strip','Earned a strip at Nine Nails')
     c.give('regattaStrip')
@@ -80,7 +80,7 @@ export function whistle(p,m,r,result){
 }
 export function coaching(c){
   const p=c.f.match.p
-  c.log(rules+'\n\n'+[...new Set(p.boats)].map(h=>hulls[h].join(' · ')).join('\n'))
+  c.log(rules+'\n\n'+names(p.boats.slice(3))+'.\n'+[...new Set(p.boats)].map(h=>hulls[h].join(' · ')).join('\n'))
 }
 export function live(c,add){
   const f=c.f,g=f.match,p=g.p,r=opposing(f),group='Touchline'

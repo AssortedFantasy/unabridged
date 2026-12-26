@@ -11,7 +11,7 @@ const links=dreams.map(d=>d.ways.split(' ').map(s=>{
   const [ends,raw]=s.split(':')
   return {a:+ends[0],b:+ends[1],g:raw?raw.split('+'):[]}
 }))
-const route=(w,d,path)=>path.map(i=>d.rooms[i]).join(' → ')
+const route=(d,path)=>path.map(i=>d.rooms[i]).join(' → ')
 const where=(path,t)=>path[Math.min(t,path.length-1)]
 const done=w=>w.path.at(-1)===0&&w.path.includes(1)
 const time=w=>w.path.length-1
@@ -37,7 +37,7 @@ function introduction(c,w,d){
   const f=c.f,i=w.i
   const first=f.houses[i]?.files[0]
   if(i===6){
-    const row=c.state.flags.cradle
+    const row=c.state.flags.cradle||{boy:'The younger child',call:'there'}
     return d.start+' '+row.boy+' has brought a candle. Nel is trying to put a name to the shape in the bed. “Is it you, '+row.call+'?”'
   }
   if(i===5)return d.start+(f.pact?' Under the terms of your charter he should have had a relief a long time ago.':f.saturday.taken?' He has crossed the second Saturday out of his diary.':'')
@@ -49,6 +49,12 @@ function map(w,d){
     return d.rooms[a]+' ↔ '+d.rooms[b]+(g.length?' · '+when:'')
   }).join('\n')
 }
+export function nightNote(f){
+  const w=f.night.walk
+  if(!w)return ''
+  const d=dreams[w.i]
+  return 'Night nursery · '+d.title+' · '+d.rooms[w.path.at(-1)]+' · Beat '+time(w)+'/'+w.limit+'. '
+}
 export function nightScene(c){
   const f=c.f,n=f.night,w=n.walk
   if(!w)return [
@@ -59,13 +65,13 @@ export function nightScene(c){
   ].filter(Boolean).join('\n\n')
   const d=dreams[w.i],t=time(w),here=w.path.at(-1),first=!t&&!w.echoes.length&&w.pin<0
   const out=[d.title+' · '+d.rooms[here]+' · Beat '+t+'/'+w.limit+' · Echoes '+w.echoes.length+'/'+w.slots]
-  if(w.show)return out.concat([map(w,d),'Conditions use echo positions on arrival. Wait is one beat. Recorded walks always replay, then stop on their last step.',...w.echoes.map((p,j)=>'Echo '+(j+1)+' · '+route(w,d,p)),'You · '+route(w,d,w.path)]).join('\n\n')
+  if(w.show)return out.concat([map(w,d),'Conditions use echo positions on arrival. Wait is one beat. Recorded walks always replay, then stop on their last step.',...w.echoes.map((p,j)=>'Echo '+(j+1)+' · '+route(d,p)),'You · '+route(d,w.path)]).join('\n\n')
   if(first)out.push(introduction(c,w,d))
   if(done(w))out.push(d.ask)
   else out.push((w.path.includes(1)?'Bring the hour back to '+d.rooms[0]+'.':'Reach '+d.rooms[1]+' for '+d.hour+', then return to '+d.rooms[0]+'.')+' '+(w.path.includes(2)?'Carrying '+d.relic+'.':'Optional · '+d.relic+' in '+d.rooms[2]+'.'))
   if(first)out.push('Walk to a switch, then record your steps. You’ll start over with an echo repeating them. It stays where it ends. Doors look for echoes on the beat you enter. You can wait, undo and rehearse freely.')
   if(w.echoes.length||w.pin>=0)out.push(w.echoes.map((p,j)=>'Echo '+(j+1)+' · '+d.rooms[where(p,t)]+' → '+d.rooms[where(p,t+1)]).concat(w.pin>=0?['Helper holding '+d.rooms[w.pin]]:[]).join('\n'))
-  if(t&&!done(w))out.push('You · '+route(w,d,w.path))
+  if(t&&!done(w))out.push('You · '+route(d,w.path))
   return out.join('\n\n')
 }
 function finish(c,w,d,k){

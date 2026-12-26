@@ -26,6 +26,20 @@ With Mrs Hay from the Magpie, or after beating your model in the fly room, **Cou
 
 Finish a beat with the ball on a numbered boat at the next address to make a delivery. There’s no need to keep it there. Ordinary goals send the boats back to the start after the delivery counts. Make every delivery within sixteen beats before the other side scores twice. Clear three rounds or bring the playhouse rudder to open the last two and row all three boats in parallel.
 
+### Players’ division
+
+After a senior win you can coach a four-match season. A captain plays four beats automatically. Each calls the strokes differently. Nobody can captain twice in a match. The bench has its own lineup, taken from your first team when you start the season. You can pause between calls and go to the changing room to recruit more people.
+
+You start with four club pennies. Changes before the gate are free. Later changes cost one penny apiece unless the children help or the school is open. Position and rest stay with the shirt.
+
+| Gate | Effect |
+| --- | --- |
+| Children | Two signatures and free changes this match |
+| Upstairs windows | Three pennies |
+| Return game | One penny plus six for a draw |
+
+Each goal you score adds a signature. Each win earns three points and each draw one. The season pays four coin plus one per point. You can play another season straight away. Unspent pennies and signatures don’t carry over.
+
 ## Connections
 
 Olive can play if you arrange cover. It's quicker with Heart 3, a [Warden’s compass](angle.md) or the naval inquest on [the Pear Sea](sail.md). Equip the rowing strip from your first senior win to take a short reach aboard the Magpie.
@@ -45,3 +59,10 @@ Run the model after each of these sequences. The cup opens the last roll.
 1. Pass 3 to 2, move 1 right, pass 2 to 1, move 1 up two.
 2. Move 2 up-right, 3 down, 2 up, 3 up, 2 down.
 3. Move 2 down, 1 down, 2 left, 3 right and 1 right. Move 2 right for the red audience or 3 left for the green one. Show both versions for Hen’s puppet.
+
+### The baths
+
+- Seven points win the water board whistle.
+- Fifteen pennies repair the boiler for free full healing in one hour. Selling all four upstairs windows works if you only substitute before the gate.
+- Eight signatures build the little stand. Invite any senior team you’ve beaten to any pitch.
+- Give all six people a turn as captain within one season for free substitutions in every future season. Recruit Olive, Matel and Cask, then swap the entire starting lineup between games.

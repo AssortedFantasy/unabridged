@@ -61,7 +61,10 @@ function finish(c){
   c.xp('heart',2);c.give('coin',4+p.limit)
   if(id==='lamps'){
     c.give('roadBlueComb')
-    if(!p.trace.some(t=>t.pos[2]===1))c.log('Soap comes off duty without a trace of soot on her nose. The doctor gives you an extra measure of herbs.'),c.give('herb',3)
+    if(p.pos[2]!==1&&!p.trace.some(t=>t.pos[2]===1)){
+      c.log('Soap comes off duty without a trace of soot on her nose. The doctor gives you an extra measure of herbs.')
+      c.give('herb',3)
+    }
   }
   if(id==='lake')c.give('roadSash')
   if(id==='moulting')c.give('roadComb')

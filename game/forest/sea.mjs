@@ -1,12 +1,14 @@
 // The zero and tenth moorings are air. Cargo always has a physical mooring
 // even on the towline. Cutting loose or leaving a dive preserves every haul.
 import {river,amounts} from './river.mjs'
+import {hatch} from './brood.mjs'
 
 export const seaPlaces={
   forestSea:{name:'The Roof Sea',links:[],desc:'A sea caught fast under a second layer of leaves. The light comes through it in long green bars.'},
   forestSun:{name:'The sunny side of the rain',links:[],desc:'Sun on bare toes. A man in a broad straw hat pulls you out onto a spot of dry ground about the size of a saddle. There is a town in every direction, on just such spots of ground, and between the houses the soft yellow sails of market boats.'}
 }
 export const gear={
+  forestLaunch:{name:'Prince’s coracle',desc:'A tiny round boat. The seat is a foot too high, so your legs dangle.',tags:'boat wood',slot:'mount',traits:{speed:2,sail:2,haul:1},value:24},
   forestPith:{name:'Balloon pith',desc:'Wood from a tree that holds up a sea. Plant it under water to grow a breathing tree, or bring it to a field margin.',tags:'seed wood fiber',value:5},
   forestSextant:{name:'Two-sided sextant',desc:'Read the sun above or below you. On the wrong shore it shows the time in your old home.',tags:'brass tool instrument',slot:'offhand',traits:{sail:2,focus:2,sight:1},value:25},
   forestVest:{name:'A waistcoat of living wood',desc:'There are leaves coming out of the buttonholes. The coat grows to fit its wearer.',tags:'wood garment',slot:'body',traits:{rain:2,vigor:5,guard:1},value:25},
@@ -124,6 +126,7 @@ function tow(c,add){
 }
 function deep(c,add){
   const f=c.f,d=f.diving,i=d.at,group=n[i]
+  if(i===4)hatch(c,add)
   if(i===5&&!f.organ){
     add('stops','Play the snail song',{group,disabled:f.choir?'':'Sound all five river beds first.',hint:'Hire the slide crabs to move heavy wreckage.'},()=>{
       f.organ=true

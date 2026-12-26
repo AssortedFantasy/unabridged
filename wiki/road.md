@@ -50,6 +50,8 @@ After the lesson the live post uses a separate set of positions and wind. **Open
 
 Visit [Inn of the Long Drop](caravanserai.md) for a Blue Pans bird ring at Black Fig. It opens a direct wire between Penny Fold and the Pans. Pepper’s pack saddle takes the place of a wind pad. A winter home at Blue Mouth opens the animal road between the Pans and Tin Beach.
 
+Serve five passengers from different towns or finish the desert watch for a quicker way to shift stations on the Salt Sound. Take Hurdle round the lake to shorten the animal road. Join the moving school there to rotate three horses in a single live signal. These calls can also go on your string of orders.
+
 A Ford fan and ten imports increase caravanserai income in [The Tower of Babel](tower.md). A freight service there links the desert to Penny Fold. Oto's story and the succession affect the herders in [The House in the Grass](nomad.md).
 
 After opening [The Twelve Yards](exchange.md), visit the carriers’ yard in any horse town. Break a freight lot into a bag item or pay a penny to seal one item into a lot. A Freight cart adds two slots. Equipping speed gear saves up to two hours per crossing.
@@ -61,6 +63,8 @@ A through bill costs a two-coin bond. Check the route before signing. Bring an i
 ### Watches
 
 For the lesson, exchange Fold with Longhair, Fold with Kilns, then Longhair with Cup. For the longer watches, use the table below. F is Fold, K Kilns, P Pans, L Longhair and C Cup. A plus joins two roads on one beat.
+
+On a fresh live board, book all five passengers. Ring FK, then KC+PL, then FL+PC. Collect all five fares immediately for 40 coins and the Six-strand plait.
 
 | Watch | Signals in order |
 | --- | --- |

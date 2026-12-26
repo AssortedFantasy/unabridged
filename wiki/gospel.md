@@ -63,3 +63,5 @@ Pass to the right in these orders for the four gifts.
 | Bet, Letty, Sweeting, Letty, Sweeting | Sweeting gives everything. The last fish knife gives Craft 2 and Focus 2. |
 | Bet, Letty, Sweeting, Letty, You | You take the fish’s place. A mile of skin gives Vigor 10 and Rain 3. |
 | Letty, Sweeting | You both fast. The bell for two gives Spirit 3 and Speed 2. |
+
+After writing the chapter and rescuing all five passengers, invite Bet aboard on the Broad Lip. In one voyage visit 7, 4 and 1 in order before landing at 0. Other stops can come between them. This brings home the next day’s paper, which gives Sight 2 and Luck 2.

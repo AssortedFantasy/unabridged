@@ -30,6 +30,16 @@ Each move takes one meeting. You follow the person you take a nail from, give on
 
 Every pair has its own testimony. Undoing a move or throwing out a draft keeps what you heard. Filing replaces the old terms. You can hold a new fitting the next day. It starts with the Bank’s original offer.
 
+### Walk the harbour floor
+
+File any contract to start diving. You’re the left boot, Rill the right. Columns run A–E, rows 1–5. Swing the moving boot to any neighbour of the other boot, including diagonals. Shifting weight spends a step in place. After each step you move the other boot.
+
+In currents, every third step pushes both boots sideways unless either touches a grate. The pattern repeats. Holes are impassable. Reach each pair of prints with the matching feet **after** the drift. The action previews show both final positions.
+
+Val holding Step adds two steps. With Halt he adds one. Rill with Step or the Spurs from the sea bed let you change the moving foot once for free. Io with Halt, a rope or the Sisters’ chain allow one anchor against the current. Undo any step before the last, or pause at the diving bell.
+
+Finish four jobs to unlock salvage. Walk over brass studs with either foot after drifting for 2 coin each on top of 3 coin and ore. Four or more add a gem. You also get your contract’s share.
+
 ## Sleepers
 
 The house rolls one line at a time, wrapping around at the edges. Sleepers ride with the line. Then everyone turns according to the board beneath their feet and steps once. **F** keeps the current heading, **L** turns left, **R** turns right and **U** turns about. The signs travel with the boards. The numbered stops stay still.
@@ -56,6 +66,17 @@ Take a successful double act back to the museum’s night desk to earn a second 
 - Go to 8 and take the rug to 6 to catch the cake trolley. Now you have enough weight for the bell in 5. At 3, call the inspector with the bell before copying the glass. Cover the change with the veil if needed.
 - All eight pieces earn the Gangway hinge. Equip it on your back for haul and guile.
 - For the Spurs from the sea bed, lift Step from Flint, ride with Flint, plant Step on Rill, ride with Rill twice and sign Halt over to him. Leave Pay with Val. File the contract. You can now enter in 1, take a free change of shape each trip and receive 3 extra coin per successful landing.
+
+### Diving routes
+
+Choose the named square before any drift. In the third job the current lets the boots take turns stepping into D4.
+
+1. C4 C3 B3
+2. C4 C3 D2 C2
+3. C4 C3 D4 C3 B3 A2 B2 C3 D4 D4 E4
+4. C4 B3 A3 B2 C1 D1 D2 C3 C4 B4
+
+Freeing the church on the third job or hearing every pair at the fitting lets you alter one nail after a hearing. The fourth job earns the Walking primrose.
 
 ### Dream routes
 

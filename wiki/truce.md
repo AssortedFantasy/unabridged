@@ -4,7 +4,7 @@ From Brackenford Green cross the Red Cantons to the Sorrel Sea. Go to **The Whit
 
 ## Drawing the map
 
-Every edit is provisional until you seal. The numbers preview each delegation’s vote. Two votes at seven can impose a settlement on the third, but only signatories will take the field. A landless power has a veto over its own signature until you help its envoy.
+Every edit is provisional until you seal. Save a draft to compare another map without losing your borders, passages, marshal or personal guarantee. The numbers preview each delegation’s vote. Two votes at seven can impose a settlement on the third, but only signatories will take the field. A landless power has a veto over its own signature until you help its envoy. **Call a vote** previews your forces and supply before you commit.
 
 Each town is worth two points. Bow wants both Bit and Bell. Kite wants two separated posts. Well wants any two neighbours. Each of these objectives is worth two. Each power has one special interest worth another two, secured either by outright control or a right of passage. Foreign passage costs the host one point. The marshal gets two and leads a stronger company.
 
@@ -32,15 +32,19 @@ For three signatures without a journey, leave all towns in place. Give all three
 
 Listen to all six conversations after serving supper. Once each campaign you may then force two marches on the same beat.
 
+If two powers impose a partition, you can offer the excluded people asylum once the armies muster. The civilian train starts in one of their founding towns. Order it to remain there or move one town each beat. It gives two defence at the chosen stop. Without orders it stays in place and gives nothing.
+
 After sealing, hold eight blows out of twelve. A company can march one town each beat or rest to reset. It needs a holding or free home town nearby, or access to its special interest. One forced march per beat ignores both restrictions. A broken line lets you try again or reopen the treaty.
 
 Each company starts at one strength. Add one for two or more holdings, one for the marshal and one for fighting at its special interest with access. A town contributes one until breached. Two breaches scatter the town. Before meeting the blows you can revise everything. A beacon, a courier and a reserve can each add one per beat. A beacon needs a charter and works once per town. Each embassy gives one courier. Train a reserve for one bread.
 
-Match six attacks exactly to call Ivet by name. Beat five by excess force to claim the reins. You may always release the mare. The choice and borders are permanent after victory.
+Match six attacks exactly to call Ivet by name. Beat five by excess force to claim the reins. You may always release the mare. The choice and borders are permanent after victory. **Read the signed treaty** at the White Picket to review them.
 
 ### The fourth signature
 
 Return to the White Picket. Settle three pairs of towns. A preferred site, a preferred companion and each warrant count one point. Two points win a vote. You need four votes including every free town. Each signatory can sponsor one holding, a free home town or a town granting passage. Ivet can sponsor anyone. A full destination lets you swap two towns.
+
+If you gave asylum, settle the two founding towns of that power together for one vote point each and the Pennon of the road families. Separating them creates two protests even if both voted in favour.
 
 Opening the square of the Walking Borough makes Rye Gate available and everyone likes it. Rolling road gives both Rye settlers a carter, Hearthright packs their damaged houses and Open fair lets anyone count a friend at Rye. Making an unbroken crossing adds a carter you can assign independently. A carter adds one vote point without requiring a consulate.
 

@@ -51,7 +51,7 @@ export function pilotScene(c){
   if(!f.openAir)return ''
   const a=sky(c),b=sky(c,1)
   const forecasts=[read(a),read(b)]
-  if(c.rank('lore')+c.trait('sight')>=3)forecasts.push(read(sky(c,2)),read(sky(c,3)))
+  if(c.rank('lore')+c.trait('sight')>=3||c.done('gryphon:umbrella'))forecasts.push(read(sky(c,2)),read(sky(c,3)))
   return 'Open sky now → hourly · '+forecasts.join(' → ')+'. Ice '+f.rime+'/3.'+(f.laying?' Rescue line '+f.left+'/'+length(f)+'. Reach Belt 10 at height 4 or more.':'')+(f.chart?' Force 3 east aids ↻ and hinders ↺. West reverses that. Each rain penalty or full ice costs 1 height per moving turn. Circle to shake ice. Sail and Wild help with headwinds. In gales, moving two or more risks fabric.':'')
 }
 export function skyControls(c,add,steer){

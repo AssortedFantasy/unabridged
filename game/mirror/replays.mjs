@@ -15,6 +15,12 @@ const bedroom=duo+' invite danceFig wearHound danceVeil wearSun dancePike wearHa
 const viol=start+' duck oath enemy switch @miBank bank numbers till blameReed blameFig bribe steal walkVeiltue kissVeil @miFruit lace float call @miBar chain @miFruit vote @miStair invite danceVeil wearSun danceReed dancePike danceFig loose @miBank trystVeil @miStair law21 swords @miBank loveVeil '
 const winter='@miStair @miBar riskReed @miFruit saveFig @miStair switch '+river
 export const tests=[
+ test('Caught in the payroll, invited back by Linn',penny+' writsaddle head head head head head head drawer @miLodge sleeve @miBank mint writsaddle purse5 strike receipt',
+   c=>c.f.penny.sign.length===1&&c.f.penny.at===5&&c.f.penny.edges===2&&c.f.penny.hides===2),
+ test('One hoofprint in water',penny+bridle+purse+' drawer @miStair stable rideTuesday stride2 cutRein yard stable hoofprint',
+   c=>c.f.ride.rider==='Tuesday'&&c.f.ride.unhorse&&c.f.ride.step===0&&c.f.ride.shield===2),
+ test('A letter after the parting',bedroom+' '+river+' movecitizen switch judge @miBank mint'+bridle+purse+horse+'pleapair postscript',
+   c=>c.done('mirror:foal')&&c.done('mirror:citizen')),
  test('Gown’s post',penny+bridle+purse+horse+'pleapost yard wear:mirrorNight expressPike collectPost expressReed deliver collectPost expressPike deliver expressFig collectPost expressVeil deliver collectPost expressFig deliver freight',c=>c.has('mirrorNight')&&!c.has('mirrorGown')&&c.done('mirror:route')&&c.has('ink',2)),
  test('Both horses testify',penny+bridle+purse+horse+'pleapair',c=>c.has('mirrorSpur')&&c.has('mirrorNight')&&c.has('mirrorGown')&&c.done('mirror:appeal')),
  test('Back wages buy a mare',penny+bridle+purse+horse+'pleabuy',c=>c.has('mirrorGown')&&!c.has('mirrorNight')&&c.count('coin')===12),

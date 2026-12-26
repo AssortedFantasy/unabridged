@@ -1,6 +1,9 @@
 import {people,clubs} from './people.mjs'
 import {boards,name,rack,bulbs} from './ring.mjs'
 import {seat,beginTurn,shift} from './match.mjs'
+import {doublesScene,doublesActions,startDouble,pairs} from './double.mjs'
+import {trialScene,trialActions,openTrial} from './listening.mjs'
+import {choirScene,choirActions,finishDuet} from './choir.mjs'
 
 const prize=['mastersSpoon','mastersBoat','mastersMoth']
 // No type imports across games. A saved route takes priority over the
@@ -37,6 +40,7 @@ export function challenge(c,id,cup=false,custom=null){
   if(id>8&&!custom)m.drum=fairDrum(c)
   f.abort=false
   if(team===1)m.swaps++
+  if(c.wears('mastersFork'))m.swaps++
   if(team===2)for(const j of m.t.men.slice(0,3))m.t.w[j]=1
   beginTurn(m,p)
   f.match=m
@@ -91,6 +95,7 @@ export function finish(c,m,p,score){
   c.move(m.home);f.match=null;f.reading=false
   const points=!score||score[1]>score[0]?0:score[0]===score[1]?1:3
   c.log((score?'Amber '+score[0]+', blue '+score[1]+'. ':'You concede. ')+(points===1?'A draw. Two opposing blots of chalk meet on the rail.':points===3?p.beaten:p.won))
+  if(m.ghost){finishDuet(c,m,points);return}
   if(m.friendly){
     c.log('A house game. The scorer leaves your record alone.')
     return
@@ -98,7 +103,7 @@ export function finish(c,m,p,score){
   if(score){
     const first=!f.results[p.id][0]
     f.results[p.id][1]++;f.games++
-    f.last={opponent:p.id,score,types:m.t.types,shots:m.record}
+    f.last={opponent:p.id,score,types:m.t.types,runs:m.record.filter((x,i)=>i%2),shooters:m.shooters}
     if(points===3){
       f.results[p.id][0]++
       const money=first?5:2
@@ -182,6 +187,9 @@ export function fairScene(c){
   return (drum?'Under the Wheel · '+drum.title:'Polly’s hand drum')+'. After each reply except the last, the whole rack rides the rail. Lights and fair marks stay still. Five shifts · '+fairDrum(c).map(shift).join(' ')+'.\n\nMount a different route under the Wheel on the Sorrel Sea to change the pattern here. Beat both crew to take the pulley back.'
 }
 export function stairScene(f){
+  if(f.singing)return choirScene(f)
+  if(f.double)return doublesScene(f.double)
+  if(f.trial)return trialScene(f.trial)
   if(f.club<0)return [
     'The steps rise in three short flights to three identical doors. No subscription. Play a full game with any member for the right to wear their colours in the cup.',
     f.cup?cupText(f):'Cup · three heats, win 3 points, draw 1. Reach six for a shot at the holder. Each club gives you different help and a different trophy.',
@@ -192,6 +200,9 @@ export function stairScene(f){
 }
 export function stairActions(c,add){
   const f=c.f
+  if(f.singing)return choirActions(c,add)
+  if(f.double)return doublesActions(c,add,f.double)
+  if(f.trial)return trialActions(c,add,f.trial)
   if(f.cup&&!f.match){
     const p=people[f.cup.draw[f.cup.results.length]]
     add('fixture',(p.id===7?'Cup final':'Cup heat '+(f.cup.results.length+1))+' · '+p.name,{hint:tableDesc(p)},()=>challenge(c,p.id,true))
@@ -201,10 +212,21 @@ export function stairActions(c,add){
       add('keep','Keep my place',{hours:0},()=>{f.abort=false;c.log('Your name stays on the slate.')})
     }
   }
-  if(f.club<0)clubs.forEach((a,i)=>add('club'+i,'Visit '+a.name,{hours:0,hint:a.feat+' Win '+name(a.ball)+'.'},()=>{f.club=i;c.log('You push the door with your elbow.')}))
+  if(f.club<0)clubs.forEach((a,i)=>add('club'+i,'Visit '+a.name,{hours:0,hint:[
+    'Play two tables with one spoon.','Identify covered marbles by ear.','Play the other side of your own recorded match.'
+  ][i]+' '+a.feat+' Win '+name(a.ball)+'.'},()=>{f.club=i;c.log('You push the door with your elbow.')}))
   else{
     const i=f.club
     if(!f.match){
+      if(i===0)pairs.forEach((q,n)=>{
+        if(n&&!f.pairs.includes(0)||n===3&&!f.polly)return
+        add('pair'+n,q.title+(f.pairs.includes(n)?' · won':''),{group:'One spoon, two tables',hint:q.ask},()=>startDouble(c,n))
+      })
+      if(i===1)add('sound',f.heard>=3?'Try another covered marble':'Beat’s listening test '+(f.heard+1),{hint:'Identify a wrapped ball from its play. Three trials earn an ear trumpet.'},()=>openTrial(c))
+      if(i===2)add('echo','Sing back your last game',{hours:0,hint:'Take the opposite seats and play against a recording of yourself.',
+        disabled:!f.last?.shooters?'Finish an official game first.':''},()=>{
+        f.singing=true;c.log('Linnet has the thread ready. It’s just the colour of the light outside.')
+      })
       for(const p of people.filter(p=>p.club===i)){
         add('play'+p.id,'Play '+p.name+' · '+rank(f,p.id),{hint:tableDesc(p)},()=>challenge(c,p.id))
       }

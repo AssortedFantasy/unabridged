@@ -18,6 +18,7 @@ const circuit=[board,proof,
   run('N N'),refit,run('N N E'),strip('B1','NESSEENWWSWNNNE'),refit,
   run('S E E'),strip('D2','NWWSWSWW')]
 export const packetTests=[
+  {name:'Little launch brings a tin back',steps:[board,proof,orders('.'),run('N tender reelLaunch tenderOut')],check:c=>c.has('sailTin')&&c.f.tender.at==='E2'&&!c.f.tender.load},
   {name:'Five lines and the pilots',steps:[five,run('housepilots changeEnds')],check:c=>c.done('sail:mirren')&&c.f.p==='D4'&&c.f.tender.at==='A1'&&c.f.tender.house==='pilots'},
   {name:'Restore the undersea post',steps:[circuit,strip('play','NWWWSWNWNNSEEEEWSSEESW'),strip('dark','SSSWWSWNNNEEEENEE')],check:c=>c.done('sail:post')&&c.done('sail:show')&&c.done('sail:night')&&c.has('sailMice')},
   {name:'Passenger and cargo go together',steps:[board,proof,run('W N'),strip('D2','NWWSWSWW'),run('load packet slingE3')],check:c=>c.f.p==='E3'&&c.f.hold[0].from==='D2'&&c.count('coin')===21},

@@ -91,7 +91,7 @@ function after(c,a,prev){
   reaction(c,a,prev);feed(c,a,prev)
 }
 export default {
-  id:'disgrace',title:'Good company for a rogue',items,init,actions,scene,journal,after,tests,needs:['path'],
+  id:'disgrace',title:'Good company for a rogue',items,init,actions,scene,journal,after,tests,needs:['path','confession'],
   guide:{at:'inn',text:'Choose a clerk in disgrace, or work as a cutpurse, factor or smuggler. Look again at the people around you.'},
   defeat(c){c.f.page=''}
 }

@@ -1,7 +1,7 @@
 // A stride transfers length between the horse and her shadow. The two tracks
 // always add to four times the beat. All prices are paid in local resources.
 export const stable='mirrorStable'
-export const raceInitial=()=>({ride:null,gown:false,petition:null,sentence:'',guest:'',leaf:false})
+export const raceInitial=()=>({ride:null,gown:false,petition:null,sentence:''})
 const tracks=[
   {3:'pike',4:'writ',6:'apple',7:'thorn',9:'seal',10:'toll',11:'arrow',14:'pike',16:'apple',18:'thorn',19:'oath',20:'toll',22:'pike'},
   {2:'thorn',4:'toll',5:'bell',6:'apple',7:'pike',9:'thorn',10:'song',12:'apple',13:'toll',15:'hoof',16:'pike',17:'thorn',19:'wreath',21:'pike',22:'apple'}
@@ -37,7 +37,7 @@ export function tack(c,who){
   const armour=Number(f.ledgers.saddle||false)+Number(f.ledgers.wages||false)+Number(warrant(f))
   const kin=f.vows?.hand
   return {
-    step:0,mare:0,shadow:0,clues:[],songs:[],apples:0,
+    step:0,mare:0,shadow:0,clues:[],songs:[],apples:0,fruit:[],tracks:null,
     rider:who,rein:rein+(who==='Job'?2:0),
     shield:armour+Number(f.aliases.includes(3))+Number(kin==='Pike')+Number(who==='Linn'),
     spur:1+Number(f.aliases.includes(4))+Number(c.trait('speed')>0)+Number(who==='Job'),
@@ -45,7 +45,7 @@ export function tack(c,who){
     peace:!!(f.aliases.includes(5)||f.end&&f.draft[2]===2),
     swap:f.ledgers.funeral?1:0,
     unhorse:who==='Tuesday'||who==='Friday'||who==='Otter',
-    escort:who==='Ot'?(sea?.seats||[]).map((i,j)=>({post:2*(i+1),name:sea.council[j]})):[],
+    escort:who==='Ot'?(sea?.seats||[]).map(i=>2*(i+1)):[],
     pear:kin==='Fig'||f.end==='free'
   }
 }
@@ -53,12 +53,11 @@ function fit(c,who){
   const r=tack(c,who)
   return 'Rein '+r.rein+' · protections '+r.shield+' · spurs '+r.spur+
     (r.swap?' · trade places once':'')+(r.tolls?' · no tolls':'')+(r.peace?' · no lancers':'')+
-    (r.escort.length?' · town boats at '+r.escort.map(v=>v.post).join(', '):'')
+    (r.escort.length?' · town boats at '+r.escort.join(', '):'')
 }
 function embark(c,who){
   const f=c.f
   f.ride=tack(c,who)
-  f.guest=who
   c.log(({
     Job:'Job fastens a saddle the size of a thimble between your feet. “Kick if I go to sleep,” he tells you.',
     Linn:'“Just this once,” says the marshal. She puts the red coat on inside out.',
@@ -73,7 +72,7 @@ function next(r,d){
   const pair=[d===0?null:terrain(r,0,mare),d===4?null:terrain(r,1,shadow)]
   const price=Number(d===0||d===4)
   const need=pair.filter(t=>risks[t]).length
-  const boat=r.escort.find(t=>t.post===shadow&&4-d>0)
+  const boat=r.escort.includes(shadow)&&d!==4
   const bad=mare>24||shadow>24||r.step<11&&(mare===24||shadow===24)?'The two must finish together.':
     Math.abs(mare-shadow)>r.rein?'The rein won’t stretch.':
     r.spur<price?'Need a spur for a halt.':
@@ -94,6 +93,8 @@ function done(c,r){
   }
 }
 function advance(c,r,d,s){
+  // Only one hoofprint survives in water. Avoid recursively saving old rides.
+  r.tracks={...r,tracks:null,clues:[...r.clues],songs:[...r.songs],fruit:[...r.fruit],escort:[...r.escort]}
   r.step++;r.mare=s.mare;r.shadow=s.shadow;r.shield-=s.need;r.spur-=s.price
   const lines=[]
   if(s.boat)lines.push('A ferry from the glass lifts you clear. Ot blows the whistle and you’re on dry ground again.')
@@ -103,14 +104,14 @@ function advance(c,r,d,s){
       const a=j?r.songs:r.clues
       if(!a.includes(t)){a.push(t);lines.push(signs[t][1])}
     }
-    if(t==='apple'&&!r.fruit?.includes(j?24+r.shadow:r.mare)){
-      ;(r.fruit??=[]).push(j?24+r.shadow:r.mare)
+    if(t==='apple'&&!r.fruit.includes(j?24+r.shadow:r.mare)){
+      r.fruit.push(j?24+r.shadow:r.mare)
       r.apples++;r.spur++
       if(r.pear)r.shield++
       lines.push('The mare snatches an apple. You can ask her for one more halt.'+(r.pear?' Another protection.':''))
     }
   }
-  if(s.need)lines.push('The guards see your papers. '+s.need+' protection spent.')
+  if(s.need)lines.push('You come through the obstacle. Protection spent · '+s.need+'.')
   c.log(lines.join('\n')||['A stride like the long stroke of a pen.','White foam shivers on the water road.','A small hand catches the end of the rein.','The bells get louder.'][r.step%4])
   if(r.step===12)done(c,r)
 }
@@ -118,7 +119,7 @@ function strip(r){
   return 'Stride '+(r.step+1)+'/12 · separation '+Math.abs(r.mare-r.shadow)+'/'+r.rein+' · protections '+r.shield+' · spurs '+r.spur+
     '\nGown '+r.mare+'   →   '+line(r,0,r.mare)+'\nShadow '+r.shadow+'   →   '+line(r,1,r.shadow)+
     '\nEvidence '+r.clues.length+' · wishes '+r.songs.length+' · apples '+r.apples+
-    (r.escort.length?'\nOt’s boats on the shadow road   '+r.escort.map(v=>v.post).join(', '):'')+
+    (r.escort.length?'\nOt’s boats on the shadow road   '+r.escort.join(', '):'')+
     '\n\nSplit four steps. Only landing counts. Lancers, tolls and briars cost one protection each. Apples give another spur. Finish both roads at 24 on the same stride.'
 }
 function steer(c,add,r){
@@ -128,9 +129,14 @@ function steer(c,add,r){
       hint:'Gown '+s.mare+' '+(d?nameOf(s.pair[0]):'hold')+' · Shadow '+s.shadow+' '+(d!==4?nameOf(s.pair[1]):'hold')+
         (s.price?' · one spur':'')+(s.boat?' · ferry shields both':s.need?' · '+s.need+' protection':'')},()=>advance(c,r,d,s))
   }
+  if(r.tracks)add('hoofprint','Step back into the last hoofprint',{hours:0,hint:'Undo one stride and any help used after it. Go back to '+r.tracks.mare+' / '+r.tracks.shadow+'.'},()=>{
+    c.f.ride=r.tracks
+    c.log('For a moment the water holds the exact shape of the shoes. You step back into it.')
+  })
   if(r.swap&&r.mare!==r.shadow)add('crossRoad','Trade roads under the water',{hours:0,hint:'Exchange distances at once. Once per ride. No landing effects.'},()=>{
     r.swap--
-    ;[r.mare,r.shadow]=[r.shadow,r.mare]
+    const old=r.mare
+    r.mare=r.shadow;r.shadow=old
     c.log('The bottom comes out of the coffin. Gown goes through first. For a moment you can see the little white star under the shadow’s chin.')
   })
   if(r.unhorse)add('cutRein','Let the other rider take a fall',{hours:0,hint:'Spend your companion’s help. Gain two protections. They miss the finish.'},()=>{
@@ -163,10 +169,8 @@ export function enterStable(c,add){
 }
 export function riding(c,add){
   const f=c.f
-  if(f.hearing){
-    // Leave the hearing by way of its own adjourn action.
-  }else if(f.ride)steer(c,add,f.ride)
-  else{
+  if(f.ride)steer(c,add,f.ride)
+  else if(!f.hearing){
     const party=['Job',companion(f)]
     if(f.aliases.includes(5)||f.letters.Pike)party.push('Linn')
     if(c.state.flags.mirrorland?.council?.length)party.push('Ot')

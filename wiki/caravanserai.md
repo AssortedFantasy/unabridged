@@ -29,7 +29,9 @@ Only moving, signalling or riding out a beat changes the water. B3 shuts at low 
 
 ## Connections
 
-The Ford fan from [The Five Mouths](road.md) adds one brake. A shared Cup reduces a registration fee. Unsealing the lake below the racecourse floats shut passages for free. The Felt epic from [The House in the Grass](nomad.md) calms Pepper on any line. An inland sea at [Babel](tower.md) adds two water to the supply and Babel's hosts can trace the children’s families.
+The Ford fan from [The Five Mouths](road.md) adds one brake. A shared Cup reduces a registration fee. Unsealing the lake below the racecourse floats shut passages for free. Finish the moulting watch for private calls and the bull call. Bring a bird ring from Black Fig to the mane telegraph to get that watch early.
+
+The Felt epic from [The House in the Grass](nomad.md) calms Pepper on any line. An inland sea at [Babel](tower.md) adds two water to the supply and Babel's hosts can trace the children’s families.
 
 ## Spoilers
 
@@ -54,3 +56,21 @@ Bring the bull to D4. Then settle the cow and calf together at one shore. The wi
 - D4 gives two extra water on each haul and free passage through shut squares. The spoonbill colony also floats shut squares.
 
 At B4 meet the blind ferryman, then thread the kiln at A2 to move a whole herd between those squares. Climb on all three animals for an Island pack. After choosing a home, start a timed crossing with cow and calf at any of the three shores. For the Prize paddle, use the Blue Mouth opening above, ride out two beats, start the trip to D4, row south three times and whistle three times. Finish on all three shores for 25 coins.
+
+### A sixth station
+
+After picking a winter home, fix the station at your current square. A sling now connects it to D1. Cross with every beast here except a carrier or one you’ve left at a salt lick. **Call from** switches the origin of knocks and whistles between your punt and the station.
+
+After climbing on all three animals or completing the desert watch at the mane telegraph, take the punt alongside an animal to fix the station to its back. The Six-strand plait and Island halter each save two hours when moving the station. You can change carriers, plant a fixed pole instead or turn guests away to take another case.
+
+- For the door, set the station at A2 and cross from D1 by sling.
+- For Hurdle, record a view at B4, C2 and A1. Her night ferry opens the animal road between the Pans and the inns in two hours even if you wintered elsewhere.
+- For the school, collect the three animals at D1, plant a pole at C3 and take the sling to D1 and back. Joining the classrooms lets you ring a triangle of roads on the live telegraph.
+
+### The first ascent
+
+Make at least one haul and choose a winter home. Bring all three animals to A1 and stop any migration trial. A station at A1 lets you carry them all across from D1 in one sling ride. Return to Tin Beach to raise the islands.
+
+Each pull adds the remaining water to your speed, then subtracts the resistance and any brake you set. Keep speed at 1–4 before the last pull. End at 0 for two gems or 1 for an ordinary landing. You can lower the last platform and try again. On a straight line keep **6, 6, 6, 6, 4, 0** water without braking.
+
+The Sun stirrup opens a one-way summer ride from both inns to the Sorrel Sea. The first ride and each first ride after another haul give eight herbs. The animals return to their chosen winter home.

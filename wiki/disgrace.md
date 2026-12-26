@@ -60,10 +60,19 @@ The chair suggests Yes on the way out and No on the way back without adding to e
 
 Hire voices at the mark’s usual haunt for coin or a favourite item. Study or rob the mark for a discount. You can also steal impressions or press them from unequipped trophies without losing the article. A stolen voice adds one strain when seated and files a complaint if used to pass a bill. Settle from anywhere, give the voice back or hire the owner in person to clear it.
 
+| Meeting | Minimum combined weight on A, B and C | Outside speakers needed |
+| --- | --- | --- |
+| Orr Ferry | Any | None |
+| Hartwood | Any | One |
+| Copper Delve | 6 | None |
+| Twelve Towers | 6 | One |
+| Last Court | 7 | Two |
+
+Marks and voices recruited through Long Laundry count as outside speakers. Use **Turn the page** if your case holds more than six choices.
+
 ## Connections
 
-- [If he calls again](confession.md) starts at Long Laundry exchange in the Ninth Borough. The Operator’s earpiece adds a voice, lets you steal without study and allows another stamp at the press. The travelling lung, a Stolen minute and The missing please can each supply strong speakers. Two bills earn a choir that can punch an extra stroke and make a free jig in the punishment room.
-
+- [If he calls again](confession.md) starts at Long Laundry exchange in the Ninth Borough. The Operator’s earpiece adds a voice, lets you steal without study and allows another stamp at the press. The travelling lung, a Stolen minute and The missing please can each supply strong speakers. Two bills earn a choir that can punch an extra stroke and make a free jig in the punishment room. Play the meeting rolls there for another way to settle complaints or transfer sentences.
 - Ordinary actions in [Brackenford](core.md) can reveal a second income. Try working the oven or buying ink. Seize the opportunity according to your current calling. At the same oven a cutpurse gets an opening in the crowd, a factor gets two willing subscribers, a smuggler grows live cargo and a clerk gets stationery.
 - Look again in [Sir Pim’s rooms](key.md), at [the Left Glove](heist.md), in [the Window Baths](spy.md), in [the Hundredweight](gaol.md) or at [the Ninth Daughter](silk.md). Some opportunities rely on work done there.
 - With an alias and a stolen trophy, people enrolled in [The Hue and Cry](wanted.md) can put a writ on the wrong person. The common roll has to be active.
@@ -81,9 +90,11 @@ At the Last Court try Patience, Dolly Lamb and the last favourite. Cue C to Yes.
 
 ### The alderman’s press
 
-After two votes meet Alderman Sugar in the Ninth Borough. The three columns are you, Patience and Sugar, in that order. Each stamp moves two rows. Your extra stamps come from the vices of the voices in good standing. You get four moves, plus one each for a clerk’s remembered crime, the loving cup for five successful meetings and the Operator’s earpiece.
+After two votes meet Alderman Sugar in the Ninth Borough. The three columns are you, Patience and Sugar, in that order. Each stamp moves two rows. Your extra stamps come from the vices of the voices in good standing. You get four moves, plus one each for a clerk’s remembered crime, the loving cup for five successful meetings, the Operator’s earpiece and making Patience answer for you on the first meeting roll.
 
-Print any distribution of names, property and sentences. These names and penalties only apply at the press. **Vanity** alone returns everyone’s name. For the abolition route, stamp **Vanity, Fear, Spite, Fear**. Have the doll’s hearing, four bills or standing through Long Laundry. Check back at the press to claim your estate and help Patience choose a life.
+Print any distribution of names, property and sentences. These names and penalties only apply at the press. **Vanity** alone returns everyone’s name. For the abolition route, stamp **Vanity, Fear, Spite, Fear**. Have the doll’s hearing, four bills or standing through Long Laundry. A finding at the Last Court, Ames as a witness or Ames in business all count. Check back at the press to claim your estate and help Patience choose a life.
+
+The factory prints ink and coin, and can train live contraband. The case gives two voices and another point of strain. The fund pays 28 coin, then five every 48 hours at the press. Pay a fine of eight coin or work eight hours in lieu. A night shift takes four hours. An Inspector’s ribbon buys out Patience’s sentence without a fee.
 
 ### The man in the coat
 

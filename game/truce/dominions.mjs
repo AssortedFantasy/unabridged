@@ -42,7 +42,7 @@ export const places = {
     ][i]:districts[i]
   }]))
 }
-export const envoy = ['Queen Siv','Admiral Petrel','The widower Dal']
+export const envoy = ['Queen Siv','Admiral Petrel','Dal']
 export const port = [0,1,3]
 export const dispatch = [
   '“The highest thing I have ever owned is a pole with a horsehair tassel on it. Put me in that saddle and my grandchildren can look the admirals in the eye.” Siv signs her name with the nock of an arrow.',

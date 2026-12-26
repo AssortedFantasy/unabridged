@@ -58,7 +58,7 @@ const miracles={
 export const noun=k=>miracles[k][0]
 const tell=(k,v)=>miracles[k][signs.indexOf(v)+1]
 export function inventory(f){
-  return Object.entries(rooms).map(([at,keys],i)=>{
+  return Object.values(rooms).map((keys,i)=>{
     const held=keys.filter(k=>f.sign[k]).map(k=>noun(k)+' — '+f.sign[k])
     return ['Chapel','Kitchen','Lip'][i]+': '+(held.join(', ')||'empty')
   }).join(' · ')+'.'

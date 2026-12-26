@@ -13,7 +13,7 @@ const minutes=q=>Object.keys(q.done).length
 const venues=Object.keys(firms)
 const labels={quay:'Orr Ferry',woods:'Hartwood',mine:'Copper Delve',spire:'Twelve Towers',court:'Last Court'}
 const keyring=q=>Object.keys(q.bank)
-const hand=(c,q,k)=>q.bank[k]!==undefined&&q.bank[k]!=='cut'
+const hand=(q,k)=>q.bank[k]!==undefined&&q.bank[k]!=='cut'
 const intro='“When one man is a very great fool,” says Patience, “it’s quite a job to change his mind. I can do you a whole roomful in an hour.”\n\nShe opens her sample case. Three speaking parts and a throat of your own. The little widow has an eye on you already. “All you need do is sound like the majority.”'
 const where=q=>venues.filter(k=>!q.done[k]).map(k=>labels[k]).join(', ')
 const theft=(q,k)=>q.bank[k]==='cut'
@@ -44,7 +44,7 @@ function put(c,k,type){
 }
 function hire(c,add){
   const f=c.f,q=f.q,k=c.at
-  if(hand(c,q,k))return
+  if(hand(q,k))return
   const name=owner(k),word=folk[k][6],v=taste(k)+' '+rank(k)
   const x=f.swaps.some(z=>z.to===k&&z.cleared)
   const cheap=f.angle[k]||f.taken[k]
@@ -80,7 +80,7 @@ function stools(c,add){
 function broker(c,add){
   const f=c.f,q=f.q
   if(q.view==='post'){
-    const keys=ids.filter(x=>!hand(c,q,x)&&(f.taken[x]||f.angle[x]||q.bank[x]||c.state.seen[x]))
+    const keys=ids.filter(x=>!hand(q,x)&&(f.taken[x]||f.angle[x]||q.bank[x]||c.state.seen[x]))
     list(c,add,keys,'qpost',k=>['Send for '+owner(k),taste(k)+' '+rank(k)+'. No complaints, and an opening for your next visit.',
       {hours:1,cost:q.first?{}:{coin:pay(k)}}],k=>{q.first=false;put(c,k,'hire')})
     return
@@ -116,6 +116,10 @@ function broker(c,add){
       const i=q.chairs.indexOf(k)
       if(i>=0)q.chairs[i]=['me','patient','widow','chorus'].find(x=>!q.chairs.includes(x))
       q.fury++;view(c,'','“You can keep the things I said. I shan’t have any use for them again.” You lift a flake of wax off the mouth of the figure and the sweet air rushes in.')
+      if(q.fury===2){
+        c.mark('unsay','Gave two stolen voices back')
+        c.give('disLouse');c.log('Something that has been feeding on your little company loses its grip and rolls about in the bottom of the case. A velvet louse.')
+      }
     })
   }
 }
@@ -125,7 +129,7 @@ function backoffice(c,add){
     choose(c,add,'complain','Settle the complaints','Pay a fee for a permanent hire. You can also negotiate on the spot.','Complaints')
     choose(c,add,'release','Give the voices back','Free the voice and vacate its stool. No charge.','Complaints')
   }
-  if((q.done.quay==='yes'||q.name===1)&&ids.some(x=>!hand(c,q,x)&&(f.taken[x]||f.angle[x]||q.bank[x]||c.state.seen[x])))choose(c,add,'post','Send for voices by post',q.first?'First hire free.':'Hire any mark you’ve visited.','Favours')
+  if((q.done.quay==='yes'||q.name===1)&&ids.some(x=>!hand(q,x)&&(f.taken[x]||f.angle[x]||q.bank[x]||c.state.seen[x])))choose(c,add,'post','Send for voices by post',q.first?'First hire free.':'Hire any mark you’ve visited.','Favours')
   if(q.seals&&keyring(q).some(k=>folk[k]&&!f.taken[k]))choose(c,add,'seize','Seize an article · '+q.seals,'A royal order takes any prize in the case.','Favours')
   if(q.writ&&f.swaps.some(x=>x.done&&!x.cleared))choose(c,add,'clear','Use the writ of retraction','Clear someone you accused.','Favours')
   if(q.done.quay==='no'){
@@ -139,6 +143,12 @@ function backoffice(c,add){
 }
 function casework(c,add){
   const f=c.f,q=f.q
+  if(c.done('confession:judge')&&!q.read&&Object.keys(q.writs).length){
+    const k=Object.keys(q.writs)[0]
+    add('qjudge','Clear '+owner(k)+' with the judge’s hour',{group:'Long Laundry',hint:'Make an honest hire without paying. Once only.'},()=>{
+      q.read=true;put(c,k,'hire')
+    })
+  }
   if(!q.bank.private&&c.state.bag.confessionEar){
     add('qoperator','Use the operator’s earpiece',{group:'Long Laundry',hours:0,hint:'Add a vanity 2 voice. Keep the earpiece. Also steal impressions without studying a mark.'},()=>{
       q.bank.private='hire';c.log('The earpiece gives you a remarkably cultivated intonation. You have to be careful what you say with it on.')

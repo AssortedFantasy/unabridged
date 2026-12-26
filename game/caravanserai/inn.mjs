@@ -7,7 +7,7 @@ export function innText(c,i){
     if(f.moved.tel&&!f.arrears)return 'A crew of twelve is sitting cross-legged in the yard. They have come to ask Aunt Tel about nine years’ pay.'
     if(f.arrears==='crew')return 'The brake crew owns the road. On the gate in red paint, a passage timetable and twelve signatures.'
     if(f.arrears==='paid')return 'The crew has taken its back pay. A boy sells half-hour visits to the far side of the rail on a string.'
-    return f.foster?'Thirty sets of shoes sit in tidy rows outside the dormitory.':'The mules turn their heads together when the brake is turning.'
+    return f.kin?'Three pairs of children’s shoes and a big row of muddy travellers’ boots stand outside the long room.':f.foster?'Thirty sets of shoes sit in tidy rows outside the dormitory.':'The mules turn their heads together when the brake is turning.'
   }
   if(i===10)return 'On the black water a rope lifts and falls in small arches. It leads to a folded boat. A man up to his knees in the water is teaching a rock to come when he whistles.'
   return 'Bearing '+rating(f,i)+(f.braced.includes(i)?' · braced':'')+'. '+(f.line.includes(i)?'The cable comes through here.':'The wheel stands idle.')

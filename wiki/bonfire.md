@@ -17,7 +17,7 @@ The **teeth** are at the front. Whatever touches the **tail** comes out through 
 - **Exchange** reverses the horse. The streets run across and down. A hot belly means the Pyre is between the two ends.
 - **Ask the caller** for a list of dances at each street. She can call every move. Follow the actions marked Called or take over at any time. Each move previews its new line of dancers.
 
-Figures take no time. You can lift the skirt to leave, even during a race, and pick up where you left off. There's no deadline. Bring sound to the Bed to race and to the Well for a different kind of story.
+Figures take no time. You can lift the skirt to leave, even during a race, and pick up where you left off. There's no deadline. Bring sound to the Bed to race and to the Well for a different kind of story. Bring fire to the Bed if you want to see who sleeps under it.
 
 ## Connections
 
@@ -50,6 +50,16 @@ Pick three memories. The first opens a stride from the stile to that story’s s
 - Give milk to both Mill and Oven. Take flour to the Oven to unbake the marriage. With a hot belly you open the long table for meals and herbs. Otherwise the two shops pay five coin and bread for a delivery shift. This is permanent.
 - Put the Loft to sleep to get the pigeon. Bring feathers to the Byre for one diagonal jump per race. To make your own bell on a bit, bring iron to the Bell with a hot belly.
 - Take sound, iron and sleep to the Well in that order. Pulling a knot switches two adjacent lines. From untouched cloth, pull 2 and 3 then 3 and 4 on the first account. On the second pull 1 and 2 then 2 and 3. On the third pull 1 and 2 then 4 and 5. Choosing Goose’s room below permanently opens a source of iron. Bringing her up gives you the sheet and one extra figure per race.
+
+### The other sleeper
+
+From the opening position gather the tail, step to the Bed and look underneath. You both walk at once, on different bearings. Use the wall to stop just one of you. It’s possible to get out of step for good on the current figure. Restart it for free or sit up in bed to leave and return with fire later.
+
+1. Go north, east, east, west. Look closer.
+2. Go north, north, east, east, south, west. Look closer.
+3. Go east, east, south, south, west. Leave the other sleeper there to keep a mask that sends sleep through the mare, or walk out together to gain a horizontal reflection in the dance and the races. For a third outcome go east, east, south, west from the start of this last figure. Meet in the Pyre to share one waking life. Switch between Focus +2 and Guile +2 at the stile.
+
+The last decision is permanent. Mirroring and turning the square move every dancer at once. In a race each counts as one figure.
 
 ### Kit’s races
 

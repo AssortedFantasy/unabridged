@@ -3,7 +3,7 @@ import {lands,original} from './lands.mjs'
 import {title,field,map,crop,year,forecast,preview,labels} from './year.mjs'
 
 export const shop='mirrorlandShop',sea='mirrorlandSea',lens='mirrorlandLens'
-const forks=f=>f.busy?2:f.welcome?1:0
+const forks=f=>f.third?3:f.busy?2:f.welcome?1:0
 const forksLeft=f=>forks(f)-f.board.filter(v=>v>=3).length
 const current=f=>f.tiles[f.pick]
 function options(f){
@@ -19,13 +19,55 @@ function swap(f,id){
   ar[f.pick]=id
   return ar
 }
+const regions=[
+  ['Ida’s plates',original],
+  ['The Orr','quay woods fen pass mine coast ruin'.split(' ')],
+  ['Old survey poles','free vine high sun fell'.split(' ')],
+  ['Far survey poles','under court sky still clock'.split(' ')],
+  ['Through the Marches','glass red orchard frost steppe jade rim'.split(' ')],
+  ['Beyond the stair','spire ink brass veil bone'.split(' ')],
+  ['Antler wood','miStair miLodge miFruit miBank miBar'.split(' ')]
+]
+function catalogue(c){
+  const f=c.f
+  const [name,ids]=regions[f.page]
+  return name+' · '+(f.page+1)+'/'+regions.length+'\nWear the glass at the source to catch the landscape. A star means you’ve seen it flower.\n\n'+
+    ids.map(id=>{
+      const where=original.includes(id)?'':c.place(id).name+' · '
+      const i=f.tiles.indexOf(id)
+      return (f.bloom.includes(id)?'★ ':'')+lands[id].name+' · '+(i>=0?cells[i]:f.album.includes(id)?'in drawer':'uncaught')+'\n'+where+crop(c,id)
+    }).join('\n\n')
+}
+function atlasActions(c,add){
+  const f=c.f,limit=c.done('mirror:appeal')?regions.length:regions.length-1
+  if(f.menu==='atlas'){
+    for(const id of regions[f.page][1])if(f.album.includes(id)){
+      add('place'+id,'Place '+lands[id].name,{hours:0,hint:f.bloom.includes(id)?lands[id].story:'Choose a pane to fit this landscape.'},()=>{
+        f.selected=id;f.menu='choose'
+      })
+    }
+    if(f.page)add('prevRegion','Previous · '+regions[f.page-1][0],{hours:0},()=>{f.page--})
+    if(f.page+1<limit)add('nextRegion','Next · '+regions[f.page+1][0],{hours:0},()=>{f.page++})
+    return
+  }
+  const id=f.selected
+  for(let i=0;i<9;i++)if(f.tiles[i]!==id){
+    const tiles=swap({...f,pick:i},id),sim=forecast({...f,tiles})
+    tab(add,f,'set'+i,cells[i]+' · '+title(f,i)+(sim.fit[i]?' ✓':''),'map',
+      {hint:preview(sim),group:'Set '+lands[id].name},()=>{
+        f.tiles=tiles;f.selected=''
+        c.log('You unfold the map across the glass. '+lands[id].name+' settles into '+cells[i]+'.')
+      })
+  }
+  add('keep','Keep looking through the plates',{hours:0},()=>{f.menu='atlas'})
+}
 export function start(){
   return {
     country:'',from:shop,album:[...original],bloom:[],year:0,welcome:false,busy:false,
     board:Array(9).fill(0),tiles:['','ice','','oat','pot','','pit','',''],
     pop:[0,1,0,1,1,0,1,0,0],names:Array(9).fill(''),ark:1,
     council:[],seats:[],basket:[],shores:[],menu:'map',pick:4,page:0,patterns:[null,null],
-    heard:false,tale:false,crew:'',voyage:null,saved:[],graze:-1
+    heard:false,tale:false,crew:'',voyage:null,saved:[],graze:-1,third:false,selected:''
   }
 }
 export function tab(add,f,id,label,to,opts={},extra=()=>{}){
@@ -81,6 +123,8 @@ export function boardScene(c,sky){
   const f=c.f,i=f.pick,id=current(f)
   const heading=f.country+' · Year '+f.year+' · Ark '+f.ark+'/9'+(forks(f)?' · Spare forks '+forksLeft(f):'')
   const panel=heading+'\n'+map(f,sky)
+  if(f.menu==='atlas')return catalogue(c)
+  if(f.menu==='choose')return panel+'\n\n'+lands[f.selected].name+' · '+crop(c,f.selected)+' · '+other(f,f.selected)+'. Choose a pane. The tick previews fertility after placing the land.'
   if(f.menu==='map')return panel+'\n\n'+(!f.year?'The four lands are fertile already. Give them a year. ':
     !f.busy?'Grow three towns in one year to earn a second fork. ':'')+
     '✓ fertile. Numbers show families now → next year. Three in a fertile pane make a town.'+
@@ -188,6 +232,7 @@ export function boardActions(c,add,sky){
       tab(add,f,'pick'+i,field(f,sky.r,i),'pane',{group:'Choose a pane',hint:id?crop(c,id)+(sky.fit[i]?' ✓':''):'Open sea. Fit a landscape or turn the light.'},()=>{f.pick=i})
     }
     if(f.year)tab(add,f,'roads','Town roads and gifts'+(f.basket.length?' · crop ready':''),'roads')
+    tab(add,f,'atlas','Find a landscape','atlas',{hint:'Look up sources, crops, growing conditions and gifts. Place a landscape directly.'})
     if(f.welcome)tab(add,f,'plans','Keep or recall a map','plans')
     tab(add,f,'book','Read the pilot’s notes','book')
   }else if(!f.voyage){
@@ -196,6 +241,7 @@ export function boardActions(c,add,sky){
     if(f.menu==='plates')plateActions(c,add,sky)
     if(f.menu==='roads')roadActions(c,add)
     if(f.menu==='plans')plans(c,add)
+    if(f.menu==='atlas'||f.menu==='choose')atlasActions(c,add)
   }
   add('out','Return to '+(f.from===shop?'the burnisher’s shed':c.place(f.from).name),{group:'Through the glass',hours:0,
     hint:f.voyage?'Pause the dive. Enter the glass to resume.':''},()=>{

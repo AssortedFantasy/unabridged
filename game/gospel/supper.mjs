@@ -79,7 +79,7 @@ export function tableActions(c,add){
       f.line=answer||'And this is how it will be.'
       f.end=end;c.mark(end,label);c.xp('heart',3);c.give(gift);c.move('gospelHouse')
       c.log(verse+'\n\n'+f.line)
-      c.log('Bet closes the book. Out on the beach the long white back of Sweeting rises and falls. There are still years of it to eat. The small fish turns over in its saucer and sleeps.')
+      c.log('Bet closes the book. Out on the beach the long white back of Sweeting rises and falls. There are still years of it to eat. The small fish turns over in its saucer and sleeps.'+(c.items.shBook?'\n\nHare has made you a fair copy. “Take it to the Chapter House in the Division. Maya says you can start a church on the strength of that.”':''))
       f.table=null
     })
   }

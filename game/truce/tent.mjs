@@ -1,5 +1,6 @@
-import {seats,flag,ring,claim,town,home,choose,aims,envoy,port,first,vote,detail,scores,supports,townsOf,phrase,writ,paragraphs,list} from './dominions.mjs'
+import {seats,flag,ring,claim,town,home,choose,aims,envoy,first,detail,scores,supports,phrase,writ,paragraphs,list} from './dominions.mjs'
 import {supperActions,tableText} from './supper.mjs'
+import {forceReview} from './ride.mjs'
 
 export function briefing(f){
   const p=f.page
@@ -12,7 +13,8 @@ export function briefing(f){
     'Each free town returns 1 to its founding realm. Four or more form a federation worth 1 to each realm. Secure charters in the towns themselves.',
     'Two signatures will bind the third realm by force. Its soldiers will stay home. You cannot redraw the border after a victory.'
   ]
-  return paragraphs([phrase(f),writ(f.d),scores(f),p==='envoys'?detail(f,f.who):page[Number(p)]||page[1]])
+  return paragraphs([phrase(f),writ(f.d),scores(f),p==='envoys'?detail(f,f.who):page[Number(p)]||page[1],
+    p===5?forceReview(f,supports(f)):''])
 }
 const describe = (f,d)=>scores(f,d)
 function edit(c,add){
@@ -31,11 +33,11 @@ function edit(c,add){
     for(const k of seats)open('hear'+k,'Hear '+envoy[k],flag[k]+' · '+aims[k]+' Wants '+town[claim[k]]+'.',()=>{
       f.page='envoys';f.who=k;c.log(detail(f,k))
     })
-    if(f.pin)menu('recall','Restore saved draft',scores(f,f.pin),()=>{
-      f.d=f.pin;f.pin=null;c.log('You exchange the clean copy for the fair one.')
+    if(f.pin)menu('recall','Restore saved draft',scores({...f,surety:f.pinnedSurety??-1},f.pin),()=>{
+      f.d=f.pin;f.surety=f.pinnedSurety??-1;f.pin=null;c.log('You exchange the clean copy for the fair one.')
     })
     menu('pin',f.pin?'Replace saved draft':'Save this draft','Keep one copy aside while you try other terms.',()=>{
-      f.pin={...d,map:d.map.slice(),pass:d.pass.slice()};c.log('Your copyist hangs a parchment up to dry.')
+      f.pin={...d,map:d.map.slice(),pass:d.pass.slice()};f.pinnedSurety=f.surety;c.log('Your copyist hangs a parchment up to dry.')
     })
     return
   }

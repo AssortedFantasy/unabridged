@@ -33,6 +33,9 @@ function settle(c,r){
     f.air++;c.mark('silence','Held a giant’s breath');c.xp('guile',1)
     report.unshift('Nobody speaks. The Low King catches the unused breath in a bladder for Parliament.')
   }else if(rest.length>1){
+    if(f.decisions[0]===1){
+      f.cash+=rest.length;report.push('The royal baby brings in another '+rest.length+' silver.')
+    }
     report.unshift(rest.join(' and ')+' try to speak at once. The tongue gives a terrible shudder and sneezes them out. Try again.')
   }else{
     const who=rest[0], j=suit.party.findIndex(row=>row[0]===who)
@@ -112,6 +115,16 @@ export function hearings(c,add,goto){
     return
   }
   const i=r.acts.length,rat=r.seat[i]
+  if(f.decisions[1]===2&&!r.smuggled&&r.q.length>1)add('smuggle','Smuggle '+r.q.at(-1).n+' away',{...zero,hint:'Remove the last visitor. No silver, no flight. Once per audience.'},()=>{
+    const v=r.q.pop()
+    r.smuggled=true
+    if(r.shadow)r.shadow.p%=r.q.length
+    c.log(v.n+' gets into your coat pocket and goes very still.')
+  })
+  if(f.decisions[2]===1&&i&&!r.holiday&&r.seat[i-1]!==rat)add('holiday','Recall '+names[r.seat[i-1]],{...zero,hint:'Replace the current rat with the previous one, once per audience.'},()=>{
+    r.seat[i]=r.seat[i-1];r.holiday=true;r.links=r.seat.map((_,j)=>tandem(r.seat,j))
+    c.log(names[rat]+' takes the night off.')
+  })
   if(f.page==='echo'){
     names.forEach((n,j)=>add('repeat'+j,'Call '+n,zero,()=>{
       r.seat.splice(5,0,j);r.links=r.seat.map((_,k)=>tandem(r.seat,k));f.page=''

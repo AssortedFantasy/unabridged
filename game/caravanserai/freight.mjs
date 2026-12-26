@@ -27,12 +27,13 @@ export function obstacle(c,k,load,line){
   for(const i of [load.via,load.also])if(i&&!line.includes(i))return 'Pass through '+name(i)
   return ''
 }
-export function collision(f){
+export function collision(c){
+  const f=c.f
   if(f.up==='cradle'&&f.down==='teachers')return 'School in the air · the teachers help the children settle and leave their slates.'
   if(f.up==='tel'&&f.down==='judge')return 'The magistrate can hear Tel in public · open the case of the missing wages.'
   if(f.up==='palm'&&f.down==='masons')return 'The masons pack spare lime around the trees · a permanent tap at the inn.'
   if(f.up==='ark'&&f.down==='organ')return 'Echo test between the hulls · learn the call of the far shore.'
-  if(f.up==='cradle'&&!f.moved.letters)return 'The children will have no names to give at the gate. Senna will take them in.'
+  if(f.up==='cradle'&&!f.moved.letters)return c.done('tower:host')?'The hosts from Babel know the children’s families.':'The children will have no names to give at the gate. Senna will take them in.'
   return ''
 }
 function crossing(c){

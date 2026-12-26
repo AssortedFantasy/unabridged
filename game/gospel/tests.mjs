@@ -5,9 +5,12 @@ const both=[bowl,g('in in cling in takehare cling float latch look gnaw gnaw gna
 const finish=route=>[both,g(route),{id:'gospel:write',answer:'The sea ran out of spoons.'}]
 const letHome=[begin,g('kisscock @Steps kissstring kissoven kissboard buildskin kissstring @Lip kisssail openwound kissnet launch in in takelet gnaw pressboot gnaw gnaw takeib gnaw takepin gnaw')]
 const pocket=[letHome,g('@Steps booth hear0 think hear1 think hear2 think stepout')]
+const fromLip=['go:gospelHouse','go:rim','go:coast','go:quay','go:market','go:pass','go:ruin','go:glass','go:shNave','go:shFaces','go:shLaundry','shrine:drop']
 const sermon=[finish('pass2 pass5'),'go:rim','go:coast','go:quay','go:market','go:pass','go:ruin','go:glass','go:shNave','go:shChapter',
   'shrine:draft',...Array(3).fill('shrine:writesupper'),'shrine:sign','go:shNave','go:glass','go:ruin','go:pass','go:market','buy:bread','buy:fish']
 export const tests=[
+  {name:'Pin and Ib work the sheet',steps:[letHome,fromLip,'shrine:lift0','shrine:pin2','shrine:hem','shrine:tiltu'],check:c=>{const b=c.state.flags.shrine.linen.board;return !b.left&&b.used&&b.p[2]===21}},
+  {name:'the news after the last day',steps:[finish('pass2 pass5'),g('@Lip launch in in takelet gnaw gnaw gnaw gnaw takepin gnaw launch in float pressboot gnaw gnaw takeib gnaw gnaw launch in float pressfish gnaw takecat gnaw gnaw gnaw mother launch in in cling in cling float gnaw gnaw gnaw gnaw gnaw gnaw gnaw')],check:c=>c.done('gospel:bet')&&c.has('gospelNews')},
   {name:'the parish of the Last Fish',steps:[sermon,'shrine:pray','shrine:lay2','go:quay','shrine:pray','shrine:lay1','shrine:pray','shrine:servebread','go:market','shrine:pray','shrine:clear'],check:c=>c.has('ink')&&c.done('shrine:founder')&&c.state.flags.shrine.accounts.own.dev===1},
   {name:'a blasphemous meal',steps:[sermon,'sell:fish','buy:fish','sell:fish','buy:fish','sell:fish','shrine:pray','shrine:ban'],check:c=>c.done('shrine:parted')&&c.has('fish',2)},
   {name:'the first boat',steps:[bowl,g('in in cling in takehare gnaw gnaw gnaw gnaw gnaw gnaw')],check:c=>c.done('gospel:hare')&&c.at==='gospelLip'},

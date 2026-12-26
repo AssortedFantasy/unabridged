@@ -20,7 +20,7 @@ Once you can steer, move head 1 to collect loads and reach a dock. Each letter t
 
 Later you can step ashore from the head. Switch freely to move either walker or worm. A walker can fetch a load without adding length. Walk back into the head or tail to rejoin before docking.
 
-Repeat soundings to recover missed finds. The first successful landing at the glass nursery sets the calves’ home permanently. All the puzzles can be solved with bare reins. You have 128 commands on each board.
+Repeat soundings to recover missed finds. Try reaching both landings in the lock, annealing hall and well. The first successful landing at the glass nursery sets the calves’ home permanently. All the puzzles can be solved with bare reins. You have 128 commands on each board.
 
 ### The long table
 
@@ -49,6 +49,8 @@ At Scree Lift, go east, south, west twice, south. Reverse, go south, east twice,
 For the upper gate at the well, fetch the smith on foot first. Push the cask north and then east onto the right plate. Take the clapper and mould in Madder’s mouth. Approach the left plate from the west so your tail holds it down.
 
 For the deep nursery landing, take the white calf by mouth first, reverse immediately and send a walker west from C1 to collect the red calf. Return down the D column and turn west through the steam to the cracked floor. The deep landing gives swim shoes. The upland pens give calving gloves.
+
+Dock at D on the lock, annealing hall and well charts to open a direct passage to the Lantern Sea. Dock at X on all three for the High quays badge. Both rewards can be earned in one game.
 
 ### The charter
 

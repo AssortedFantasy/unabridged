@@ -2,7 +2,7 @@
 // Each settlement occupies two consecutive slots. Complete pairs only.
 // A pair at Rye Gate is exported by truce:rye and truce:rye0..5. Frontier
 // can discover the emigrants through marks without reading this draft.
-import {town,home,flag,ring,seats,claim,choose,list,dot,paragraphs,gate,camp} from './dominions.mjs'
+import {town,home,flag,ring,claim,choose,list,dot,paragraphs,seats} from './dominions.mjs'
 
 export const countries=['steppe','vine','sun','under','ploverI5']
 export const sites=['Sorrel Sea','Red Cantons','Ibis Gate','Lantern Sea','Rye Gate']
@@ -29,7 +29,7 @@ export const migration=()=>({
   cradle:false,slate:ring.map(()=>-1),warrant:[-1,-1,-1,-1],candidate:-1,docket:'',carter:-1,
   packed:[],agreed:[],landed:false,portAt:-1,greeted:[],released:[],host:-1,quiet:false,
   escort:[],visits:[],exports:ring.map(()=>-1),school:[],kin:'',nameFoal:'',rides:0,roost:-1,
-  lastStop:-1,firstHand:-1,record:99,training:false,patron:3,firstAid:false,author:0
+  lastStop:-1,firstHand:-1,record:99,training:false,patron:3,firstAid:false
 })
 export const hasRye=c=>!!(c.done('frontier:borough')&&c.state.flags.frontier?.land?.length)
 export const tables=c=>hasRye(c)?[0,1,2,3,4]:[0,1,2,3]
@@ -49,9 +49,10 @@ export function ballot(c,i,f=c.f){
   const company=allies.some(j=>who.includes(j))
   const kin=claims(f,i)
   const wagon=route(c,f,i)
+  const convoy=home[i]===f.exile&&allies.some(j=>home[j]===f.exile)
   const broker=guild(c,f,i)&&!company&&who.some(j=>f.slate[j]===4)
-  const n=Number(land)+Number(company||broker)+kin.length+Number(wagon)
-  return {ok:n>=2,n,line:dot([land?'Good site':'Poor site',company?'Friend':broker?'Fair trade':'No friend',...kin.map(champion),wagon?'Carters':''])}
+  const n=Number(land)+Number(company||broker)+kin.length+Number(wagon)+Number(convoy)
+  return {ok:n>=2,n,line:dot([land?'Good site':'Poor site',company?'Friend':broker?'Fair trade':'No friend',...kin.map(champion),wagon?'Carters':'',convoy?'Asylum':''])}
 }
 const veto=(c,f)=>ring.filter(i=>f.d.map[i]===3&&!ballot(c,i,f).ok)
 const yes=(c,f)=>ring.filter(i=>ballot(c,i,f).ok)
@@ -107,6 +108,9 @@ export function pack(c,add,i){
 }
 const fourth='The mare has a second heartbeat. Within a month she will lie down to foal and crush all six towns. For the first time in seven centuries somebody asks her if she would like to have them taken off. She nods.'
 const mandate='Place two towns at each of three sites. Each needs two points to vote yes. A preferred site, a companion of choice and each warrant count one apiece. Need four votes and every free town. Revise until you ratify.'
+const refugees=f=>ring.filter(i=>home[i]===f.exile)
+const kept=f=>full(f)&&f.exile>=0&&new Set(refugees(f).map(i=>f.slate[i])).size===1
+const exiles=f=>f.exile<0?'':'Promise to the '+flag[f.exile]+' train · '+refugees(f).map(i=>town[i]).join(' and ')+(kept(f)?' together. Both gain a point and the drivers give you their pennon.':' apart. Keep them together for a point each and a pennon. Break your word and both will protest on arrival.')
 export function civicScene(c){
   const f=c.f,i=f.candidate
   if(!f.cradle)return paragraphs([fourth,'Invite the householders to a second conference. The signatures and offices you won still matter.'])
@@ -124,12 +128,12 @@ export function civicScene(c){
     'You can pack a war-damaged town on the mare before signing. Otherwise rebuild at the destination. Towns forced to move and towns with a warrant each have another task before opening for trade.',
     !hasRye(c)?'Open a square in the Walking Borough of Plover Basin to offer Rye Gate. Cross the Basin without resting for a carter who can serve any town.':'Rye Gate suits everyone. The Walking Borough can receive the two emigrant trades. '+(c.done('frontier:mobile')?'Rolling road grants both Rye families an extra carter.':c.done('frontier:market')?'Open fair lets a town count a friend at Rye wherever it settles.':c.done('frontier:haven')?'Hearthright rebuilds both Rye towns at once.':'A seventh-ward charter can change the vote.')
   ])
-  if(f.docket==='ratify')return paragraphs([roster(c,f),tally(c,f),
+  if(f.docket==='ratify')return paragraphs([roster(c,f),tally(c,f),exiles(f),
     'Dissent · '+list(ring.filter(j=>!ballot(c,j).ok).map(j=>town[j]))+'. Orders bind these towns until their grievances are heard.',
     'Unpacked damage · '+list(wantWork(f).map(j=>town[j]))+'. Repair before or after the journey. This is the last chance to move anyone.',
     f.favour.includes(0)?'Departure closes unfinished embassy missions · '+list(seats.filter(k=>!f.favour[k]).map(k=>flag[k]))+'.':''
   ])
-  return paragraphs([tally(c,f),roster(c,f),mandate])
+  return paragraphs([tally(c,f),roster(c,f),mandate,exiles(f)])
 }
 function transfer(c,f,i,j,other=-1){
   const next={...f,slate:f.slate.slice()}
@@ -199,6 +203,14 @@ export function conference(c,add){
       f.agreed=yes(c,f);f.landed=true;f.docket=''
       c.mark('move','Lifted the six towns off the mare')
       if(f.agreed.length===6)c.mark('chorus','Moved six towns by unanimous consent')
+      if(kept(f)){
+        c.mark('asylum','Kept the road families of the '+flag[f.exile]+' together')
+        c.give('truceBannerCloth')
+        c.log('The drivers lead the people from the first town to the second and then the people from the second to the first. It takes a little while for them to believe it is such a short walk. They give you the pennon they followed here.')
+      }else if(f.exile>=0){
+        f.agreed=f.agreed.filter(i=>home[i]!==f.exile)
+        c.log('When the train divides at the fork, the youngest driver calls you by name. Word of the broken promise travels along both roads.')
+      }
       if(f.slate.includes(4)){
         c.mark('rye','Brought two towns to the Walking Borough')
         for(const j of atSite(f,4)){

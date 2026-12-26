@@ -26,12 +26,12 @@ export const cast={
   calf:['Little Moon','431','leap','When she attacks she gains a voice. At 4 voice or more she deals three extra damage.','The tusks are little splinters of new moon. To your embarrassment the piece is exactly as heavy as its subject.'],
   mirror:['The third village','333','echo','When attacked, copies the attacker’s strongest quality after taking damage.','The windows of the council chamber are dark. You can plainly see yourself inside.']
 }
-export const power=x=>Number(x)
 export const nick=id=>cast[id][0]
+export const chosen=id=>nick(id).replace(/^(The |A )/,'').toLowerCase()
 export const make=id=>({id,hp:10,q:[...cast[id][1]].map(Number)})
 const dir=['Left','Centre','Right']
 export const side=i=>dir[i%3]
-const tag=(board,i)=>(i<3?'Your ':'Their ')+nick(board[i].id)
+const tag=(board,i)=>(i<3?'Your ':'Their ')+chosen(board[i].id)
 const ability=f=>cast[f.id][2]
 export const end=(b)=>!b.slice(3).some(u=>u.hp)?'win':!b.slice(0,3).some(u=>u.hp)?'loss':''
 const favour=(x,i,by)=>{x.q[i]=Math.max(0,Math.min(6,x.q[i]+by))}

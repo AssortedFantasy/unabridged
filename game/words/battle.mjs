@@ -1,15 +1,15 @@
 // Bout spell parts address slots 0..5. source, destination move with the lane,
 // even if the sledge exchanges the pieces there. School delta is used unmodified.
-import {cast,make,nick,side,forecast,end} from './figures.mjs'
+import {cast,make,nick,chosen,side,forecast,end} from './figures.mjs'
 import {bouts} from './wards.mjs'
 const qs=['heat','weight','voice'],roots=['Ash','Dun','I']
-const who=(b,i)=>(i<3?'Our ':'Their ')+nick(b[i].id)+' ('+side(i)+')'
-const ends={one:'Et · move one',pour:'Um · pour',trade:'Or · exchange',half:'Is · half',turn:'Ek · twist',choir:'La · of each',unwind:'Ur · reverse'}
+const who=(b,i)=>(i<3?'Our ':'Their ')+chosen(b[i].id)+' ('+side(i)+')'
+const ends={one:'Et · move one',pour:'Um · pour',trade:'Or · exchange',half:'Is · half',turn:'Ek · twist',choir:'La · of each',unwind:'Ur · reverse',pierce:'Pin · sparrow'}
 const cadence={always:'Each round',odd:'Odd rounds',even:'Even rounds',hurt:'When the source is hurt',empty:'When destination has 0 or 1'}
 function say(b,[q,a,t,v]){
   return roots[q]+' · '+who(b,a)+' → '+who(b,t)+' · '+ends[v]
 }
-const isOpen=(c,k)=>!['half','turn','choir','unwind'].includes(k)||k==='unwind'&&c.f.turn&&(c.wears('wordsCup')||c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0)||c.f[k]
+const isOpen=(c,k)=>k==='pierce'?c.f.pierce&&c.state.flags.djinn?.table:!['half','turn','choir','unwind'].includes(k)||k==='unwind'&&c.f.turn&&(c.wears('wordsCup')||c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0)||c.f[k]
 function move(delta,b,[q,a,t,v]){
   if(!b[a].hp||!b[t].hp)return null
   return delta(q,b[a].q,b[t].q,v)
@@ -60,7 +60,7 @@ export function fieldScene(c){
   const lines=[g.title+' · round '+g.round+'/10 · '+(g.played?'spell spent':'one spell or shift')+' · '+(g.round%2?'your':'their')+' side wins voice ties. Heat / weight / voice.']
   if(bylaws[g.id])lines.push(bylaws[g.id])
   lines.push([0,1,2].map(i=>state(b,i)+'  |  '+state(b,i+3)).join('\n'))
-  if(g.panel==='rules')lines.push(b.map((u,i)=>who(b,i)+': '+cast[u.id][3]).join('\n'))
+  if(g.panel==='rules')lines.push(b.map((u,i)=>who(b,i)+' · '+cast[u.id][3]).join('\n'))
   else {
     const result=resolve(g)
     lines.push('If you advance now · your life '+result.next.slice(0,3).map(x=>x.hp).join('/')+' · theirs '+result.next.slice(3).map(x=>x.hp).join('/')+'. '+result.text+'.')

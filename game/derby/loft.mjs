@@ -13,7 +13,7 @@ function hatch(f,index){
   const others=Array.from(sire.song).filter(n=>!calls.includes(n))
   const name=names.find((_,i)=>i>=f.hatched%names.length&&!f.coop.some(b=>b.name===names[i]))||names.find(n=>!f.coop.some(b=>b.name===n))
   return {name,song:calls.map(n=>n||others.shift()).join(''),gift:f.pupil?dam.gift:sire.gift,
-    line:(dam.line||0)+Number(Boolean(dam.wins)),generation:(dam.generation||0)+1,wins:0,
+    line:dam.wins?(dam.line||0)+1:0,generation:(dam.generation||0)+1,wins:0,
     desc:'From '+dam.name+' out of '+sire.name+'. '+(f.pupil?'Watched the home bird.':'Learned the ways of the visiting bird.')}
 }
 const next=f=>f.keep<0?'':hatch(f,f.keep)
@@ -21,7 +21,7 @@ export function loftScene(f){
   const b=bird(f), chick=next(f)
   return [b.name+' · '+card(b)+'. '+b.desc+(b.generation?' Generation '+b.generation+', '+b.wins+' wins. '+b.line+' winning ancestors.':''),
     'Calls always read iron / copper / silver / gold.',
-    f.pair<0?'Choose your racer here. Cross a home bird with a visitor to make a new song. One bread per nest.'+(f.oven==='school kitchen'?' School uses oats first, then eggs.':'')+'':
+    f.pair<0?'Choose your racer here. Cross a home bird with a visitor to make a new song. One bread per nest.'+(f.oven==='school kitchen'?' School uses oats first, then eggs.':''):
       'Visitor '+lofts[f.pair].name+' · '+card(lofts[f.pair])+'. '+lofts[f.pair].desc+
       '\nKeep two calls from '+b.name+'. The other two moves come in the visitor’s order. The bird that teaches the chick passes on its gift.',
     chick?'Fledgling '+chick.name+' · '+card(chick)+'. '+(f.coop.length===3?'Give a grown bird to the school to make room.':''):''].filter(Boolean).join('\n\n')

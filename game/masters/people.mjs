@@ -83,5 +83,12 @@ export const people=[
     meet:'Dolly puts her foot up on an empty chair. A long piece of string connects her toe to the little wheel under the table. “Thought we might make it a bit more like work.”',
     beaten:'“There’s a fortnight gone,” she says, and for a moment you think she’s talking about her wages. Then you see the small calendar turning under the board.',
     won:'“Mind the string when you get up,” says Dolly. “Pull that knot the wrong way and we’ll have to start from last Thursday.”'
+  },
+  {
+    name:'Your echo',board:0,rack:['clay','clay','clay'],
+    style:'Plays every shot you took in the recorded game. Committed even if you change the whole position.',
+    meet:'A choir of lamp glasses. From the front rank the little sound you make in your throat when you’re deciding which way to go.',
+    won:'The voices put down their glasses. Somewhere in the room someone with your laugh is laughing.',
+    beaten:'The last street comes alight. A mouth in a glass takes a breath and says your name.'
   }
 ].map((p,id)=>({...p,id,club:id<1||id>6?-1:Math.floor((id-1)/2)}))

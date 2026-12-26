@@ -24,7 +24,7 @@ const course=[
 const hammer=(v,n=0)=>course[(v.beat+n)%course.length]
 const danger=(v,i)=>hammer(v).includes(i)
 const strain=v=>v.load.reduce((s,k)=>s+jobs[k].weight,0)
-const held=(f,i)=>f.saved.includes(i)||f.voyage?.load.includes(i)
+const held=(f,i)=>!f.voyage?.play&&f.saved.includes(i)||f.voyage?.load.includes(i)
 const awake=v=>v.load.includes(6)
 export function armory(c){
   const f=c.f
@@ -35,13 +35,15 @@ export function armory(c){
     capacity:2+Number(f.busy)+Number(f.council.length>=6||!!c.state.bag.miSeal)
   }
 }
-function launch(c){
+function launch(c,play=false){
   const f=c.f,a=armory(c), ot=f.crew==='ot'
-  f.voyage={...a,at:4,beat:0,board:f.board.slice(),load:[],shield:[],
-    time:a.time+(ot?2:0),hull:a.hull+(ot?0:2),repair:!ot,belay:a.belay,
+  f.voyage={...a,play,at:4,beat:0,board:f.board.slice(),load:[],shield:[],
+    capacity:play?f.council.length>=4?5:Math.max(3,a.capacity):a.capacity,
+    time:a.time+(ot?2:0)+(play?6:0),hull:a.hull+(ot?0:2),repair:!ot,belay:a.belay,
     towns:f.seats.slice(),
     spare:c.done('mirror:freight')||!!c.state.bag.miBell}
   f.menu='keel'
+  if(play)c.log('Snap of a flag. A broadside of children’s voices from the quay. For the duration of the play Nall agrees to get back in jail and the king’s ear is a great painted pig’s bladder.')
   c.log(ot?'Ot takes the wheel between his great hands. When you look back, the sky is full of his mother’s face.':'Linnet fastens a length of anchor cable three times round the gunwale. “If you hear a bang, duck. It means something else is going to hit us.”')
 }
 function quit(c,bad){
@@ -51,7 +53,7 @@ function quit(c,bad){
 }
 function dock(c){
   const f=c.f,v=f.voyage
-  for(const i of v.load){
+  if(!v.play)for(const i of v.load){
     f.saved.push(i)
     c.log(jobs[i].home)
     c.xp(i===8?'craft':'heart',2)
@@ -60,7 +62,13 @@ function dock(c){
     c.give('mirrorlandKeel')
     c.log('From the roof of the wharf, Ida tosses down a little brass whistle. It will wake the ferrymen in any town, even where there is no blue light.')
   }
-  if(f.saved.length===4){
+  if(v.play){
+    c.log('The drummers come running round the back of the scenery to take their bows. In the front row of the audience a very large woman takes off her beaver hat. “I went in that boat,” you hear her say. “In a bucket. In my very best bucket.”')
+    if(v.load.length===4&&c.mark('revival','Brought the whole company home in a single boat')){
+      f.third=true
+      c.log('The woman gives you her hat. In the lining, where she keeps her needles, you find a thread of gold bright enough to split the sunlight. You can now install three forks.')
+    }
+  }else if(f.saved.length===4){
     c.mark('rescue','Broke into the king’s small change')
     c.log('The press comes to a stop. In the silence you can hear the ticking of a smaller press far off in a wood. Linnet calls a meeting on the mother die.')
   }
@@ -98,11 +106,11 @@ function fizzle(c){
 function voyageScene(c,v){
   const f=c.f,r=light(v.board)
   const state={...f,board:v.board}
-  return 'Cutter at '+cells[v.at]+' · '+v.hull+' hull · '+(v.time-v.beat)+' beats left · '+strain(v)+'/'+v.capacity+' berths · '+v.belay+' free turn'+(v.belay===1?'':'s')+
+  return (v.play?'The play · ':'')+'Cutter at '+cells[v.at]+' · '+v.hull+' hull · '+(v.time-v.beat)+' beats left · '+strain(v)+'/'+v.capacity+' berths · '+v.belay+' free turn'+(v.belay===1?'':'s')+
     '\nHammer now   '+labels(hammer(v))+'   /   next   '+labels(hammer(v,1))+'   /   then   '+labels(hammer(v,2))+
     '\nTown shields   '+(labels(v.towns.filter(i=>!v.shield.includes(i)))||'none')+
     '\n\n'+map(state,{r,pop:f.pop,fit:Array(9).fill(false)})+
-    '\n\n'+sites.map(i=>cells[i]+' '+jobs[i].name+' · '+(f.saved.includes(i)?'home':v.load.includes(i)?'aboard'+(i===0?' · '+(v.warm-v.beat)+' warm beats left':i===6?' · keep moving':''):jobs[i].task)).join('\n')+
+    '\n\n'+sites.map(i=>cells[i]+' '+jobs[i].name+' · '+(!v.play&&f.saved.includes(i)?'home':v.load.includes(i)?'aboard'+(i===0?' · '+(v.warm-v.beat)+' warm beats left':i===6?' · keep moving':''):jobs[i].task)).join('\n')+
     '\n\nMove one square or follow the light downstream. Each move, pickup or paid turn takes one beat. The hammer falls after your order. Dock at B2 with hull left. You can come back for the others.'
 }
 function wake(v){
@@ -177,7 +185,7 @@ function trim(c,add,v){
       const r=light(next)
       add('angle'+k,cells[j]+' · '+names[k],{hours:0,
         hint:sites.map(s=>cells[s]+' '+hues[r.tones[s]]).join(' · ')+(v.belay?' · free':' · one beat'),
-        disabled:next.filter(m=>m>=3).length>(f.busy?2:1)?'Remove a fork first.':''},()=>{
+        disabled:next.filter(m=>m>=3).length>(f.third?3:f.busy?2:1)?'Remove a fork first.':''},()=>{
         v.board=next;f.menu='keel'
         c.log('The image shifts under the boat. '+cells[j]+' is '+hues[r.tones[j]]+'.')
         if(v.belay)v.belay--
@@ -210,7 +218,13 @@ export function keelActions(c,add){
     else trim(c,add,f.voyage)
     return
   }
-  if(f.menu!=='council'||f.saved.length===4)return
+  if(f.menu!=='council')return
+  if(f.saved.length===4){
+    if(f.law)add('revival','Stage the rescue on the water',{hours:2,hint:'One trip with Linnet. Six extra beats. Three prizes earn the whistle. Four earn a third fork. '+(f.council.length>=4?'Five berths ready.':'Grow four towns for five berths.')},()=>{
+      f.crew='linnet';launch(c,true)
+    })
+    return
+  }
   for(const who of ['ot','linnet'])add('launch'+who,who==='ot'?'Dive with Ot':'Dive with Linnet',
     {hint:who==='ot'?'Extra two beats. A voyage takes one hour outside, however many beats.':'Extra two hull and one repair. No risk to your country.'},()=>{
       f.crew=who;launch(c)

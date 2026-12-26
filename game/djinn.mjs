@@ -1,14 +1,18 @@
 // Qes. Public sun → djinnKiln. Lifted roads use only permanent atlas interchanges.
 // Skin powers need djinnLamp equipped. Free to transfer, all state in f.seats.
+// moon.mjs owns the fourth wish and reads School quill qualities. academy.mjs
+// owns the three-register program, exported through f.table to words/if.mjs.
+// djinn:academy, primer, sparrow and six are read by the School of Cases.
 // Marks djinn:parley/rack, spring/island, face/account/child/coat are permanent
 // wish outcomes. awake, trail, calf and league track the walking city.
 import {after,bonuses,modify,publicLamp,skin,law,missing} from './djinn/words.mjs'
 import {score,wishActions,wishScene,wishes} from './djinn/wishes.mjs'
 import {race,march,marchScene} from './djinn/march.mjs'
 import {lunarInit,lunarPlaces,lunarItems,moonActions,moonScene} from './djinn/moon.mjs'
+import {academy,academyInit,academyItems,academyPlace,academyScene} from './djinn/academy.mjs'
 import {tests} from './djinn/replays.mjs'
 const places={
-  ...lunarPlaces,
+  ...academyPlace,...lunarPlaces,
   djinnKiln:{name:'The kiln at the end of the rain',links:['sun'],desc:'A little oven of yellow earth with a bench all the way round it. The potter has taken down the washing but left the pegs. There is a heavy smell of wet dust.'},
   djinnSquare:{name:'Qes, the city in the wick',desc:'A camel goes past on the far side of the sun. From the square three flights of steps drop out of sight. Everything here is on a slope.'},
   djinnGate:{name:'The shutters of Qes',links:['djinnSquare'],desc:'Bell ropes hang at every intersection. Deep brown grooves in the cobbles lead from the lower gate to the tower.'},
@@ -17,7 +21,7 @@ const places={
   djinnEye:{name:'The great eye',links:[],desc:'Up close, the lashes are a forest. A silver ladder leads down into a tear.'}
 }
 const items={
-  ...lunarItems,
+  ...academyItems,...lunarItems,
   djinnLamp:{name:'Lamp of Qes',desc:'Equip to use the word on your skin. Rub at a far crossroads, from Ibis Gate to the Jade Estuary, or return to the kiln. A city dangles from the wick.',slot:'charm',traits:{spirit:1},tags:'lamp brass'},
   djinnCoat:{name:'Quartermaster’s sleeves',desc:'When you reach for a latch, these hands remember the way.',slot:'body',tags:'silk cloth garment',traits:{craft:1,blade:1,guard:1}},
   djinnApricot:{name:'Flying apricot',desc:'A little pair of wings folded over the stone. Feed a whole elephant with one at the great eye.',tags:'food fruit seed'},
@@ -28,7 +32,7 @@ const items={
 }
 function init(){
   return {
-    ...lunarInit(),entered:false,menu:'',door:'djinnKiln',known:['light','deep'],seats:{},breath:6,
+    ...academyInit(),...lunarInit(),entered:false,menu:'',door:'djinnKiln',known:['light','deep'],seats:{},breath:6,
     wishes:{},depth:0,air:0,carrying:false,knot:false,crack:false,ribbon:false,blue:false,
     pattern:[],rows:null,pulse:0,awake:false,mount:'',walk:'sun',food:0,water:0,guard:0,
     clues:[],sales:0,seals:0,forts:[],cargo:[],marches:0,flee:-1,stuck:0,bell:'',rescue:false
@@ -43,7 +47,7 @@ function scene(c){
     (missing(c)||'All six words are yours.')+' · Skin '+law(f.seats.wear)+' · breaths '+f.breath+'/6.'
   if(c.at==='djinnEye')return marchScene(c)
   if(wishes[c.at])return wishScene(c)
-  return moonScene(c)
+  return moonScene(c)||academyScene(c)
 }
 function actions(c,add){
   const f=c.f,kiln=c.at==='djinnKiln',square=c.at==='djinnSquare'
@@ -79,6 +83,7 @@ function actions(c,add){
     march(c,add)
   }
   if(wishes[c.at])wishActions(c,add)
+  academy(c,add)
   moonActions(c,add)
   publicLamp(c,add)
 }
@@ -87,4 +92,4 @@ function journal(c){
   if(!f.entered)return
   return 'Rub the equipped lamp at a far crossroads or return to the kiln by Ibis Gate. '+score(f)+'/3 wishes. '+(score(f)>=2?race(c):missing(c)||'Lend your words inside Qes.')
 }
-export default {id:'djinn',title:'The three wishes of Qes',guide:{at:'sun',text:'Find the kiln at the end of the rain. There is a vacancy inside a lamp.'},places,items,init,scene,actions,journal,bonuses,modify,after,tests}
+export default {id:'djinn',needs:['words'],title:'The three wishes of Qes',guide:{at:'sun',text:'Find the kiln at the end of the rain. There is a vacancy inside a lamp.'},places,items,init,scene,actions,journal,bonuses,modify,after,tests}

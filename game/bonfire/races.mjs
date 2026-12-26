@@ -42,7 +42,7 @@ export function judge(c){
           c.mark('races','Rode all three races with Kit')
           c.log('A curl of paper tied with a ribbon. Kit’s will. She leaves the Bed to the dog, the dog to three families in succession and the village racecourse to you. You can draw your own track in chalk.\n\n“Now?”\n\n“When I’m dead, you bloody fool. But you can practise now.”')
         }
-      }else if(record){c.give('coin',2);c.log('Two pennies from the judge.')}
+      }else if(record&&j!==3){c.give('coin',2);c.log('Two pennies from the judge.')}
     }
     finish(f)
   }

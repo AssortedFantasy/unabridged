@@ -12,8 +12,11 @@ const supper=run('supper swap2 swap2 serve dish0 dish1 dish2 dish3 dish4 dish5 t
 const federal=run('land town0 give3 town1 give3 town2 give3 town3 give3 town4 give3 town5 give3 table')
 const chorus=run('march20 march11 meet march10 march00 march21 lantern1 meet march00 march21 march11 meet march20 lantern0 march01 march11 meet march00 march20 lantern0 march11 meet march10 march20 march01 lantern1 call1 meet aunt')
 const golden=run('march20 march11 meet march10 march00 march21 meet march10 march01 march21 meet march00 march20 march11 meet march00 march20 march11 meet march10 march01 train reserve1 meet reins')
+const partition=run('rights pass0 pass1 pass2 table vote seal muster shelter1 convoy0 march21 meet convoy1 march00 march21 meet convoy2 march01 march21 meet march20 march01 meet convoy3 march00 march20 meet convoy4 march20 march01 train reserve1 meet wild')
 const rye=run('cradle choose0 set4 choose4 set4 choose1 set2 choose2 set2 choose3 set0 choose5 set0 warrants writ3x2 houses ratify depart @steppe')
 export const tests=[
+  {name:'private working copy',steps:[start,run('rights pass0 table pin staff marshal1 table recall vote')],check:c=>c.f.d.marshal===-1&&c.f.d.pass[0]&&!c.f.pin},
+  {name:'The long road of Kite',steps:[start,partition,depart,'truce:archive'],check:c=>c.done('truce:perfect')&&c.done('truce:asylum')&&c.has('truceBannerCloth')},
   {name:'A free ring',steps:[start,tour,supper,federal,standard,chorus],check:c=>c.done('truce:perfect')&&c.done('truce:free')&&c.done('truce:aunt')},
   {name:'The bridled wind',steps:[start,supper,standard,golden],check:c=>c.done('truce:perfect')&&c.has('truceRein')&&c.f.shortcut},
   {name:'Bit brings the Diet aboard at Rye',steps:[run('@green @vine @steppe'),walking,run('@truceCamp begin'),standard,full,'truce:wild',rye,'frontier:enter',run('office repair0 open0 repair4 open4 outside'),basin('goH5 goG6 borough legation board3 board4 pactcustoms field roll')],check:c=>c.done('truce:rye0')&&c.state.flags.frontier.fair.leagues[0].pact==='customs'},

@@ -30,7 +30,7 @@ export function invites(c,add){
     })
   }
 }
-const sample=(f,k)=>({...f,leaf:f.then,careers:f.then<6?{}:f.careers})
+const sample=f=>({...f,leaf:f.then,careers:f.then<6?{}:f.careers})
 const memories={n:nel,p:boy,pair,b:bena}
 const mix=c=>c.state.flags.kin?.night?.results[6]===1
 export function squareScene(c){

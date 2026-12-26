@@ -17,6 +17,7 @@ export default {
     gospelWinter:{name:'The First Winter',links:[],desc:'They have laid the table for six. It is dark outside. Inside the green mug there is a little more dark.'}
   },
   items:{
+    gospelNews:{name:'The next day’s paper',tags:'paper book',slot:'offhand',traits:{sight:2,luck:2},desc:'Very little news of importance. The last page has a picture of the market as it will be in some years’ time.'},
     gospelLatch:{name:'The guest bed key',slot:'charm',tags:'key brass',traits:{heart:1,warmth:2},desc:'Small and warm from being passed from hand to hand. A bed for a stranger on the Kitchen Steps.'},
     gospelBolt:{name:'Bolt of the confessional',slot:'offhand',tags:'iron metal',traits:{guard:2,stealth:1},desc:'There is a little square of silence at either end. Both slide quite smoothly.'},
     gospelTide:{name:'A little of the tide',slot:'charm',tags:'sacred shell',traits:{sail:2,spirit:2},desc:'A salt and shifting blue. Even the greatest weight can be lifted on the tide.'},
@@ -48,7 +49,7 @@ export default {
     const f=c.f
     if(!f.start)return
     if(f.trip)return 'Return to 0 with your passengers. From the beach you can resume a voyage.'
-    if(f.end)return endingName(f.end)+' · '+f.saved.length+'/5 brought ashore. '+(boothNote(f.booth)||'The beach at Rimhaven stays open.')
+    if(f.end)return endingName(f.end)+' · '+f.saved.length+'/5 brought ashore. '+(boothNote(f.booth)||(f.saved.length===5&&!f.bet?'Bet would like a passage of her own from the Broad Lip.':'The beach at Rimhaven stays open.'))
     if(!f.boat)return 'Borrow Teeth from the seine on the Broad Lip and take them to the butcher’s block on the Kitchen Steps. Or try a pudding boat.'
     if(!f.gate)return 'Open a passage at the Broad Lip. Give the seine Teeth and the altar cloth Breath, or ask more gently.'
     if(!f.saved.includes('hare')||!f.door)return 'The Seven Swallows · '+(f.saved.includes('hare')?'Hare safe.':'Bring back Hare at 6.')+' '+(f.door?'You have the key.':'A door stands at 7.')+' Take separate voyages if needed.'

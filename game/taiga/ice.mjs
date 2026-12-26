@@ -95,7 +95,7 @@ export function iceActions(c,add,i,d){
   const st=beds[f.shelf]
   const reset=()=>{f.moves=0;f.pieces=st.crew.map(s=>s[0]);f.pin=-1}
   if(!f.pieces.length){
-    add('split','Open the ice · '+st.name,{group,hint:'Call sleepers into a shaft. Unlimited attempts. Finish by daylight for a gem.'},()=>{
+    add('split','Open the ice · '+st.name,{group,hint:'Call sleepers into a shaft. Finish by daylight for a gem. After dark you can hold one still.'},()=>{
       reset();c.log(st.entry+'\n\nEach call moves everyone one square towards it unless the rock or a wall stops them. They can pass through each other. The shaft lifts them out on contact. They can survive the dark, but you have daylight for only '+st.limit+' calls to find the gem.')
     })
     return
@@ -114,5 +114,6 @@ export function iceActions(c,add,i,d){
       add('hold'+k,'Hold the '+st.crew[k][1],{group,hours:0,hint:'Keep this one still for one call.'},()=>{f.pin=k})
     }
   }
+  if(f.pin>=0)add('unpin','Release the hold',{group,hours:0},()=>{f.pin=-1})
   add('refreeze','Refreeze this chamber',{group,hint:'Start these sleepers over. Keep the other rescues.'},reset)
 }

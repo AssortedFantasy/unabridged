@@ -61,6 +61,12 @@ function valid(c,k){
   return f.out&&c.at===end&&f.trail.slice(-reach(c)).includes(start)&&!(k in f.days)
 }
 export const ready=c=>Object.keys(ways).filter(k=>open(c,k)&&valid(c,k))
+export function nearby(c){
+  // Suggest departures only. Other modules may add much shorter roads.
+  const options=Object.entries(ways).filter(([k,[from]])=>from===c.at&&open(c,k)&&!(k in c.f.days))
+  if(!options.length)return ''
+  return ' From here · '+options.map(([k,[,to]])=>c.place(to).name+((k==='moon'||k==='penny')&&reach(c)<4?' (four by the main roads)':'')).join(' or ')+'.'
+}
 export function roam(c,add){
   const f=c.f
   if(!f.out)return

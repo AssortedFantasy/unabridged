@@ -37,7 +37,7 @@ export function liftScene(c){
     ].join('\n\n')
   }
   return [
-    !enrolled(l)?'Two pairs of feet above you. Eight athletes in all, four on each side. On the level below, a woman in a boiler suit sits at the foot of the moving chimney. “I’ve got a spare pair of gloves,” she says. “See what the game looks like from here.”':
+    !enrolled(l)?'Eight pairs of feet above you, four on each side. On the level below, a woman in a boiler suit sits at the foot of the moving chimney. “I’ve got a spare pair of gloves,” she says. “See what the game looks like from here.”':
       'Dolly’s programme · '+l.cleared.length+'/'+contracts.length+' shifts passed, '+l.stars.length+' stars. '+(mate(l)?.[1]||'Solo')+'. '+routeText(l.rail)+'.',
     l.record?'Last night · '+l.record.summary+'. '+drums(l.record.steps)+'.':'',
     l.cleared.includes(6)?'All along the rail children have been practising their signatures on the iron.':'',

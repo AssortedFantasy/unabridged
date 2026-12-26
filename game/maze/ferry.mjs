@@ -84,6 +84,18 @@ export function finish(c,m,s,port){
     c.log('A lantern goes up at the deep landing. A family can come and go now without passing through company gates.')
     c.give('salt',1)
   }
+  if(newPort&&['lock','heat','well'].includes(id)){
+    const open=['lock','heat','well'].every(k=>f.voyages[k]?.ports.includes(port))
+    if(open&&port==='D'){
+      c.mark('depths','Opened a free passage from the glassworks to the Lantern Sea')
+      c.log('Three lanterns are burning in a straight line. On the far side of the well a man on a black beach has raised a fourth. You can now ride with Madder to the Lantern Sea and back.')
+    }
+    if(open&&port==='X'){
+      c.mark('upper','Reached all three high quays in the glassworks')
+      c.give('mazePin')
+      c.log('A messenger has come down from the ridge with the old quarry badge. Three holes in a disc of tin. The sick can go up the hill the same way the ore used to go.')
+    }
+  }
   if(got(f,'fist')&&got(f,'well')&&!got(f,'cradle')&&!prior)c.log('“My girl,” Folt whispers. Madder keeps answering those notes, one for each of the calves still trapped in the glass. The pilot turns the nursery chart over and offers you the reins.')
 }
 function optionsFor(c){
@@ -143,6 +155,7 @@ export function ferryScene(c){
   const names=waiting(f).map(k=>legs[k].name)
   return [f.run?'Paused · '+mapFor(f).name:names.length?'Waiting · '+names.join(', '):'The evacuation is over.',
     'Fitting · '+outfit(f)[0]+'.',
+    got(f,'lock')&&(!c.done('maze:depths')||!c.done('maze:upper'))?'Lock, hall and well landings · '+['lock','heat','well'].map(id=>f.voyages[id]?.ports.join('/')||'—').join(' · ')+'. Light all three D lanterns for the Lantern Sea. Three X landings earn a quarry badge.':'',
     f.home==='D'?'Two calls from deep water.':f.home?'A calf rubs its jaw against a fence post.':''].filter(Boolean).join(' ')
 }
 export function navigation(c,add){

@@ -32,7 +32,7 @@ function bears(c,add,i){
   const f=c.f,group='The bear road'
   if(i===house&&c.done('taiga:redds')&&!f.bell)add('bells','Ask about the bundle of bells',{group,hint:'Lay a scent trail to keep the bears off the inhabited banks.'},()=>{
     f.bell=true
-    c.log('“Bears where we haven’t had bears in my lifetime.” Ul turns up the bottom of her skirt. A line of green stitches goes halfway round it. “Fine for me. The children need to get up the path to school.”\n\nHang bells over the red gravel. When the salmon rise, one bear from each of the Burn, Mill and Cradle Wood follows the nearest bell. Each bed feeds one. Bells must lie within two rows and at least one column away from home. Test the paths here as often as you like.')
+    c.log('“Bears where we haven’t had bears in my lifetime.” Ul turns up the bottom of her skirt. A line of green stitches goes halfway round it. “Fine for me. The children need to get up the path to school.”\n\nHang bells over the red gravel. Ul can call one bear from each of the Burn, Mill and Cradle Wood to a separate feeding place. A bell must lie within two rows and at least one column away from home. Test the paths here as often as you like.')
   })
   if(!f.bell||f.report)return
   if(f.redds.includes(i)){

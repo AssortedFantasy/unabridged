@@ -149,7 +149,7 @@ export function lampActions(c,add){
   else if(!learn)add('tip','Ask for a clue',{hours:0,group:'Help',hint:'After a missed hour Illi can show the whole line.'},()=>c.log(row.clue))
   add('lens','Check the six bulbs',{hours:0,group:'Help'},()=>{p.rack=true;c.log('A little pair of lenses swings down.')})
   if(j){
-    add('undo','Take back one roll',{hours:0,group:'Clock'},()=>{p.plays.pop();p.borrow='';c.log('A back tooth clicks.')})
+    add('undo','Take back one roll',{hours:0,group:'Clock'},()=>{p.plays.pop();p.borrow='';if(!p.plays.length)p.led=false;c.log('A back tooth clicks.')})
     add('wind','Start this hour again',{hours:0,group:'Clock',hint:learn?'Start fresh or follow Illi.':''},()=>{p.plays=[];p.borrow='';p.led=false;c.log(row.opening)})
   }
   add('quit','Put the hour aside',{hours:0,group:'Clock',hint:'Discard this attempt. Walking away instead keeps it.'},()=>{f.puzzle=null;c.log('The clock comes to a stop.')})

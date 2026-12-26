@@ -18,7 +18,7 @@ const play=[
 export const stage={
   title:'The taxing of the dead',
   issue:'The first public performance of a new comedy. You have to amuse a crowd of taxpayers and satisfy a censor whose brother is mentioned by name in the second act. You are behind the curtain with a fistful of strings.',
-  advice:'Try knocking at his own grave, invoking the law and dancing. If the censor still objects, show the tax receipts.',
+  advice:'Try knocking at his own grave, invoking the law and dancing.',
   start:()=>({laughs:0,leave:0,played:[]}),
   view:s=>'Laughter '+s.laughs+'/3 · Censor '+s.leave+'/3. Get both to three in three acts.\n\n'+(play[s.played.length]?.[0]||'The curtain comes down too soon. Recast the play.'),
   play(s,act,finish){
@@ -75,7 +75,7 @@ const hawk=[3,1,4,5,4,2]
 export const guide={
   title:'The heron nursery',
   issue:'A young night heron has walked into the path of a hunting hawk. It will follow a whistle for a few steps at a time. The guide has been watching the hawk all week and knows the places where it turns.',
-  advice:'Wait at Ash until the hawk passes Fir. Cross Fir, Elm and the Mere, waiting under Elm for the hawk to leave the water.',
+  advice:'Wait at Ash until the hawk passes Fir. Then go through Fir and Elm to the Mere.',
   start:()=>({bird:0,t:0}),
   view:s=>'Heron at '+glades[s.bird]+' · '+(6-s.t)+' whistles to reach Mere.\nHawk is above '+glades[hawk[s.t%6]]+'. Next three perches · '+[1,2,3].map(i=>glades[hawk[(s.t+i)%6]]).join(', ')+'. Don’t meet or pass it. A rest also uses one whistle.\n\nAsh meets Fir and Oak. Fir meets Elm and Yew. Oak meets Yew. Elm and Yew meet Mere.',
   play(s,act,finish){

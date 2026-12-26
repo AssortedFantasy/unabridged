@@ -31,17 +31,15 @@ export function begin(c,id){
   const h=c.f.hearing={id}
   if(id==='FM')h.pieces=[]
   if(id==='BM'){h.left=1;h.right=2}
-  if(id==='FW'){h.start=c.rand(3);h.errors=0}
+  if(id==='FW'){h.start=c.rand(3);h.errors=0;h.tests=[]}
   c.log(pacts[id][1])
 }
 const allot=(h,who)=>h.pieces.reduce((s,w,i)=>s+(w===who?years[i]:0),0)
 const age=h=>7+allot(h,'boy')
 const depth=i=>(i+1)*2
 const airCost=h=>1+Math.floor(h.picked.length/2)
-function testimony(h) {
-  const [a,b,d]=[0,1,2].map(i=>smiths[(h.start+i)%3])
-  return a+' says “'+b+' took the bronze.”\n'+b+' says “I didn’t touch it.”\n'+d+' says “It wasn’t '+a+'.”'
-}
+const bells=i=>smiths.filter((_,j)=>i!==j).join(' and ')
+const reading=(h,i)=>bells(i)+((h.start+1)%3===i?' · clear tone':' · dull tone')
 export function hearing(c) {
   const f=c.f,h=f.hearing
   const lines=[label(h.id)+' · '+pacts[h.id][0]]
@@ -53,8 +51,9 @@ export function hearing(c) {
       'West '+h.left+' · East '+h.right+'. The gears are dry. An oiler could turn them separately.');break
     case 'VM':lines.push('Small May’s bridegroom coat swore a binding vow on his behalf. It can walk and it is looking for a body. A marriage renounced by both parties would reduce it to harmless wool.',
       f.captive?'Dame Hester waits with her hands folded.':'The empty sleeve of a red riding habit hangs from a nail.');break
-    case 'FW':lines.push('The dead tell the truth. The thief is alive, passing for dead, and always lies. Return the living founder to Feast.',testimony(h),
-      h.errors?'If a speaker lies, the speaker must be the thief. Try supposing each guilty in turn.':'');break
+    case 'FW':lines.push('One founder is alive and must go back to Feast. The dead can put their hands through a sounding bell without damping it. A living hand dulls the note. Try the brothers in pairs.',
+      ...(h.tests||[]).map(i=>reading(h,i)),
+      h.errors?'You have already sent a dead man to Feast.':'The bailiff offers a gem for a correct first judgment.');break
     case 'BW':lines.push(h.trip?'Depth '+h.z+' · Speed '+h.speed+' (positive sinks) · Air '+h.air+' · Next move costs '+airCost(h)+'.':'Ride an inverted bell down and back. Start with 16 air, +3 for haul 2 or a Loft harness, +2 for sending the gaoler away on horseback.',
       'Stop exactly at depths 2, 4, 6 and 8 to collect the parties. Pick up at least two and come back to zero. More passengers cost air. A failed dive loses no one.',
       h.trip?'Aboard · '+(h.picked.map(i=>bathers[i]).join(', ')||'nobody'):'');break
@@ -137,14 +136,25 @@ export function hearingActions(c,add,open){
       f.freed=true;c.give('gryphonCoat');sign(c,h.id,'It comes back in a familiar stiff hand. “No.” The coat crumples like a sail in a dead calm.')
     })
   }
-  if(h.id==='FW')for(const [i,name] of smiths.entries())add('blame'+i,'Send '+name+' home',{hint:'A mistake costs time.'},()=>{
+  if(h.id==='FW')for(const [i,name] of smiths.entries()){
+    if(!h.tests?.includes(i))add('tone'+i,'Test '+bells(i),{group:'The great bell'},()=>{
+      h.tests??=[]
+      h.tests.push(i)
+      c.log(reading(h,i)+'. '+[
+        'Hob, left to himself, begins very quietly to sing the second part.',
+        'Penn runs a finger along the edge of his collar. The other two have collars cut from the same bolt.',
+        'Folly turns his back. There is a patch on his coat in the shape of a bird.'
+      ][i])
+    })
+    add('blame'+i,'Send '+name+' home',{group:'Judgment',hint:'A mistake costs the gem.'},()=>{
     if(i!==(h.start+1)%3){
       h.errors++;c.log('The founder walks straight through the bailiff. One of the dead.');return
     }
     f.judge=!h.errors
     if(f.judge)c.give('gem')
     sign(c,h.id,name+' takes a long, shuddering breath. “I couldn’t bear to be without them.” The other two spread out their hands. For the first time you see that they are all holding the bag together.'+(f.judge?' The bailiff pays you a stone.':''))
-  })
+    })
+  }
   if(h.id==='VW'){
     add('walk','Let the widow go with him',{hint:'A road for the dead. Hester can answer letters from Wake.'},()=>{
       f.dance='walk';sign(c,h.id,'A young man in the crowd starts to cry. She hands him her red boots. “I’ll want these back, mind.” They make a figure of eight and vanish between the turns.')

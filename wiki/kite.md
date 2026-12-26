@@ -66,6 +66,8 @@ Earn your spur in [Burel](gryphon.md) or deliver four different timely fares to 
 
 Take the palace in Burel and launch Kettle to travel between the promenade and the high mews. Kettle can lift whole towns in the lining. A live tree in Under costs no extra air with the Gryphons of Burel.
 
+If the white brood comes to live on the promenade, there’s room for two extra seats and they can scout three hours of open sky weather.
+
 Winning the postman’s round or buying the Hornet at the pier gives a Hornet wing. In [the dragon valley](wyrm.md), the wing or the racing title unlocks a gust in aerial combat. Sell Heavy pennies at any dock for 4 coin apiece or use them at Supper.
 
 ## Spoilers

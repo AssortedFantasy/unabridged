@@ -31,7 +31,7 @@ The Fork of the extra guest from [The Wedding Breakfast](pair.md), the old wood 
 
 After making your pact on the Antler Stair, visit **Veil House** as yourself outside the ball. Look under the coin tray. You can do this even after parting from Tuesday.
 
-Follow a penny through six pockets. Each account names the people whose marks you need in order. **Take the mark** before paying again. Clockwise from Viol come Job, Otter, Snap, Lace and Linn, then Viol again.
+Follow a penny through six pockets. Starting a run takes one hour. Each account names the people whose marks you need in order. **Take the mark** before paying again. Clockwise from Viol come Job, Otter, Snap, Lace and Linn, then Viol again.
 
 - Heads travels one pocket clockwise. Tails travels two back. An edge roll goes one back.
 - The red penny follows its own route. Land in its pocket and you spend a hide. Without a hide you lose that attempt. You keep finished accounts, promises and the people you’ve met.
@@ -41,7 +41,7 @@ Follow a penny through six pockets. Each account names the people whose marks yo
 
 Finish two accounts and go back to the Antler Stair as yourself. Under it, you and another rider share four steps per stride. Spend a spur for one horse to stop completely. **Only landing counts**. Jump over trouble, land on apples for more spurs and aim to bring both horses to 24 together. The route previews available protections, what you’ll spend and where each horse lands.
 
-You can restart the ride at no cost. Completed rides keep their evidence and wishes. The best apple count comes from a single ride. The hearing can wait while you ride again. An unfinished ride pauses when you leave the stall.
+You can undo the last stride before the finish, including any help you used after it, or restart at no cost. Completed rides keep their evidence and wishes. The best apple count comes from a single ride. The hearing can wait while you ride again. An unfinished ride pauses when you leave the stall.
 
 ### The handglass
 

@@ -1,4 +1,4 @@
-import {seats,flag,ring,claim,town,home,choose,near,first,townsOf,phrase,writ,paragraphs,list,dot} from './dominions.mjs'
+import {seats,flag,ring,claim,town,home,choose,near,townsOf,phrase,writ,paragraphs,list,dot} from './dominions.mjs'
 import {neighbour} from './supper.mjs'
 
 // Each pair of blows visits fresh ground on the first circuit. The second
@@ -25,7 +25,34 @@ const blow=(f,side)=>{
 }
 const next=r=>beats[r]?town[beats[r][0]]+' '+beats[r][1]+' and '+town[beats[r][2]]+' '+beats[r][3]:''
 const reset=()=>({order:[-1,-1,-1],lantern:-1,call:-1,reserve:-1})
-export const muster=()=>({...reset(),round:0,station:[-1,-1,-1],hits:ring.map(()=>0),spent:[],calls:[],held:0,heard:0,cut:0,stores:0,shortcut:false})
+export const muster=()=>({...reset(),round:0,station:[-1,-1,-1],hits:ring.map(()=>0),spent:[],calls:[],held:0,heard:0,cut:0,stores:0,shortcut:false,exile:-1,trainAt:-1,trainTo:-1})
+const exodus=[
+  'Siv has taken her tent down. With the great canvas spread across their shoulders the nine squadrons look like one enormous white bird, climbing out of the grass.',
+  'No ship of the line answers the signal. Then the washing starts to come down. A hundred thousand little sails on ropes across the sky. The people have kept their own navy.',
+  'Three notes on a hunting horn and the divers are coming up. The last man through the hatch is Dal with both arms full of boots.'
+]
+function caravan(c,add){
+  const f=c.f
+  if(f.signed.length===3)return
+  const k=seats.find(j=>!f.signed.includes(j)),a=choose(add,flag[k]+' in exile')
+  const origins=ring.filter(i=>home[i]===k)
+  if(f.exile===-1){
+    for(const i of origins)a('shelter'+i,'Offer asylum at '+town[i],
+      'Escort the civilian train. Adds 2 where it stops. Moves one step per beat. Promise to keep '+origins.map(j=>town[j]).join(' and ')+' together after the war.',()=>{
+        f.exile=k;f.trainAt=i
+        c.log(exodus[k]+'\n\n“Promise us one thing,” asks the youngest. “If we have to leave, let us stay together.” You give your word. The train will shelter no one until you order a stop.')
+      },'',1)
+    return
+  }
+  for(const delta of [-1,0,1]){
+    const i=(f.trainAt+delta+6)%6
+    if(f.trainTo!==i)a('convoy'+i,(delta?'Bring the train to ':'Dig in at ')+town[i],
+      outlook({...f,trainTo:i})+'. Next beat it starts at '+town[i]+'.',()=>{f.trainTo=i;c.log('The drivers lay out the route. '+outlook(f))})
+  }
+  if(f.trainTo!==-1)a('standDown','Hold the train in reserve','No defence. Stay at '+town[f.trainAt]+'.',()=>{
+    f.trainTo=-1;c.log('You send them under cover. '+outlook(f))
+  })
+}
 const own=(f,k)=>townsOf(f.d,k)
 const interest=(f,k)=>f.d.pass[k]||f.d.map[claim[k]]===k
 const power=(f,k,i)=>1+Number(own(f,k).length>=2)+Number(f.d.marshal===k)+Number(interest(f,k)&&claim[k]===i)
@@ -36,13 +63,22 @@ const reaches=(f,k,i)=>{
   })
   return bases.some(j=>j===i||near(i,j))||(interest(f,k)&&claim[k]===i)
 }
+export function forceReview(f,signed){
+  const ready={...f,signed}
+  const muster=seats.map(k=>{
+    if(!signed.includes(k))return flag[k]+' · no company'
+    const sites=ring.filter(i=>reaches(ready,k,i)).map(i=>town[i])
+    return flag[k]+' · '+power(f,k,-1)+(interest(f,k)?' (+1 at '+town[claim[k]]+')':'')+' · supplied at '+(sites.length===6?'every town':list(sites))
+  })
+  return 'If summoned to defend the mare, each company can cover one town. Holding two or more flags adds one strength. A passage or outright claim adds one there. Only one forced march normally reaches beyond supply.\n'+muster.join('\n')
+}
 const long=(f,k,i)=>i>=0&&(!reaches(f,k,i)||(f.station[k]>=0&&f.station[k]!==i&&!near(f.station[k],i)))
 const forced=(f,orders=f.order)=>seats.filter(k=>long(f,k,orders[k]))
 const limit=f=>f.stories.length===6&&!f.shortcut?2:1
 const strength=(f,i,orders=f.order)=>{
   const garrison=f.hits[i]===0?1:0
   const guard=seats.reduce((n,k)=>n+(orders[k]===i?power(f,k,i):0),0)
-  return garrison+guard+Number(f.lantern===i)+Number(f.call===i)+Number(f.reserve===i)
+  return garrison+guard+Number(f.lantern===i)+Number(f.call===i)+Number(f.reserve===i)+2*Number(f.trainTo===i)
 }
 const prediction=(f,s,orders=f.order)=>{
   const [i,n]=blow(f,s),p=strength(f,i,orders)
@@ -58,13 +94,14 @@ export function warScene(f){
     'Towns guard themselves for 1 until breached. A second breach costs the town. Every town comes under attack twice. Hold eight blows to keep the god out of the saddle. A lost campaign lets you redraft from scratch.',
     'Each signatory may reinforce one target. Strength 1 + 1 with two or more towns + 1 as marshal + 1 at its special interest if held or granted passage. Exact defence lets you hear the rider’s voice. Excess defence cuts her tack.',
     'A company marches one town either way around the ring or stays put. Let it rest for one beat to regain full range. It also needs a supply base at or next to its target (a holding or a free home town), or an interest there with access.',
-    'One forced march per beat ignores both restrictions. Each chartered or free town can light a beacon once per ride for 1. Each embassy can lend one courier for 1 anywhere. Bring bread to train reserves. All orders can be changed before the blow.',
+    'One forced march per beat ignores both restrictions. Signatories who shared a dish also share bases. Each chartered or free town can light a beacon once per ride for 1. Each embassy can lend one courier for 1 anywhere. Bring bread to train reserves. All orders can be changed before the blow.',
     'The first six voices may let you reach the child in the armour. Five cuts let you take the reins. You can earn both.'
   ])
   return paragraphs([
     'Beat '+(f.round+1)+'/6 · '+beats[f.round][4],
     outlook(f)+'\n'+dot([next(f.round+1)&&'Next · '+next(f.round+1),'Forced '+forced(f).length+'/'+limit(f)+(limit(f)>1?' (second march once)':''),f.stores+' reserves']),
     phrase(f)+'\n'+status(f),
+    f.exile>=0?flag[f.exile]+' train · '+town[f.trainAt]+' → '+(town[f.trainTo]||'reserve')+'. Choose a stop each beat to add 2.':'',
     f.round===0?'Match the blow to hear a voice, exceed it to cut tack. A breach silences the town’s guard. Hold eight of twelve blows. Read field orders for movement.':''
   ])
 }
@@ -85,6 +122,8 @@ function resolve(c){
   if(f.call>=0)f.calls.push(seats.find(k=>f.favour[k]&&!f.calls.includes(k)))
   if(f.reserve>=0)f.stores--
   if(forced(f).length>1)f.shortcut=true
+  if(f.trainTo>=0)f.trainAt=f.trainTo
+  f.trainTo=-1
   f.station=f.order;Object.assign(f,reset());f.round++
   if(f.held+2*(6-f.round)<8){
     f.failed=true
@@ -100,9 +139,9 @@ export function ride(c,add){
   const war=choose(add,'The returning rider')
   if(f.failed){
     war('retry','Overtake the mare','Reset the campaign, including wounds and spent beacons. Keep unspent reserves.',()=>{
-      Object.assign(f,muster(),{failed:false,stores:f.stores});c.log('The road doubles back. The tents are standing again. You ride in ahead of the whistle.')
+      Object.assign(f,muster(),{failed:false,stores:f.stores,exile:f.exile,trainAt:f.trainAt});c.log('The road doubles back. The tents are standing again. You ride in ahead of the whistle.')
     },'',3)
-    war('amend','Call the powers back','Reopen the draft with all embassy work and unspent reserves intact.',()=>{
+    war('amend','Call the powers back','Reopen the draft with all embassy work and unspent reserves intact. Releases the train from its bargain.',()=>{
       Object.assign(f,muster(),{failed:false,signed:null,marching:false,page:0,stores:f.stores})
       c.log('Her stride is so long that when you get to the place where her second forefoot should fall, they are still setting up the tent.')
     },'',3)
@@ -118,6 +157,7 @@ export function ride(c,add){
     f.help=!f.help;c.log(f.help?'You spread out the book on a saddle blanket.':'You fold the book into your coat.')
   })
   if(f.help)return
+  caravan(c,add)
   const army=choose(add,'Allied companies')
   for(const k of f.signed){
     for(const side of [0,1]){
@@ -144,6 +184,6 @@ export function ride(c,add){
   aid('train','Train a reserve','Up to two in hand. A reserve adds 1 to any defence.',()=>{
     f.stores++;c.log('One loaf between four. You find four people willing.')
   },f.stores>=2?'Both reserve tents full.':'',3,{bread:1})
-  war('cancel','Recall all orders','Clear provisional orders for this beat.',()=>{Object.assign(f,reset());c.log('The trumpeter sounds the recall.')})
+  war('cancel','Recall all orders','Clear provisional orders for this beat.',()=>{Object.assign(f,reset(),{trainTo:-1});c.log('The trumpeter sounds the recall.')})
   war('meet','Meet the blows',outlook(f)+'. Unassigned companies rest.',()=>resolve(c),'',1)
 }

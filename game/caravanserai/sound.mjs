@@ -1,5 +1,6 @@
 // The Sound is one place. The punt and the animals occupy independent cells in
 // a 4×4 grid. Only manoeuvres advance the four local beats. No time-based tick.
+import {stationInit,station,deskText,note,origin} from './station.mjs'
 export const sound='caravanseraiSound'
 export const names=['Turnstone','Button','Kettle']
 const short=['cow','calf','bull']
@@ -43,6 +44,7 @@ const deep=(c)=>c.f.call||c.f.horn||c.done('road:choir')
 const progress=f=>f.animals.map((p,k)=>names[k]+' '+short[k]+' '+address(p)).join(' · ')
 const dry=f=>f.flood?[]:[2,7,9].filter(i=>closed(i,f.tide))
 export const soundInit=()=>({
+  ...stationInit(),
   boat:0,animals:[8,1,11],tide:0,flood:false,turns:0,marks:[],ports:[],beasts:[],moor:-1,course:0,trip:0,best:0
 })
 export function launch(c,add){
@@ -58,6 +60,7 @@ export function launch(c,add){
 }
 export function soundScene(c){
   const f=c.f,p=f.boat
+  if(f.stationPage)return deskText(f)
   const plan=[0,4,8,12].map(n=>[n,n+1,n+2,n+3].map(i=>{
     const herd=f.animals.flatMap((a,k)=>a===i?[short[k]]:[])
     const signs=[...(i===p?['you']:[]),...herd]
@@ -69,7 +72,7 @@ export function soundScene(c){
   const task=!f.breach?'Guide the bull to D4 to break the clay gate.':!f.homeHerd?'Bring the cow and calf together at A4, D1 or D4 and land with them.':f.course?'Migration trial · visit '+address(f.course)+' together. '+f.trip+' moves.':'The herd winters at '+goal[f.homeHerd]+'. Visit the ferry at B4 or the old kiln at A2.'
   const detail=p===15&&f.breach?'One immense footprint in the wet clay. Beyond the gate a copper river unrolls slowly under the mountain.':terrain[p][1]
   const next=[2,7,9].filter(i=>closed(i,(f.tide+1)%4)).map(address)
-  return label(p)+' · '+detail+'\n\n'+plan+'\n\n'+task+
+  return label(p)+' · '+detail+'\n\n'+plan+'\n\n'+task+(note(f)?'\n'+note(f):'')+
     '\n'+(f.flood?'Fresh water opens every passage.':phases[f.tide]+' water · next '+phases[(f.tide+1)%4]+(next.length?' shuts '+next.join(', '):''))+'. Lens '+f.lens+'/9. '+(f.moor>=0?names[f.moor]+' anchored. ':'')+
     '\nCall along rows and columns. A whistle draws one square, a knock drives one away. Rock blocks sound. Shut squares block entry only.'+
     (!deep(c)?' Only a whistle works on Kettle until you make a bull horn at Tin Beach.':'')+
@@ -85,7 +88,7 @@ function advance(c){
   }
 }
 function shift(c,k,way){
-  const f=c.f,a=f.animals[k],p=f.boat,d=direction(a,p)*way
+  const f=c.f,a=f.animals[k],p=origin(f),d=direction(a,p)*way
   if(k===f.moor||!clear(a,p)||way<0&&k===2&&!deep(c)||!near(a,d)||dry(f).includes(a+d))return a
   return a+d
 }
@@ -208,6 +211,8 @@ function settle(c,add){
 }
 export function soundActions(c,add){
   const f=c.f
+  if(f.homeHerd)station(c,add,advance)
+  if(f.stationPage)return
   navigate(c,add);signals(c,add);shore(c,add);settle(c,add)
   if(f.course)add('cancel','Stop counting the crossing',{hours:0,group:'The migration',hint:'Stay here. Take another trial from any shore with the pair.'},()=>{
     f.course=0;c.log('The pilots wipe the slate clean.')

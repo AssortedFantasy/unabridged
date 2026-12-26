@@ -52,8 +52,13 @@ export function launch(c,add){
   }
   const needBook=f.boat==='book'&&!c.state.bag.fenBoat
   const disabled=!f.boat?'Ready a boat on the Kitchen Steps.':!f.gate?'Open a way through the lip.':needBook?'Recover the folding coracle or change boats.':''
+  if(f.end&&f.saved.length===5&&!f.bet)add('mother',f.invited?'Leave Bet ashore':'Invite Bet for a passage',{hours:0,hint:'Visit 7, 4 and 1 in order, then bring her home in one trip. She takes the line.'},()=>{
+    f.invited=!f.invited
+    c.log(f.invited?'“I keep thinking,” she says, “there’s something I should have brought back from there.” She takes the line off the post. “We’ll start at the door. Come back by the cupboard and stop at the little flags.”':'Bet makes fast the line.')
+  })
   add('launch','Go down the throat',{disabled,hint:disabled?'Your boat and passage are reusable.':duration(c)+' strokes · '+vessels[f.boat].seats+' seat(s). '+(talents[f.hand]||'Carry a miracle on your tongue for an advantage.')+(f.packed?' Bread packed.':'')},()=>{
     f.trip={boat:f.boat,gate:f.gate,sign:f.hand,left:duration(c),turn:0,p:0,cargo:[],last:0,cool:0,leap:false,boot:false,fish:!!c.state.bag.shIce,door:false,feast:false,asked:false}
+    if(f.invited)f.trip.mother=0
     c.move('gospelGullet')
     c.log('When your boat goes over the lip the people on the beach close their eyes.\n\nThe sea goes on inside. There is a little more of it than you would expect. A row of landing stages stands above the current. Against each is a number cut deep in the gum.')
   })
@@ -65,8 +70,9 @@ export function afloat(c){
   const carried=[...t.cargo.map(k=>names[k]),t.boot&&'boot',t.fish&&'sprat',t.door&&'door key'].filter(Boolean)
   return bank(t.p)+' — '+banks[t.p]+'\n\n'+t.left+' strokes left · '+usedSeats(t)+'/'+vessels[t.boat].seats+' seats · Aboard: '+(carried.join(', ')||'just you')+'.'+
     '\n\n0 Lip (return) · 4 Press (supplies) · 7 Door · 8 Fall (loss).'+(nearby?' Waiting: '+nearby+'.':'')+
-    '\n\nCurrent now and next: '+Array.from({length:6},(_,i)=>current(splash(t,i))).join(' / ')+'. '+(t.sign==='Teeth'||t.cargo.includes('pin')?'Safe from the scraping tooth.':'Tooth strikes '+tooth(t)+' then '+tooth({...t,turn:t.turn+1})+' (−2 strokes).')+
-    (t.sign?' '+t.sign+' — '+talents[t.sign]+(t.cool?' Rest '+t.cool+'.':''):'')
+    '\n\nCurrent now and next: '+Array.from({length:6},(_,i)=>current(splash(t,i))).join(' / ')+'. '+(t.sign==='Teeth'?'':t.cargo.includes('pin')?'Safe from the scraping tooth.':'Tooth strikes '+tooth(t)+' then '+tooth({...t,turn:t.turn+1})+' (−2 strokes).')+
+    (t.sign?' '+t.sign+' — '+talents[t.sign]+(t.cool?' Rest '+t.cool+'.':''):'')+
+    (t.mother!==undefined?'\n\nBet is with you. Next — '+bank([7,4,1,0][t.mother])+'.':'')
 }
 function returnTrip(c,success){
   const f=c.f,t=f.trip
@@ -76,6 +82,11 @@ function returnTrip(c,success){
     return
   }
   c.log('The women on the hem look up. Above you the roof of the world is full of little white birds.')
+  if(t.mother===3){
+    f.bet=true;f.invited=false;c.mark('bet','Brought Bet home with the morning paper')
+    c.give('gospelNews');c.xp('lore',3)
+    c.log('That evening, over tea, Bet opens the paper. A child has lost a scarf. Somebody is giving away a dog. There will be a frost.\n\nFor seven winters the Gospel has been the only paper you could buy on the beach. She makes Hare stand up and read every word of this one aloud. When he comes to a notice about the drains she shuts her eyes.\n\n“Read that bit again.”')
+  }
   if(t.door&&!f.door){f.door=true;c.mark('door','Brought back the latchkey of the world')}
   for(const k of t.cargo){
     f.saved.push(k);c.log(arrive[k]);c.xp(k==='hare'?'heart':'wild',2)
@@ -93,7 +104,14 @@ function row(c,p,desc){
   t.last=t.p;t.p=p;t.turn++;t.left-=hit?3:1
   if(t.cool)t.cool--
   c.log(desc+(hit?' A great square tooth scrapes a yard of paint off you. Two extra strokes gone.':''))
-  if(p<=0||p>7||t.left<=0)returnTrip(c,p<=0)
+  if(p<=0||p>7||t.left<=0)return returnTrip(c,p<=0)
+  if(t.mother!==undefined&&[7,4,1][t.mother]===p){
+    c.log([
+      'Bet goes up to the door and puts her head to the letter box. You ask what she can see. “An awful lot of milk bottles. A pair of shoes.” She puts her hand through the slot and draws out a newspaper. It comes out damp and folded like a wing.',
+      'From the press Bet takes one of her own good linen sheets. She lays the paper flat in a fold of it and winds the handle of the press until the salt runs out. “If you get the ink on the cloth they come and charge you for a second copy.”',
+      'Under the white flags she sits down and hangs the paper in the breeze. For the first time you notice the date. It is the morning after the last cut. “Just to be sure,” she says.'
+    ][t.mother++])
+  }
 }
 function ways(c,add){
   const f=c.f,t=f.trip,s=splash(t)

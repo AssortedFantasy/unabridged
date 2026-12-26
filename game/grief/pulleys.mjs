@@ -65,7 +65,7 @@ export function pulleyScene(c,r){
     (a.pos===r.to?'All in place. Lower them together.':
       'Left wheel turns Pike, Wash, May, Slip. Right turns Wash, Dye, Loft, May. Back reverses a wheel. Lower everything together. You can go over the allowance.')+
     (r.dye&&!t.cover?'\n'+(a.splash?'The dye has splashed.':r.goods[0]+' must avoid Dye for full pay.'):'')+
-    (wind(r,a)?'\nA gust exchanges Wash and May after every even pull.'+(a.pulls%2?' Gust on this pull.':''):'')+
+    (wind(r,a)?'\nA gust exchanges Wash and May after every even pull.'+(a.pulls%2?' Gust on this pull.':'')+(r.alwaysWind?' Too strong for a check line.':''):'')+
     '\nRig · '+features(n.cloth)+(t.black?', long skirt':'')+(c.f.layout==='window'?', yard window gives one extra pull':'')+'.'
 }
 export function start(c,k,r){

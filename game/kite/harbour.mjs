@@ -4,6 +4,10 @@ const where=(r,n)=>['Rim','Belt','Eye'][r]+' '+n
 const pin=(r,n)=>12*r+n-1
 const pair=p=>[Math.floor(p/12),p%12+1]
 const deck='kiteDeck'
+function seatNote(c,r){
+  const t=fares[r.id],time=t.limit-(c.hour-r.hour)
+  return t.who+' to '+c.place(t.to).name+' · '+(time<0?'late by '+(-time)+' h':time===0?'due now':time+' h remaining')
+}
 const at=(w,h)=>w.path[((h-w.start)%w.path.length+w.path.length)%w.path.length]
 const stops={5:'kitePier',20:'kiteSay',35:'kiteBlush',2:'kiteApron',15:'kiteSupper'}
 const berths={kitePier:5,kiteSay:20,kiteBlush:35,kiteApron:2,kiteSupper:15}
@@ -48,7 +52,7 @@ export function timetables(c){
     herald+' · '+w.path.length+' h circuit',
     'Calls · '+names(c,calls(w,h)),
     'Seats '+weight(w)+'/'+capacity(c)+' · '+Object.keys(w.done).length+' fares · '+w.tips+' coin earned',
-    ...w.berths.map(r=>fares[r.id].who+' to '+c.place(fares[r.id].to).name+' · '+(fares[r.id].limit-(h-r.hour))+' h remaining'),
+    ...w.berths.map(r=>seatNote(c,r)),
     w.guide?'At any ordinary dock, start a lesson, then fly the route yourself. Land and teach a shuttle, or fly back to the start and teach a loop. The whale calls at every dock you pass over. Each waypoint takes her an hour.':''
   ].filter(Boolean).join('\n')
   const own=berths[c.at],next=calls(w,h).find(([k])=>k===c.at)
@@ -141,7 +145,7 @@ const fares={
     ask:'A little blue egg floats above the seat. There is a crack in the sky above it.',
     end:'At Supper the egg hatches. For once all the old pirates sit with their mouths closed. Its first word is “Please”.'}
 }
-const capacity=c=>4+Number(c.f.settled==='public'||c.f.verdict==='pay')+Number(!!c.state.bag.gryphonWings)+(c.f.reunion?.end==='rain'?2:0)
+const capacity=c=>4+Number(c.f.settled==='public'||c.f.verdict==='pay')+Number(!!c.state.bag.gryphonWings)+(c.f.reunion?.end==='rain'?2:0)+(c.done('gryphon:umbrella')?2:0)
 const weight=w=>w.berths.reduce((sum,r)=>sum+fares[r.id].load,0)
 const price=(c,r)=>c.hour-r.hour<=fares[r.id].limit?fares[r.id].pay:2
 function passengers(c,add,dock){

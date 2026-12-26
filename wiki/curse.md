@@ -21,6 +21,19 @@ Write at the Red Lectern after settling the whistling boy’s case. Choose the c
 
 The second event clears your teeth and pays a parting gift if you had any teeth. One gift per day across the whole book. The release wins ties, even at zero. Actions here in Mother Dight’s story never trigger the book. Releasing at three teeth for the first time with each creature earns witch ivory. After reaching Amar through the [Velvet Border](wrath.md), the war there can serve as a bite or release.
 
+### The fourth tooth
+
+You can follow a broken curse into the country instead of mending it at home. Read your journal and wear the book at the place named. This time the fugitive has an extra tooth, the pieces start in new houses and everyone walks after strikes. The old fates stay as you left them. Win for a repaired book and a relic. Leaving the pursuit resets the attempt.
+
+| Fugitive | Place | Special effect while worn |
+| --- | --- | --- |
+| Dog | Hartwood | Below 10 health gain 3 Blade and 2 Guard. |
+| Hare | The Yearwood | From 18 to 6 gain 3 Guile and 3 Stealth. |
+| Eel | Shingle Bay | Wet weather adds 3 Wild and 3 Spirit. |
+| Goat | Copper Delve | Recover up to 3 coin on a payment once a day. |
+| Bell | The Blue Stair | Once per day after resting, 2 extra Lore and Craft for 12 hours. |
+| Rook | Saint Orra’s Keep | One extra experience in the first skill you practise every four hours. |
+
 ## Under the bed
 
 After three petitions, look under your bed at the rookery. You have 17 breath and 12 beats per nightmare. You can pause or retry freely. Each move empties one bowl and distributes its teeth one by one around the ring. Forward goes from A towards F and wraps around. You can sow backwards twice. The bowl where you finish uses **all** its teeth for its power. Read the powers for your particular family. The outcome of each petition changes the corresponding power.
@@ -43,7 +56,7 @@ A useful first line takes a Dog bite on each road and releases at rest. Walk fro
 
 After the pot, clear the orchard and fleet, then the mint and war. Settle all six petitions for the nest. Reaching Amar opens an optional bowl after the pot. Win there for a trick that refills empty bowls and a white spark to take back to Amar.
 
-Wear the mask from the nest to hear three offers. Only the final promise is permanent. Houndfell protects your book from breaking, the Lantern Sea lets the margin pay a second gift at three teeth and the Velvet Border reverses your line while you wear the mask.
+Wear the mask from the nest to hear three offers. Only the final promise is permanent. Houndfell protects your book from breaking, the Lantern Sea lets the margin pay a second gift at three teeth and the Velvet Border reverses your line while you wear the mask. If you took the Houndfell offer, leave a window open at the lectern when you want to chase a fugitive.
 
 In the first pair of houses go east twice, south, west twice, then south twice. Finish the first six pairs to earn the hem of the double dress. Wear it for full-strength gifts regardless of the number of teeth. You still need three real teeth to earn ivory or pay out the gift in the margin.
 

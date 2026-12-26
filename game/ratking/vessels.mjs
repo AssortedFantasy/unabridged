@@ -53,7 +53,7 @@ export function nextPort(f,p,moored){
 export function dangers(f,p){
   const d=f.deep
   return Number(tide(d)==='acid'&&!docked(f,p)&&!f.laws[5])+
-    Number(!d.hush&&cell(d)===p&&!f.immune)
+    Number(!d.hush&&cell(d)===p&&!f.immune&&!(p===4&&f.decisions[1]===1))
 }
 export function neighbours(f,p){
   const dest=map[p].slice()

@@ -1,5 +1,8 @@
 const piece=(name,desc,slot,traits,tags,value=12)=>({name,desc,slot,traits,tags,value})
 export const items={
+  bonfireFace:piece('Your sleeping face','Wear to send sleep through the horse from any tail.','head',{guile:2,stealth:1},'mask relic'),
+  bonfireTwin:piece('Left boot and right','A pair, individually owned.','feet',{speed:2,luck:1},'leather garment'),
+  bonfireCoal:piece('A coal with two faces','Either side is warm.','charm',{fire:2,spirit:2},'coal relic'),
   bonfireBit:piece('Bell on a bit','Wear at the dance to send sound from any tail.','charm',{speech:1},'instrument metal bell'),
   bonfireCape:piece('Steeple raincloth','Smells of soap and thunder.','back',{rain:3,warmth:1},'cloth garment waterproof'),
   bonfireBird:piece('Pigeon in a pocket','Wear to stretch the mare one road farther.','charm',{sight:1},'bird feather'),

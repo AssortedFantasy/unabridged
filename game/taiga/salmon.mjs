@@ -3,7 +3,7 @@ import {ice,house,ids,flow,short,addOnce} from './river.mjs'
 // Swim against the very same directed branches the spill wings make.
 // Each school can leave a living pair at any open nursery. Old redds stay
 // inhabited and teach fry the route even after the next change of current.
-export const salmonState=()=>({lens:false,run:null,redds:[],blind:[],runs:0,up:0,record:0,net:'tied',share:0,founders:false})
+export const salmonState=()=>({lens:false,run:null,redds:[],blind:[],runs:0,record:0,net:'tied',founders:false})
 export const fishRules='Follow a tributary upstream. Bottom swimming costs its flow (up to 4). Otters hunt at depth 2+, and a shut net takes three. Leaping costs two and clears both, but eagles take two over open ground. Timber or fruit gives cover. A fish shelter stops all losses except exhaustion.\nSpend beyond your strength and lose two runners per missing point. Pause in a pool, fruit wood, old spawning bed or fish shelter to recover four once per place. Every stroke or pause moves the melt on one. After the ninth, the ice seals. Leave pairs on open nurseries or take them all to the Navel.'
 export const fishLine=f=>f.run?'Sunbacks at '+short(f.run.pos)+' · '+f.run.n+' runners · '+f.run.power+'/9 strength · '+(9-f.run.turn)+' strokes left'+(f.run.pairs?' · '+f.run.pairs+' pairs settled':''):''
 function start(c){
@@ -43,7 +43,7 @@ function finish(c,reason){
   const f=c.f,r=f.run
   f.runs++
   if(reason==='ice'){
-    f.up+=r.n;f.record=Math.max(f.record,r.n)
+    f.record=Math.max(f.record,r.n)
     if(r.n>=2){
       if(c.mark('run','Returned the sunbacks to the ice')){
         c.xp('wild',4);c.give('taigaLens')
@@ -105,7 +105,7 @@ export function fishActions(c,add,i){
   }
   const r=f.run
   if(!r){
-    if(i===house)add('school','See through the scale',{group,hint:'Swim upstream in a shoal of '+(12+Math.min(f.redds.length,6)+(f.founders?2:0))+'. Nine strokes to reach the ice.',disabled:f.herd.length?'Finish the current crossing.':f.passenger?'Give the howdah seat back first.':''},()=>start(c))
+    if(i===house)add('school','See through the scale',{group,hint:'Swim upstream in a shoal of '+(12+Math.min(f.redds.length,6)+(f.founders?2:0))+'. Nine strokes to reach the ice.'+(f.record?' Best arrival · '+f.record+'.':''),disabled:f.herd.length?'Finish the current crossing.':f.passenger?'Give the howdah seat back first.':''},()=>start(c))
     return
   }
   if(i!==r.pos){
@@ -142,7 +142,7 @@ export function fishActions(c,add,i){
     r.silver=true;r.power=Math.min(9,r.power+5);c.log('For the length of one kick there is sun on the bottom of the river.')
   })
   if(i===10&&!r.offered&&r.n>=2&&f.net!=='shared')add('share','Turn two runners into the blue net',{group,hours:0,hint:'Feed the Net House. The family will leave the channel open forever.'},()=>{
-    f.share+=2;r.n-=2;r.offered=true;f.net='shared'
+    r.n-=2;r.offered=true;f.net='shared'
     c.log('The bodies thrash hard in the net. One of your hearts stops. Another. Above you a thread parts and the sky looks in. The woman has let go of the ropes.')
     if(!r.n)finish(c,'settled')
   })

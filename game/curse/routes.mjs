@@ -18,7 +18,18 @@ const dreams=loose=>[family(loose),'curse:below',
     .map((seq,i)=>bowl(['pot','yard','boat','mint','hour','nest'][i],seq)),
   run('rise !wear:curseFace @still @under listen')]
 const maze=['1123322','100100','3001123230','01122003223','00021121101','133102112'].map((s,i)=>['curse:door'+i,...[...s].map(d=>'curse:step'+d)])
+const pursuit=(k,path,item,then='',check=()=>true)=>({
+  name:'Recover the '+k+' in the field',
+  steps:[family(false),run('@curseDesk write form'+k+' whenroad untilrest !wear:curseBook @curseRookery @still '+path+' !wear:'+item+(then?' '+then:''))],
+  check:c=>c.wears(item)&&!c.f.broken&&c.done('curse:catch'+k)&&check(c)
+})
 export const tests=[
+  pursuit('dog','@under @fen @woods follow track fly2 fly3 bury4 fly5','curseFang'),
+  pursuit('hare','@court @free @vine @orchard follow track turn0 fly3 fly4 bury0 fly4','cursePad'),
+  pursuit('eel','@court @free @quay @coast follow track fly0 bury3 bury1 bury0 fly0','curseFin'),
+  pursuit('goat','@under @mine follow track fly1 bury0 fly0 fly5 fly5','curseCoin','@pass @market !buy:cloth',c=>c.has('coin',36)),
+  pursuit('bell','@under @mine @pass @high @sky follow track turn0 turn0 bury5 bury3 fly1','curseClapper','!rest',c=>c.trait('craft')>=2),
+  pursuit('rook','@court @ruin follow track turn0 turn1 fly0 bury0 fly0','curseQuill','@pass !oil',c=>c.f.lesson>c.hour),
   {name:'Two houses and a wish for bread',steps:[dreams(false),run('@still @curseRookery pair door0 step3 unstep outdoor'),maze,run('bridge @curseDesk write formgoat whenroad untilrest !wear:curseBook !wear:curseHem @curseRookery !rest')],check:c=>c.done('curse:bless')&&c.has('coin',45)},
   {name:'Two names on one sheet',steps:[dreams(false),run('promise @still @curseRookery @curseDesk write formdog whenroad untilrest margingoat !wear:curseBook @curseRookery @still @under !rest')],check:c=>c.done('curse:remember')&&c.has('curseWax')&&c.has('coin',45)},
   {name:'Her own nesting boxes',steps:[dreams(true),run('@fen @woods @fell listen promise @woods @fen @under @still @curseRookery @curseDesk write formrook whenroad untilrest !wear:curseBook @curseRookery @still @under @mine')],check:c=>c.done('curse:sisterfell')&&!c.f.broken&&!c.f.power&&c.done('curse:remember')},

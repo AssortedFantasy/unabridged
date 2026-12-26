@@ -3,7 +3,12 @@ const quay=walk('go:green go:market go:quay look')
 const fen=walk('go:green go:woods go:fen look barge pole village wake')
 const pick=[quay,walk('pickWillow barge pole deck pot potWillow returnFerry rootTofen rootToquay rootTofen deck bed0')]
 const district=[fen,walk('loadbath bucket bucket returnFerry rootTogreen rootTopass village settle go:market go:green go:woods go:fen look barge village loadoven returnFerry rootToquay rootTogreen rootTowoods village settle go:fen look barge village loadschool returnFerry rootTomine rootTowoods next rootTofen next rootTojade village settle')]
+const queen=[quay,walk('barge pole hiveDeck queen returnFerry rootTofen rootTowoods rootTogreen hiveDeck jar'),
+  walk('returnFerry rootToquay rootTogreen rootToquay rootTogreen hiveDeck jar'),
+  walk('returnFerry rootTopass rootTogreen rootToruin rootTowoods next rootTofen hiveDeck trim jar'),
+  walk('returnFerry rootTowoods next rootTofen hiveDeck lid returnFerry rootTogreen hiveDeck lid returnFerry rootToruin rootTowoods rootTogreen hiveDeck jar')]
 export default [
+  {name:'all four dances',steps:[queen,walk('go:vine go:orchard look pickHoney barge hiveDeck colony')],check:c=>c.done('flora:comb')&&c.f.sites.orchard.work.wildHive},
   {name:'a new range',steps:[pick,walk('returnFerry rootTofree deck bed0 scatter returnFerry chooseRoot pinWillow next rootTofen rootTofree')],check:c=>c.f.sites.free.wild.includes('Willow')&&c.done('flora:escaped')},
   {name:'boat garden',steps:[pick,walk('cutDeck')],check:c=>c.has('floraBarge')&&c.has('floraWillow',2)&&!c.f.barge.deck[0].grown},
   {name:'transplant',steps:[pick,walk('landDeck home stands reap0 home barge deck liftBeds liftRoot0')],check:c=>!c.f.sites.fen.plots.length&&c.f.barge.deck[0].id==='Willow'},

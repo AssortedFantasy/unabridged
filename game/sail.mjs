@@ -13,7 +13,7 @@ import {commissions} from './sail/orders.mjs'
 import {reefs} from './sail/packet.mjs'
 import {service,postScene,entrance,post} from './sail/post.mjs'
 import {packetTests} from './sail/packet-tests.mjs'
-import {tender,tenderArrival,tenderHint,tenderLine,tenderEntry,desk,deskText} from './sail/tender.mjs'
+import {tender,tenderArrival,tenderAfter,tenderHint,tenderLine,tenderEntry,desk,deskText} from './sail/tender.mjs'
 const ports = {
   E3: ['Shingle Bay', 'A thin white line of broken pottery marks high water. A notice offers the use of a confiscated boat in exchange for soundings.', 'apples','B1'],
   D2: ['Down', 'A hundred cliff nests face the prevailing wind. In the schoolyard children practise gliding with sheets stretched between their wrists.', 'quilts','A5'],
@@ -469,6 +469,7 @@ export default {
   },
   after(c){
     const f=c.f
+    tenderAfter(c)
     // A rescue counts on arrival, after the full crossing and before the flood.
     if(c.at==='sailDeck'&&f.towline&&ports[f.p])deliver(c)
     settle(c)

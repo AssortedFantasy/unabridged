@@ -63,10 +63,9 @@ export const projects={
 }
 // Shared names index: these gear pieces double as diplomatic papers in Qes.
 export const exports={
-  wordsChess:{name:'A very small black dog',tags:'wood toy',slot:'offhand',traits:{guard:1,sight:1},desc:'A wooden piece so well carved it barks at the door. Show it at the gate school under Stint.'},
-  wordsCup:{name:'The cup between two summers',tags:'silver vessel',slot:'charm',traits:{heart:2,focus:2},desc:'Turn the cup over and put it to your ear. Inside, a man and a woman are getting to know each other.'},
+  wordsChess:{name:'A very small black dog',tags:'wood toy',slot:'offhand',traits:{guard:1,sight:1},desc:'A wooden piece so well carved it barks at the door. At school, send the little pieces out through the field book.'},
+  wordsCup:{name:'The cup between two summers',tags:'silver vessel',slot:'charm',traits:{heart:2,focus:2},desc:'Turn the cup over and put it to your ear. Inside, a man and a woman are getting to know each other. Wear with Ek to cast Ur.'},
   wordsCharter:{name:'Charter for a school in Qes',tags:'paper book',slot:'tool',traits:{lore:2,speech:1},desc:'A school report in the shape of an elephant. Take it to the square inside the lamp.'},
   wordsFuture:{name:'Future imperfect',tags:'book paper',slot:'offhand',traits:{guile:2,lore:1},desc:'A book of events that might still take place. Keep it for an extra rehearsal before a bout.'},
   wordsInk:{name:'Ink of the conditional',tags:'ink dye',desc:'Enough unreal ink to restore one quality of the quill or print a page for a child in Qes.'}
 }
-

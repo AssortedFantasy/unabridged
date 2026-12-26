@@ -7,7 +7,15 @@ const cup=[
   play('play3 1u2 2a1 1r2 2u1 3u1 2d1 1u1 1u2 3u1 1r2 2u1 1u1'),
   play('play4 1u1 2u1 1r1 2c1 1u2 1u1 2u1 1r1 2c1 1u2')
 ]
+const whistle=play('leadpike leadcrab leadgull')
 export default [
+  {name:'Division by the bathers',steps:[cup,
+    play('room olive matel cask out bench year gatebet'),whistle,
+    play('sub0 sendbell sub1 sendflea sub2 senddace gatekids leadbell leadflea leaddace'),
+    play('sub0 sendpike sub1 sendcrab sub2 sendgull gatekids'),whistle,
+    play('gatebox'),whistle,play('leaveBank guest1 inviteeye')
+  ],check:c=>c.done('regatta:school')&&c.done('regatta:stand')&&c.has('regattaWhistle')&&c.f.match.p.field==='eye'},
+  {name:'Four upstairs windows',steps:[enter,cup[1],play('bench year'),Array.from({length:4},()=>['regatta:gatebox',whistle]),play('leaveBank bath')],check:c=>c.done('regatta:boiler')&&c.f.bankYears===1},
   {name:'Aboard, ashore and back',steps:[
     'go:green','go:market','go:quay','go:coast','sail:board','sail:packet','sail:packetE3','sail:packetE','sail:packetN','sail:packetW','sail:packetN','sail:packetSend','sail:packetOut','sail:land',
     'go:quay','go:free','go:regattaSlip',play('mouse'),round(0,'fan0 fan0 fan0 fan0'),play('mouseOut'),cup[1],

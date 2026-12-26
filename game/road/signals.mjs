@@ -8,12 +8,12 @@ export const roadKeys=['01','12','23','03','14','24','34']
 export const shortcuts=c=>c.f.belfry.includes('moulting')||c.state.bag.caravanseraiRing||c.done('caravanserai:home3')
 export const edges=c=>shortcuts(c)?[...roadKeys,'02']:roadKeys
 export const stops=k=>[Number(k[0]),Number(k[1])]
-export const edgeName=k=>stops(k).map(i=>post[i]).join(' ↔ ')
+export const edgeName=k=>k.length===3?[...k,k[0]].map(i=>post[i]).join(' → '):stops(k).map(i=>post[i]).join(' ↔ ')
 export const edgeKey=(a,b)=>[town.indexOf(a),town.indexOf(b)].sort().join('')
 export const fresh=()=>({
   loft:'',belfry:[],pickets:[],patrol:null,duet:false,first:'',windKit:-1,bellBest:{},
   station:home.slice(),pace:[4,3,4,3,3],freight:[null,null,null,null,null],runs:0,remit:0,fares:[],
-  dispatching:-1,archive:'',history:[],knots:[],stateVisit:''
+  dispatching:-1,history:[],knots:[]
 })
 export function cap(c,k){
   return (k===0||k===2?4:3)+Number(c.f.windKit===k)+Number(k===1&&!!c.f.bride)+Number(k===3&&!!c.f.lover)
@@ -21,6 +21,14 @@ export function cap(c,k){
 export function travelPlan(c,position,wind,calls,closed=''){
   const pos=position.slice(),moved=[],used=[]
   for(const key of calls){
+    if(key.length===3){
+      for(let j=0;j<3;j++){
+        const h=position.indexOf(Number(key[j]))
+        if(!wind[h])return {error:lead[h]+' needs a beat off'}
+        pos[h]=Number(key[(j+1)%3]);moved.push(h)
+      }
+      continue
+    }
     if(key===closed)return {error:'Shut this beat'}
     const [a,b]=stops(key)
     if(used.includes(a)||used.includes(b))return {error:'Already using that station'}

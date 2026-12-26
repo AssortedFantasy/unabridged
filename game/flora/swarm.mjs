@@ -1,9 +1,7 @@
 // The keeper's box is the original holding object. Travelling counts one
 // forage beat on landing. A separate wild swarm paints a ring of flavours.
-import {land,records} from './book.mjs'
 import {read,save,apiary,insects} from './land.mjs'
 import {weather} from '../weather/climate.mjs'
-import {ripe} from './keel.mjs'
 
 const tastes={s:'sun',r:'rain',b:'bark',m:'malt'}
 const names=ring=>ring.split('').map(k=>tastes[k]).join(' · ')

@@ -26,7 +26,7 @@ export function onShore(c){
     c.at==='gospelSteps'?(f.boat?'Ready on the beach — '+vessels[f.boat].name+'.':'You’ll need a boat. Bet has a hollowing knife and a good length of gut.') :
     f.gate?'Passage by the '+openings[f.gate].name+'. '+(f.boat?'The '+vessels[f.boat].name+' rides at anchor.':'Build a boat on the Kitchen Steps.'):
     'Sweeting has its mouth shut tight. A net hangs in front of it, held up by the altar cloth.'
-  return goal+'\n\nOn your tongue — '+(f.hand||'nothing')+'. '+inventory(f)
+  return goal+'\n\nOn your tongue — '+(f.hand||'nothing')+'. '+inventory(f)+(c.at==='gospelLip'&&f.boat&&f.gate?'\n\n'+vessels[f.boat].hint+' Current repeats — '+flow(f.gate)+'.':'')
 }
 function intro(c,add){
   if(c.at!=='gospelHouse')return

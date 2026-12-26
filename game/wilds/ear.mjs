@@ -6,7 +6,7 @@ import {weather} from '../weather/climate.mjs'
 
 export const earInit=()=>({
   open:false,voices:{},chosen:'',alarm:false,room:'',page:0,answers:{},
-  board:null,won:{},settled:{},archive:{},first:'',outcome:'',slide:0,
+  board:null,won:{},settled:{},ward:null,rounds:-1,mobile:'',stop:'',
 })
 const count=e=>Object.keys(e.voices).length
 export const picks=e=>Object.keys(e.voices)
@@ -63,7 +63,6 @@ export function playOnTrail(c,add,a,beat){
   if(chosen&&!t.answered){
     const v=effect(c,a),after=projected(c,a,v.range,v.alert,'',v.extra)
     add('answerWire','Play '+ringing(e),{group,hint:'Range '+after.range+' · alarm '+after.alert+'. Once on this trail.'},()=>{
-      const key=chosen+'_'+a.id
       // Bound the lesson book by answering species, not all possible pairs.
       if(!e.answers[a.id]){
         c.xp('wild')
@@ -72,7 +71,7 @@ export function playOnTrail(c,add,a,beat){
           c.give('wildsReceiver');c.log('Ro sends you the broad listening disc. Wear it to hear a wire through a gale.')
         }
       }
-      e.answers[a.id]=key
+      e.answers[a.id]=chosen
       beat(c,a,v.range,v.alert,v.line,v.extra)
     })
   }

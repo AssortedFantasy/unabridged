@@ -260,4 +260,3 @@ export function wishActions(c,add){
   }
   byTarget[t](c,add)
 }
-

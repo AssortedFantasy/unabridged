@@ -13,7 +13,7 @@ export const courtItems={
   mirrorGown:{name:'Gown, the white mare',slot:'mount',tags:'horse mount',traits:{speed:3,haul:3,guard:1},desc:'She lets you take the old post roads in the wood. She likes her apples in quarters.'},
   mirrorNight:{name:'Gown’s shadow',slot:'mount',tags:'horse mount',traits:{stealth:3,spirit:2,sail:1},desc:'Steps between reflections in the wood. Like a real horse, she leaves hoofprints. Unlike a real horse, she sometimes comes back to read them.'}
 }
-export const hearingInit=()=>({hearing:false,speechMare:false,speechBlack:false,caseClosed:false,verdictRead:false})
+export const hearingInit=()=>({hearing:false,speechMare:false,speechBlack:false,caseClosed:false})
 function disposition(c){
   const f=c.f
   if(f.end==='free')return 'The windows are empty. Six former substitutes have taken the judges’ bench and a seventh is selling nuts in the gallery.'

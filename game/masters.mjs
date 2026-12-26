@@ -1,6 +1,8 @@
 // The model in the Lorn tobacconist's window. masters:played, champion,
 // treble, glass, watch, polly, folio, sunday. mastersStrip opens a guest
 // connection to the Wheel. No clock ticks or passive costs.
+// twins, party, ear, unison, conductor are the club side tables. rail
+// awards mastersPulley. The Wheel can make a rail from f.board after played.
 import {boards} from './masters/ring.mjs'
 import {people} from './masters/people.mjs'
 import {matchScene,matchChoices,rules} from './masters/match.mjs'
@@ -20,6 +22,10 @@ export default {
     mastersTank:{name:'Under Sunday’s window',links:[],desc:'Half a mile of street beneath two feet of seawater. Small silver bubbles collect in the eaves.'}
   },
   items:{
+    mastersBaton:{name:'Conductor’s glass rod',slot:'hand',tags:'glass award',traits:{heart:2,focus:2},desc:'Hold it to hear the reply before every shot at lamp bowls.'},
+    mastersEar:{name:'Beat’s ear trumpet',slot:'offhand',tags:'tool brass',traits:{sight:2,focus:1},desc:'Keep it in your pack to hear one reply ahead at lamp bowls.'},
+    mastersFork:{name:'Kitchen wishbone',slot:'hand',tags:'bone award',traits:{luck:2},desc:'Hold it for an extra swap in ordinary lamp bowls, including cup games.'},
+    mastersCushion:{name:'Polly’s pincushion',slot:'tool',tags:'tool cloth',traits:{craft:2,focus:2},desc:'The entire record of two games sewn into a square of fine linen.'},
     mastersPulley:{name:'Glass pulley',tags:'glass tool',slot:'tool',traits:{haul:2,focus:2},desc:'A quarter turn of the rail at a touch. Take it under the Wheel.'},
     mastersSpoon:{name:'Soup medal',slot:'charm',tags:'metal award',traits:{heart:2,warmth:2},desc:'Two teaspoons flattened and soldered together by kitchen hands.'},
     mastersBoat:{name:'Bell’s good glove',slot:'hand',tags:'leather award',traits:{sail:2,guard:1},desc:'Shiny with use on the inside of the palm.'},
@@ -33,6 +39,8 @@ export default {
   init:()=>({
     games:0,match:null,reading:false,last:null,results:people.map(()=>[0,0]),club:-1,cup:null,titles:[0,0,0],abort:false,
     procession:[],offset:0,fair:false,
+    pairs:[],double:null,trial:null,heard:0,
+    savedPlate:null,keepPlate:false,voices:[],singing:false,unison:false,
     rack:['clay','clay','clay'],stock:['clay','wick'],work:'main',board:copyBoard(boards[0]),kit:false,blanks:0,
     cellar:false,puzzle:null,solved:[],clean:[],tried:{},street:[],streetOpen:false,pick:-1
   }),
@@ -63,6 +71,7 @@ export default {
   },
   journal(c){
     const f=c.f,m=f.match
+    if(f.double||f.trial)return 'Club Stairs, Lorn · '+(f.double?'Finish both games at the serving hatch.':'Name the glass in Beat’s bag.')
     if(m)return 'Resume lamp bowls against '+people[m.enemy].name+' in the Smoke Parlour at Lorn. Shot '+(m.turn+1)+' of six.'
     if(f.cup)return 'Club Stairs, Lorn. '+cupText(f)
     if(f.games&&!f.cellar)return 'Lorn · Look behind the model in the Smoke Parlour with Illi.'

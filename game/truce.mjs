@@ -4,7 +4,7 @@
 // Study's law licence and the host's peace allow a personal guarantee.
 // truce:move locks the slate of new homes, :posts opens the school route,
 // :grown fixes Ivet's career. Rye Gate exports are in truce/mothers.mjs.
-import {gate,camp,places,first,scores,paragraphs,port,town,envoy} from './truce/dominions.mjs'
+import {gate,camp,places,first,scores,paragraphs,port,town,envoy,flag,list} from './truce/dominions.mjs'
 import {papers,local,localScene} from './truce/envoys.mjs'
 import {congress,briefing} from './truce/tent.mjs'
 import {muster,ride,warScene} from './truce/ride.mjs'
@@ -19,6 +19,7 @@ export default {
   guide:{at:'steppe',text:'At the White Picket, draw borders for three empires on the back of a sleeping horse.'},
   places:{...places,[office]:postPlace},
   items:{
+    truceBannerCloth:{name:'Pennon of the road families',desc:'It takes two hands to fold it and four to shake it out.',slot:'back',tags:'cloth silk',traits:{guard:2,speech:2}},
     truceBag:{name:'The first saddlebag',desc:'On the flap, in her best writing, Ivet has begun to set out the names of everyone she expects ever to write to.',slot:'back',tags:'leather',traits:{haul:3,heart:1}},
     truceWhistle:{name:'Gold post whistle',desc:'A signal that can be heard from one end of a horse to the other. Even this horse.',slot:'tool',tags:'gold tool',traits:{speed:2,speech:2}},
     truceSpan:{name:'Folding sabre bridge',desc:'Nine steel ribs in a canvas roll. The first one still bears the queen’s mark.',slot:'back',tags:'metal tool',traits:{haul:2,guard:1}},
@@ -41,7 +42,13 @@ export default {
   actions(c,add){
     const f=c.f
     if(c.at===office)return officeActions(c,add)
-    if(c.at===camp&&f.end)return (f.landed?hub:conference)(c,add)
+    if(c.at===camp&&f.end){
+      add('archive','Read the signed treaty',{hours:0,group:'The printer',hint:'Recover the borders, passages, signatories and cost of the campaign.'},()=>{
+        c.log(paragraphs([settlement(f),'Signed · '+list(f.signed.map(k=>flag[k]))+'.'+(f.surety>=0?' Your guarantee · '+flag[f.surety]+'.':''),
+          f.exile>=0?'Asylum for the '+flag[f.exile]+' train.':'',f.landed?mapReport(f):'']))
+      })
+      return (f.landed?hub:conference)(c,add)
+    }
     if(c.at===camp)return (f.victory?destiny:f.signed?ride:congress)(c,add)
     const i=gate.indexOf(c.at)
     if(f.met&&i>=0){

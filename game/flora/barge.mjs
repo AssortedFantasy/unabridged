@@ -125,7 +125,7 @@ export function bargeActions(c,add,s){
   const f=c.f,b=f.barge,p=f.panel,go=turn(c,add,'Ferry')
   if(!b){
     add('pole','Take Doll’s pole',{hours:0,hint:'A free ferry. You can call it at any field margin.'},()=>{
-      f.barge={deck:[],ports:[c.at],trips:0,rooms:{},safe:[],line:[],wins:0}
+      f.barge={deck:[],ports:[c.at],trips:0,rooms:{},line:[]}
       c.log('Doll helps you aboard. “Try the next bank. A ripe stand on deck or on shore can pull us there for free. Don’t worry if they’re too small, there’s always wild stock.”')
     })
     return

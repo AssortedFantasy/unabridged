@@ -12,15 +12,29 @@ X marks an enemy. Survivors shoot after you strike and before they move to the s
 
 Bend or land on a star and win to earn three coin. Replay victories at the mews for missed stars. Original results stand.
 
+### The white rookery
+
+After the red ribbon, investigate the fallen nest. Give the cub a name. It starts at C1, marked Y. Call it to follow and it takes the square you leave on **every** leap until told to stay. Landing on it always swaps places. The cub can hold a gate, so three gates need all three gryphons. Change tricks in the rookery or leave the cub there to fly the original pair on ordinary sorties.
+
 ## Connections
 
 Carry a [Hornet wing](kite.md) for a straight run each flight or a Loft harness to stretch gold on diagonals. A [Three-knot sash](lists.md) or Blade 4 gives Crumb another point at the bend. Wild 4 gives one extra nerve.
 
 Earn three stars, bind every end of a hand-set draft at the [Draper’s Yard](cloth.md) or cut up a bolt from the yard for permanent diagonal gold. The royal cloth of gold from the palace works as a whole bolt in the cutting room.
 
+Bring a Glass leech from [the Wheel](kite.md) to teach the cub to call a reflection. You can also learn this on any Glass road.
+
 ## Spoilers
 
 Try C2 then E3 at breakfast. In the ribbon trial, send Crumb to B3 and Thimble to D3. The bells can give two extra leaps or two straight runs. The gaoler can block one hit on three aligned leaps or save you once from a fatal volley.
+
+### The brood
+
+At Needle Fleet send Thimble to D3 then E5. Call the cub, send Thimble to C4, tell the cub to stay and continue to A5. Send Crumb through B3, D2 and B1 to C3.
+
+This teaches the cub to stretch a second line to the moving rider. Use it to slice the leashes on the edges in Black leather. Taking the Egg Baron alive unlocks a bill after the palace. Victory teaches the cub to draw fire. A gun that can hit the cub loses its whole volley.
+
+After the reunion, house the flock permanently. The mews give one extra ward per sortie. The wild flock brings two fish and White gryphon down every 24 hours. Launch Kettle before choosing and you may send the birds to the promenade instead for two seats and longer forecasts.
 
 ### The lining
 
@@ -36,7 +50,7 @@ Sign charters by completing the stories along roads. A check means both parties 
 
 On Feast–Mill restore enough years to make Berwin at least 18 if you want him to rule. Giving him 30 years of age, sparing the Lord of Pins and leading the widow’s dance each add one nerve in the final flight. Each length given to the king adds a leap. Each length in the orchard gives one royal bolt. All allocations are final once cut.
 
-On Brine–Mill turn west three times and east once. On Vows–Mill you can avoid fighting the coat if you heard Hester at the mews. If she died you also need Vows–Wake.
+On Feast–Wake a clear note tells you to send the **untested** brother home. If you get two dull notes send the man in both tests. On Brine–Mill turn west three times and east once. On Vows–Mill you can avoid fighting the coat if you heard Hester at the mews. If she died you also need Vows–Wake.
 
 In the Brine–Wake dive sink once, coast to depth 2 and take the torchbearers. Coast to 4 and take the stonecutters. Haul, blow and coast to surface. To get all four, bring haul 2 or a Loft harness and send the gaoler away on horseback. Keep coasting to 6 and 8 before the same ascent. Collect at each stop for a Mourner’s pearl.
 

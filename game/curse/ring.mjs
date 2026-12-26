@@ -116,23 +116,24 @@ export function help(c,b){
   c.log(names.map((name,i)=>letter(i)+' '+name).join(' → ')+' → A. Fly one either way for free. Longer flights cost feathers. Use a feather to reverse a curse for the rest of the hunt, staying still.\n\n'+b.foes.map(x=>title(x)+'. '+species[x.kind].note).join(' ')+'\n\nResolve each strike in order of priority. Two or more curses in a house fight each other. A lone curse hits the ward, then if there is no ward, an open beak. Each such contact removes one tooth from the curse. Otherwise it bites a person or misses. Only teeth caught in your beak can be buried. Buried teeth stay until struck.\n\nRun every curse down to zero teeth within the beat limit. Nobody can take two bites. A loss discards the whole attempt, including any bites.')
 }
 const groups={fly:'Fly the rook',bury:'Bury one tooth and stay',turn:'Reverse and stay'}
-export function play(c,add,finish){
-  const f=c.f,b=f.hunt
+export function play(c,add,finish,slot='hunt'){
+  const f=c.f,b=f[slot]
   for(const m of moves(b)){
     add(m.id,m.label,{group:groups[m.op],hours:0,hint:m.hint},()=>{
-      f.hunt=m.after
+      f[slot]=m.after
       c.log('Beat '+m.after.beat+'. '+m.hint+'.')
       if(m.after.failed){
         c.log(m.after.failed+' Mother Dight pulls the burnt wick between her fingers. “It’s only wax so far. Have another go.”')
-        f.hunt=null
+        f[slot]=null
       }else if(m.after.won){
-        f.hunt=null
+        f[slot]=null
         finish(c,m.after)
       }
     })
   }
   add('rules','Read the rules and tracks',{hours:0},()=>help(c,b))
   add('quit','Melt this attempt',{hours:0,hint:'No change to the living. Any spent rush wax stays spent.'},()=>{
-    f.hunt=null;c.log('A warming pan under the table. The six houses run together.')
+    f[slot]=null;c.log('A warming pan under the table. The six houses run together.')
   })
 }
+

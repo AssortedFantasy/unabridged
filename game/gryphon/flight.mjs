@@ -49,6 +49,7 @@ const foeNote=(b,e)=>{
 }
 const strung=b=>b.p.length===2?between(...b.p,b.slant):[]
 const mirror=p=>at(4-x(p),6-y(p))
+const occupied=(b,p)=>b.p.includes(p)||b.cub?.at===p
 export const objectives=b=>[
   b.touch.length && 'Bend or land at '+b.touch.join(', '),
   b.land.length && 'Land at '+b.land.join(', '),
@@ -58,7 +59,7 @@ export const objectives=b=>[
   ...b.enemy.filter(e=>e.lord).map(e=>'Beat '+e.lord),
   b.clear && b.enemy.length && 'Clear all foes'
 ].filter(Boolean)
-const victory=b=>!b.touch.length&&!b.land.length&&!b.cut.length&&b.gates.every(g=>b.p.includes(g))
+const victory=b=>!b.touch.length&&!b.land.length&&!b.cut.length&&b.gates.every(g=>occupied(b,g))
   &&!b.rescue&&!b.enemy.some(e=>b.clear||e.lord)
 export function launch(d,kit={}) {
   const hp=(d.hp||6)+(kit.pad||0)
@@ -68,7 +69,8 @@ export function launch(d,kit={}) {
     rescue:d.rescue||null,carrier:-1,clear:!!d.clear,
     fire:d.fire||[],fruit:d.fruit||[],star:d.star||'',bonus:false,prisoner:false,
     slant:!!kit.slant,inside:false,straight:false,dash:kit.dash||0,shield:kit.shield||0,
-    mirror:!!d.mirror,mercy:!!kit.mercy,hook:!!kit.hook,flawless:true,strokes:0,down:0
+    mirror:!!d.mirror||kit.cub?.trick==='glass',mercy:!!kit.mercy,hook:!!kit.hook,flawless:true,strokes:0,down:0,
+    cub:kit.cub&&d.start?.length!==1?{name:kit.cub.name,trick:kit.cub.trick,at:'C1',follow:false}:null
   }
 }
 export function step(b,{k,end,bend}) {
@@ -76,6 +78,14 @@ export function step(b,{k,end,bend}) {
   r.p[k]=end
   if(r.straight){ r.dash--;r.straight=false }
   const line=strung(r)
+  if(b.cub){
+    const move=b.cub.follow||end===b.cub.at
+    r.cub={...b.cub,at:move?b.p[k]:b.cub.at}
+    if(move)notes.push(b.cub.name+' to '+r.cub.at)
+    if(b.cub.trick==='spin')for(const p of between(r.cub.at,end,b.slant)){
+      if(!line.includes(p))line.push(p)
+    }
+  }
   const shadow=b.mirror?mirror(end):''
   const touch=p=>p===bend||p===end||p===shadow
   if(shadow)notes.push('echo '+shadow)
@@ -117,7 +127,12 @@ export function step(b,{k,end,bend}) {
       return []
     }
     if(hp!==e.hp)notes.push(title(e)+' to '+hp)
-    if(fires(b,e)) for(const q of r.p) if(p===q||enemy[e.type][2](...dist(p,q)))hit++
+    if(fires(b,e)){
+      const aims=q=>p===q||enemy[e.type][2](...dist(p,q))
+      const shots=r.p.filter(aims).length
+      if(shots&&r.cub?.trick==='guard'&&aims(r.cub.at))notes.push('draw '+title(e))
+      else hit+=shots
+    }
     return [{...e,hp}]
   })
   if(b.fire.includes(end)){hit+=2;notes.push('in fire')}
@@ -135,7 +150,7 @@ export function step(b,{k,end,bend}) {
 }
 function chart(b) {
   // Use equal-width characters even in a proportional reading face.
-  const glyph=p=>p===b.p[0]?'Ｃ':p===b.p[1]?'Ｔ':b.enemy.some(e=>p===pos(b,e))?'Ｘ':
+  const glyph=p=>p===b.p[0]?'Ｃ':p===b.p[1]?'Ｔ':p===b.cub?.at?'Ｙ':b.enemy.some(e=>p===pos(b,e))?'Ｘ':
     b.gates.includes(p)||b.touch.includes(p)||b.land.includes(p)||b.cut.includes(p)||b.rescue?.includes(p)?'Ｏ':
     b.fire.includes(p)?'＃':b.fruit.includes(p)?'＋':p===b.star?'＊':'・'
   return '　ＡＢＣＤＥ\n'+[1,2,3,4,5].map(j=>'１２３４５'[j-1]+[...files].map(f=>glyph(f+j)).join('')).join('\n')
@@ -144,6 +159,7 @@ export function describe(b,d) {
   return [
     d.name+' · Leap '+(b.n+1)+'/'+b.limit+' · '+b.hp+'/'+b.max+' nerve',
     textList(b.p.map((p,i)=>names[i]+' '+p).concat(b.slant?'Diagonal gold':[], b.shield?b.shield+' wards':[],b.mercy?'Reprieve':[])),
+    b.cub&&'Y · '+b.cub.name+' '+b.cub.at+' · '+(b.cub.follow?'follows into the square you leave':'stays unless displaced')+' · '+({stay:'holds gates',spin:'gold to moving rider',guard:'draws fire',glass:'glass echoes'})[b.cub.trick],
     textList(objectives(b))+'.',
     chart(b),
     textList(b.enemy.map(e=>foeNote(b,e))),
@@ -168,8 +184,14 @@ export function fly(c,add,d,finish,home) {
       })
     }
   }
+  if(b.cub)add('follow',b.cub.follow?'Tell '+b.cub.name+' to stay':'Call '+b.cub.name+' to follow',{group:'Maneuvers',hours:0,hint:'Following takes the square you leave each leap. Landing on the cub always swaps places. The cub can hold a gate.'},()=>{
+    b.cub.follow=!b.cub.follow;c.log(b.cub.follow?'An eager ripple runs up the little beast’s tail.':'One claw folds neatly under a white breast.')
+  })
   if(!b.straight)add('bend',b.inside?'Take the long side first':'Take the short side first',{group:'Maneuvers',hours:0,hint:'Change bends for both birds. Same landings, different cuts.'},()=>{
     b.inside=!b.inside;c.log(b.inside?'The gryphons turn sharp.':'The gryphons stretch out before turning.')
+  })
+  if(b.enemy.length)add('scout','Read the enemy routes',{group:'Maneuvers',hours:0},()=>{
+    c.log(b.enemy.map(e=>title(e)+' · '+e.hp+' left · '+enemy[e.type][1]+(e.fire===1?', odd leaps':e.fire===2?', even leaps':', every leap')+' · '+e.path.map((_,i)=>e.path[(i+b.n)%e.path.length]).join(' → ')).join('\n'))
   })
   if(b.dash)add('dart',b.straight?'Return to crooked flight':'Fly two straight · '+b.dash+' left',{group:'Maneuvers',hours:0,hint:'The halfway point counts as your bend. Changing your mind is free.'},()=>{
     b.straight=!b.straight;c.log(b.straight?'The line goes stiff. A straight run.':'You loosen the line again.')

@@ -104,7 +104,9 @@ function funeral(c,add){
   for(const [k,[label,[line,hint]]] of Object.entries(rites)){
     const p={coat:'s',voice:'m',pear:'n'}[k]
     add('rite'+k,label,{group:'One last errand',hint},()=>{
-      c.log(line);f.rite=k;f.amends.push(p)
+      c.log(line);f.rite=k
+      if(!f.amends.includes(p))f.amends.push(p)
+      if(f.lost.includes(p)){f.lost=f.lost.filter(x=>x!==p);f.leave.push(p)}
       if(k==='coat')c.give('confessionCuff')
       if(k==='pear')f.affidavit=true
       pay(c,'funeral','Attended Ames Pike’s second funeral')
@@ -181,7 +183,7 @@ export function roof(c,add){
       f.lost=f.lost.filter(p=>p!=='n')
       c.log('Eleven childhoods melt into a single candle. You stay on the roof together long enough to see her turn sixteen.')
     })
-    add('royal','Licence the final show',{group:'The inheritance',hint:'Only the two consenting men. Collect 16 coin and keep a copy.'},()=>{
+    add('royal','Licence the final show',{group:'The inheritance',hint:'Omit the girl’s part. Collect 16 coin and keep a copy.'},()=>{
       f.negative='royal';c.give('coin',16);c.give('confessionBootleg')
       c.log('The first night they play the accompaniment and at all the places where the girl would have asked for a pear there is a space, precisely the length of her asking. People stay late and put their own words into it.')
     })
@@ -205,7 +207,7 @@ export function roof(c,add){
         c.log('Little brown wafers, wrapped in paper on which somebody’s printed a surprisingly good picture of you. You’re supposed to hold one under your tongue for a minute before bed.')
       })
   }
-  if(f.order==='hands'||f.rite==='voice')add('linen','Take the linen shift',{group:'Long Laundry',hours:4,hint:'Earn 6 coin and two lengths of cloth.'},()=>{
+  if(f.order==='hands'||f.rite==='voice'||f.silence)add('linen','Take the linen shift',{group:'Long Laundry',hours:4,hint:'Earn 6 coin and two lengths of cloth.'},()=>{
     c.give('coin',6);c.give('cloth',2);c.log('Dawn in the wash house comes early, on the backs of six hundred shirts.')
   })
   add('landing','Back to the exchange',{group:'Leave',hours:0},()=>{c.move('confessionRoom');c.log('The exchange is still warm.')})

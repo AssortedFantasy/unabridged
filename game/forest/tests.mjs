@@ -5,7 +5,11 @@ const ask=[bell,route('news home prints')]
 const choir=route('hold pipes fork2 set2x1 pulse')
 const raised=[start,choir,route('up2 sleep sleep home hold up1 pipes fork1 set1x2 up3 knock dive swim2 swim5 stops swim7 haul0 swim8 swim6 swim9 haul1 bail')]
 const roots='look pickWillow barge pole deck pot potWillow returnFerry rootTofen rootToquay rootTofen deck bed0 cutDeck returnFerry rootToquay rootTofen rootToquay rootTofen next rootTojade'.split(' ').map(k=>'flora:'+k)
+const school='look pickWillow barge pole deck pot potWillow returnFerry trial sign rootTovine rootToruin rootTogreen rootTowoods next rootTofen rootToquay rootTofen next rootTojade'.split(' ').map(k=>'flora:'+k)
 export default [
+  {name:'wreck raised by hand',steps:[bell,route('wear:forestMask pipes fork0 set0x6 dive swim2 swim5 swim8 swim10 dive swim9 tow1 swim6 swim3 bail dive swim2 swim5 swim8 swim10 dive swim7 tow0 swim8 quiet swim6 quiet swim3 repair')],check:c=>c.f.fate==='pier'&&!c.f.organ&&!c.has('floraBarge')},
+  {name:'a whole school line in the rain',steps:['go:green','go:market','go:quay',school,'go:forestRoot',bell[1],route('pipes fork2 set2x0 dive swim1 swim5 swim8 pith swim10 launch strokef2 strokef3 strokef1 strokef3 strokef2 strokef3 strokef3 drop home go:jade flora:look flora:barge flora:deck flora:airRoof flora:returnFerry flora:liftSky flora:seedSky0 flora:downSky')],check:c=>c.done('flora:shower')&&c.state.flags.flora.sites.woods.wild.includes('Willow')},
+  {name:'return of the brood',steps:[bell,route('dive swim1 swim4 hatch bail pulse recall hold pulse beds keep0 close pulse pulse')],check:c=>c.has('forestLaunch')&&c.f.young[0]===3&&c.has('forestSeed')},
   {name:'a barge in both directions',steps:['go:green','go:market','go:quay',roots,'go:forestRoot',bell[1],route('dive swim1 swim4 swim7 haul0 swim8 pith swim10 drop home go:jade flora:look flora:barge flora:deck flora:airRoof flora:returnFerry flora:liftSky flora:seedSky0 flora:downSky')],check:c=>c.at==='jade'&&c.f.moor[0]===3&&c.state.flags.flora.sites.jade.wild.includes('Willow')},
   {name:'six-stream car',steps:[ask,route('pipes fork0 set0x6 pipes fork1 set1x6 lift supper')],check:c=>c.at==='forestBell'&&c.f.family==='lift'&&c.has('forestComb')},
   {name:'glass car',steps:[ask,route('up2 beds skim close home basket')],check:c=>c.f.family==='box'},

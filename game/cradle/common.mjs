@@ -18,12 +18,16 @@ export const initial=()=>({
   call:'',boy:'',leaf:0,page:'',left:3,rota:'',trip:'',trips:[],rooms:[],
   n:2,p:2,pair:1,b:0,jar:3,nh:0,nv:0,nr:1,ph:1,pv:0,pr:0,
   picks:Object.fromEntries(['table',...folk].map(id=>[id,Array(9).fill(-1)])),
-  careers:{},scraps:[],quilt:[],messages:[],custom:'',turned:false
+  careers:{},scraps:[],quilt:[],custom:''
 })
 const stat=(f,id)=>({n:'Nel’s trust',p:f.boy+'’s trust',b:'Bena’s drawings',pair:'Kinship',jar:'Savings'})[id]||name(f,id[0])+' · '+skills[id[1]]
-export const forecast=(f,e)=>Object.entries(e).map(([k,x])=>stat(f,k)+' '+(x>0?'+':'')+x).join(', ')
+const nextStat=(f,id,x)=>Math.max(0,Math.min(['n','p','pair'].includes(id)?8:99,f[id]+x))
+export const forecast=(f,e)=>Object.entries(e).map(([k,x])=>{
+  const delta=nextStat(f,k,x)-f[k]
+  return stat(f,k)+(delta?' '+(delta>0?'+':'')+delta:' stays at '+f[k])
+}).join(', ')
 export function change(f,e){
-  for(const [id,x] of Object.entries(e))f[id]=Math.max(0,Math.min(['n','p','pair'].includes(id)?8:99,f[id]+x))
+  for(const [id,x] of Object.entries(e))f[id]=nextStat(f,id,x)
 }
 export const combined=(...changes)=>{
   const e={}
@@ -33,8 +37,8 @@ export const combined=(...changes)=>{
 export function scrap(f,h,t){
   f.scraps.push({h,t:prose(f,t)})
 }
-export function answer(label,h,t,e,result,when){
-  return {label,h,t,e,result,when}
+export function answer(label,h,t,e,result){
+  return {label,h,t,e,result}
 }
 export function tale(text,...answers){return {text,answers}}
 export function record(c,id,i,a){

@@ -3,7 +3,7 @@ import {danger,finishWord} from './promises.mjs'
 import {table} from './table.mjs'
 import {nel,boy} from './kids.mjs'
 import {pair,bena} from './together.mjs'
-import {trips} from './away.mjs'
+import {trips,destinations} from './away.mjs'
 
 const tales={table,n:nel,p:boy,pair,b:bena}
 const agenda={
@@ -40,7 +40,7 @@ function explanation(c,k){
 }
 export function growingScene(c){
   const f=c.f
-  if(!f.call)return '“Want to share a house?” Bena is standing up to her knees in a copper bath, a baby at her breast. “I run these baths. My brother used to help raise the children. Now he’s off to cut stone. I could use another parent.”\n\nHere in the Yearwood a life fits between two rings of a tree. You can live through eighteen years here and still go home for supper by the outer clock. The family grows only when you sew a square of the quilt. Come and go as you please.'
+  if(!f.call)return '“Want to share a house?” Bena is standing up to her knees in a copper bath, a baby at her breast. “I run these baths. My brother used to help raise the children. Now he’s off to cut stone. I could use another parent.”\n\nHere in the Yearwood a life fits between two rings of a tree. Eighteen years can pass in the Row in a few days on the outer clock. The family grows only when you sew a square of the quilt. Come and go as you please.'
   if(!f.boy)return '“He was born in the damson harvest,” says Bena. “His sister wants to call him Pudding. Save him, ¤.”'.replace('¤',()=>f.call)
   const id=f.page||'table'
   const base=title(f)+'\n'+family(f)
@@ -139,7 +139,7 @@ export function growing(c,add){
     if(f.left){
       for(const k of folk)if(picked(f,k)<0)menu(c,add,k,name(f,k)+' · '+agenda[k][f.leaf],'One Sunday. '+forecast(f,visit(f,k))+' before choices.','Sundays')
       menu(c,add,'house','Fit out the stalls','Spend a Sunday to improve study.','Sundays')
-      menu(c,add,'trip','Take a picnic','Spend a Sunday somewhere else.','Sundays')
+      if(destinations(c).length)menu(c,add,'trip','Take a picnic','Spend a Sunday somewhere else.','Sundays')
     }
     menu(c,add,'rota','Set the weekly rota','Reserve more family time, earn savings or give someone private lessons.')
     menu(c,add,'book','Read the family book','See likely trades, ties and past years.')

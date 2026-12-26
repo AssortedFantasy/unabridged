@@ -1,6 +1,7 @@
 import {weather} from '../weather/climate.mjs'
 import {law,weave} from './words.mjs'
 import {rim,land,roads,around,goods,names,hints,stories} from './roads.mjs'
+import {flyAfterMarch} from './academy.mjs'
 import {needMoon} from './moon.mjs'
 const held=f=>f.cargo.length
 const hold=f=>2+(f.clues.includes('debt')?1:0)+(f.seats.heart==='many'?2:0)
@@ -113,7 +114,7 @@ function steering(c,add){
       if(f.seats.tusk==='swift')gain(f,'guard',2)
       if(f.wishes.tower==='parley')gain(f,'guard',1)
       if(f.wishes.tomb==='account')gain(f,'food',1)
-      c.log(land[to][5]);hunt(c)
+      c.log(land[to][5]);flyAfterMarch(c);hunt(c)
     })
   }
 }
@@ -168,4 +169,3 @@ export function march(c,add){
     ['map','Unroll the moon chart','See all destinations and buyers in order.']
   ])add(id,label,{hours:0,group:'Howdah',hint},()=>{f.menu=id;c.log(hint)})
 }
-

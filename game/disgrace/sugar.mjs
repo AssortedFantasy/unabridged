@@ -24,7 +24,7 @@ const describe=(b,i)=>players[i]+' · '+labels.map((names,j)=>names[b[j][i]]).jo
 const sorted=b=>b[0]==='012'
 const witness=c=>c.done('confession:ban')||c.done('confession:petition')||c.done('confession:witness')||c.done('confession:own')
 const against=c=>witness(c)||!!c.f.q.done.court||Object.keys(c.f.q.done).length>=4
-const actions=c=>4+(c.f.disgrace?1:0)+(c.f.q.cup?1:0)+(c.state.bag.confessionEar?1:0)
+const actions=c=>4+(c.f.disgrace?1:0)+(c.f.q.cup?1:0)+(c.state.bag.confessionEar?1:0)+(c.done('confession:surety')?1:0)
 const number=(c,k)=>Math.min(3,1+Object.keys(c.f.q.bank).filter(x=>!c.f.q.writs[x]&&throat(c,x)[1][0]===k).length)
 const remain=(c,k)=>number(c,k)-[...c.f.q.script].filter(x=>x===k).length
 const nudge=(c,k)=>step(outcome(c.f.q.script),k)
@@ -110,6 +110,14 @@ function die(c,add){
     a('blank','Reset all three registers','Restore all stamps.',()=>{q.script='';c.log('You lift the bar at the foot of the press and the type settles back into place.')},{hours:0})
   }
   add('ratify','Print these three lives',{group:'Final impression',hours:1,hint:'Permanent. '+stakes(b,false)},()=>judgment(c,false))
+  if(c.done('confession:proxy')){
+    add('qproxy','Print a fourth signature',{group:'Final impression',hours:1,
+      hint:'Permanent. Keep the names and properties shown. Move your penalties and Patience’s onto a newly printed company.'},()=>{
+      judgment(c,false);q.term=2;q.herTerm=2;q.company=true
+      c.mark('straw','Made a company to serve a sentence')
+      c.log('The director is a perfectly decent man with a cardboard waistcoat. He has no objection to working nights as long as you keep him clear of the wet.')
+    })
+  }
   add('quash','Lift out the sentences and print',{group:'Final impression',hours:1,hint:'Permanent. '+stakes(b,true),
     disabled:!sorted(b)?'First put all names on their original owners.':b[1][0]!=='0'||b[2][2]!=='0'?'Only the factory owner can strike out the alderman’s fine.':!against(c)?'Need the doll’s hearing, four local bills or a witness or finding from Long Laundry.':''},()=>judgment(c,true))
 }
@@ -129,6 +137,20 @@ function release(c){
 function extra(c,add){
   const f=c.f,q=f.q
   const money=act(c,add,'The estate')
+  if(c.done('confession:proxy')&&!q.company&&q.destiny!=='vacated'){
+    money('qtransfer','Transfer the remaining sentences','Print a fourth signature. Transfer any unpaid penalties to a paper company. Collect its first dividend.',()=>{
+      q.company=true;q.herTerm=2;q.term=2;c.give('coin',8)
+      c.mark('straw','Made a company to serve a sentence')
+      c.log('Patience writes the name of the company on a little envelope. It puts eight coin inside itself and follows her home.')
+    })
+  }
+  if(c.done('confession:surety')&&Object.keys(q.writs).length){
+    money('qsurety','Ask Patience to speak for you','Hire all the complaining voices without charge.',()=>{
+      for(const k of Object.keys(q.writs))q.bank[k]='hire'
+      q.writs={}
+      c.log('“Ladies and gentlemen,” she begins, “I am the only person here to have known this operator by every name.” It’s true and it carries considerable weight.')
+    })
+  }
   if(!q.paid){
     if(q.term===0){
       money('qfine','Pay off the press','Claim the estate.',()=>release(c),{cost:{coin:8}})
@@ -189,7 +211,7 @@ function extra(c,add){
 }
 export function sugarLine(c){
   const f=c.f,q=f.q
-  if(q.destiny)return 'The press of the Ninth Borough\n\n'+showing(c,q)+(q.destiny==='vacated'?'\nAll sentences struck out.':'')+
+  if(q.destiny)return 'The press of the Ninth Borough\n\n'+showing(c,q)+(q.destiny==='vacated'?'\nAll sentences struck out.':q.company?'\nYour penalties and Patience’s now belong to the company.':'')+
     '\n\n'+(q.paid?'Property delivered. ':benefits[q.house]+' '+costs[q.term]+' ')+(q.home?'Patience is her own woman.':'The tea tray is still warm.')
   if(q.view==='sugarHear')return 'Three rows of lead type on the press. Names, property and punishment. In the place where your name ought to be you see the word PATIENCE.\n\nShe offers to play you the first words you ever spoke to one another. You do not remember having been introduced.'
   return report(c,q)

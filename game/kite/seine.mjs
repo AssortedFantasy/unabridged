@@ -102,7 +102,7 @@ export function netScene(c) {
       lines.push('Adjacent · '+near.map(i=>identify(i)+(open(c,i)?'':' (empty)')).join(', '))
     }
   }
-  if(f.fishMap||c.at==='kiteWard'&&!f.patient)lines.push(chartText(c))
+  if(f.fishMap||c.at==='kiteWard'&&!f.belly)lines.push(chartText(c))
   return lines.join('\n')
 }
 function haul(c,line){

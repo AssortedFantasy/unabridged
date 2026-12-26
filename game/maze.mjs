@@ -1,10 +1,11 @@
 // Glass Marches → mazeHouse. maze:mouth opens the ferry and :well gives
 // mazeBell. :pens (mazeMitts) / :wild (mazeShoes) is the calves’ first landing.
 // f.voyages keeps cargo union, landing list and best beat count for each route.
+// maze:depths links under ↔ mazeTrain. maze:upper gives mazePin.
 // Paused board and kit are local snapshots. Time elsewhere never steers Madder.
 import {legs} from './maze/legs.mjs'
 import {boardActions,boardScene} from './maze/board.mjs'
-import {onboard,got,waiting,navigation,course,paused,ferryScene,finish} from './maze/ferry.mjs'
+import {onboard,waiting,navigation,course,paused,ferryScene,finish} from './maze/ferry.mjs'
 import {tests} from './maze/replays.mjs'
 import {tableScene,tableActions,startTable} from './maze/table.mjs'
 import {mail,deliver} from './maze/mail.mjs'
@@ -21,6 +22,7 @@ export default {
   mazeTrain:{name:'Whalebone Common',links:[],desc:'A row of narrow houses under a low red sky. The sky pulses. An inn sign says GOOD BEDS, NO FLAMES. Through the balustrade you can see the polished roots of teeth.'}
  },
  items:{
+  mazePin:{name:'High quays badge',tags:'tin metal',slot:'charm',traits:{haul:2,speech:2},desc:'A punched badge for the directors of the salt works. Once a warrant to requisition a wagon.'},
   mazeBit:{name:'Buckle from the calf’s bit',tags:'metal brass',slot:'charm',traits:{speed:2,wild:1},desc:'A little chewed on one side. The calves come back of their own accord now.'},
   mazeTooth:{name:'Bridge tooth',tags:'bone ivory',slot:'back',traits:{might:2,guard:1},desc:'A section of ivory from the bridge under the Bronze City.'},
   mazeFruit:{name:'Tongue raspberry',tags:'fruit food berry red',value:4,desc:'White at the tip, otherwise the colour of arterial blood.'},
@@ -39,7 +41,7 @@ export default {
    if(c.at==='mazeTrain')return ferryScene(c)
    if(c.at==='mazeTable')return tableScene(c)
    if(c.at==='mazeHill')return tagScene(c)
-   if(c.at==='mazeRun')return boardScene(c)
+   if(c.at==='mazeRun')return c.f.run?boardScene(c):'The tide has withdrawn from the galleries. A ladder leads up to Endle’s kitchen.'
  },
  journal(c){
    const f=c.f
@@ -50,9 +52,15 @@ export default {
  },
  actions(c,add){
    const f=c.f
-   if(c.at==='mazeRun')return boardActions(c,add,f.run.id==='drift'?deliver:finish)
+   if(c.at==='mazeRun'){
+     if(f.run)return boardActions(c,add,f.run.id==='drift'?deliver:finish)
+     return add('ladder','Climb to the red cellar',{hours:0},()=>{c.move('mazeHouse');c.log('The trapdoor swings open.')})
+   }
    if(c.at==='mazeTable')return tableActions(c,add)
    if(c.at==='mazeHill')return tagActions(c,add)
+   if(c.at==='under'&&c.done('maze:depths'))add('deepRide','Take Madder to the glassworks',{group:'Travel'},()=>{
+     f.menu='';c.move('mazeTrain');c.log('On the black beach a tongue lies waiting for passengers. There are even seats.')
+   })
    if(c.at==='glass'&&f.meal==='door')add('tea','Ride with Edda to Whalebone Common',{},()=>{
      f.menu='';c.move('mazeTrain');c.log('You rattle down the hill together in a tin cup on a chain, and land in a drift of warm air.')
    })
@@ -67,6 +75,9 @@ export default {
      }
    }
    if(c.at!=='mazeTrain'||navigation(c,add))return
+   if(c.done('maze:depths'))add('deepPort','Sail to the Lantern Sea',{group:'Travel'},()=>{
+     c.move('under');c.log('Three lanterns go by and then a high white wave. The sand here is wet to the touch.')
+   })
    if(c.done('crypt:jaw')&&c.items.cryptPeg)add('jaw','Ride to the Bridge of Teeth',{group:'Travel',hint:'Enter the refuge at 2B2 in the Long Funeral.'},()=>{
      c.move('crypt2B2');c.log('The railings of a bridge go by at eye level. Edda helps you up the last three rungs.')
    })

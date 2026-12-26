@@ -31,7 +31,7 @@ export default {
   init:()=>({
     heard:[],cut:'',leave:[],lost:[],desk:'',order:'',sentence:'',
     visit:0,cam:'',holes:{},edit:0,select:0,aid:'',gift:0,proof:0,quiet:0,leaks:0,
-    amends:[],places:[],clients:{}
+    amends:[],places:[],clients:{},splices:[]
   }),
   scene(c){
     if(c.at==='confessionRoom')return hearingScene(c)

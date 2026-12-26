@@ -112,6 +112,10 @@ function contest(c,add){
   if(p.choice==='exchange')add('summerclass','Teach the summer class',{hours:3,hint:'Earn 2 ink of the conditional. Fill the school stove.'},()=>{
     c.give('wordsInk',2);c.f.bank.stove[0]=6;c.log('The children on the cold side of the room hold up their mittens. The children on the hot side make a long mirror of their slates.')
   })
+  if(c.state.bag.djinnReader&&!p.tutor)add('reader','Read the primer aloud',{hint:'Invite the two children of Qes to play. Recruit the lamp and the calf. Keep the book.'},()=>{
+    p.tutor=true;p.extra.push('lamp','calf');c.mark('primer','Taught the primer of Qes in summer')
+    c.log('The characters break ranks to run down the page. Nard and her brother, running from one side of the well to the other on a line of wet ink. They leave you two pieces before they go.')
+  })
   if(c.done('djinn:academy')&&c.has('djinnSand'))add('visitors','Stand a glass on end',{cost:{djinnSand:1},hint:'Use moon sand for a visiting player. Keep the first of the current challengers or fill your quill if no one has been drawn.'},()=>{
     const v=p.opponents[0]
     if(v&&!roster(c).includes(v)){p.extra.push(v);c.log('On the first stroke of the hour '+nick(v)+' drops into your box.')}

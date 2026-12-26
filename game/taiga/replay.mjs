@@ -7,7 +7,12 @@ const shaft=s=>['taiga:split',...[...s].map(k=>'taiga:tap'+k)]
 const sleeper=[start,north,run,'taiga:walk2',shaft('NNNNEEWW'),shaft('SSSSWWWNWNNN'),shaft('NNNNESSSSEE'),trail('walk5 walk8 walk7 walk10 listenOld')]
 const loft=['go:frost','go:high','go:pass','go:market','go:green','go:woods','go:wildsHall']
 const visitors=[start,north,trail('home'),loft,'wilds:sign','wilds:loft','wilds:attune','wilds:watchCrew','wilds:rescue6','wilds:throw15','wilds:noisefear','wilds:throw0','wilds:throw0','wilds:noisekin','wilds:throw7','wilds:noisefear','wilds:throw12','wilds:hall','go:woods',start]
+const summer=[start,north,south,trail('fireCall volunteer waterLine soak13 march13 march10 march11 march8 march5 march4 march1 march15 march15 march15'),
+  trail('fireCall volunteer march0 march3 march4 march7 march8 march11 march14 march13 march16 march16 march16'),
+  trail('fireCall volunteer march12 march9 march6 march7 march8 march5 march2 march15 march15 march15')]
 export const tests=[
+  {name:'The last lookout eats breakfast',steps:summer,check:c=>c.has('taigaScope')&&c.done('taiga:watch3')&&c.f.land.includes('ash')&&!c.f.fire},
+  {name:'Smoke clears, burnt roads stay gone',steps:[start,north,south,trail('stores walk13 works road bank walk16 fireCall volunteer march13 relieve')],check:c=>!c.f.logs.includes(13)&&!c.f.fire&&c.f.herd[0]===13&&c.f.land[13]==='ash'},
   {name:'Four where three set out',steps:[start,north,trail('listen'),south],check:c=>c.done('taiga:round')&&c.has('taigaCall')&&c.f.lens},
   {name:'Salmon in the woods',steps:[start,north,run],check:c=>c.done('taiga:run')&&c.has('taigaLens')},
   {name:'Move a river, leave a road, come home',steps:[start,trail('stores walk12 cone walk9 works gate2 road bank home lead march12 march9')],check:c=>c.f.logs.includes(9)&&c.f.gate[9]===1&&c.has('taigaCone')},

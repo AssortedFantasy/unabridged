@@ -1,5 +1,6 @@
 // Pool indexes run up the tree. A wedge is a maximum, never creates water.
 // Flow and pulse are shared with the sea above. No simulated time offstage.
+import {broodText,drift,tend,invite} from './brood.mjs'
 export const names=['Root','Sago','Veil','Bell','Ink','Fan']
 export const forks=[[1,2],[3,4],[4,5]]
 const down=[[],[0],[0],[1],[1,2],[2]]
@@ -30,11 +31,12 @@ export function course(f,r=river(f)){
 }
 // Each reach has a living population, 0 bare to 4 crusted.
 const grow=(n,v)=>Math.max(0,Math.min(4,v===0?n-1:v===1?Math.max(1,n):v>=4?n-2:n+1))
-export function next(f){
+export function next(f,c){
   const r=river(f), to=course(f,r)
   const shells=f.shells.map((v,i)=>i?grow(v,r.flow[i]):0)
   const eaten=to===f.croc?0:shells[to]
   if(eaten)shells[to]=0
+  tend(f,shells,names,c)
   return {to,shells,eaten}
 }
 const crossing=(f,n)=>n===f.croc?'stays at '+names[n]:names[f.croc]+' → '+names[n]
@@ -55,7 +57,7 @@ const eats=['',
   'She splits the colony down the middle and the buzzing stops.',
   'A noise like two roofs coming together. The pearl rolls down a length of split cane into your hand.']
 function flood(c,dest){
-  const f=c.f, {to,shells,eaten}=next(f)
+  const f=c.f, {to,shells,eaten}=next(f,c)
   f.flood++
   if(dest!=null){
     c.move(port(dest))
@@ -65,6 +67,7 @@ function flood(c,dest){
       'The river passes through a hole in the bark. Your feet leave the light last of all.',
       'The water flattens to a sheet. A line of geese goes up alongside you, walking.'][dest])
   }else c.log('You thump the pipe with the flat of your hand. A distant thump comes back and the clipped branches rise.')
+  drift(c,river(f),names)
   if(to!==f.croc){
     c.log('Skiff reaches '+names[to]+'. '+(eats[eaten]||'There is nothing here for her to eat. She rolls on her back to scratch it.'))
     f.croc=to
@@ -95,6 +98,7 @@ export function riverScene(c,i){
   ][i])
   else scene.unshift(!f.read?'A fisherman named Pell hands you a tag he cut from a fish. “My daughter’s hand. Seven years and now this.” The tag says SEND THE BIGGEST CROCODILE YOU CAN. ALIVE PLEASE. IRI, BELL ORCHARD. A board on the bank reads DO NOT FEED SKIFF. Below it, an exceptionally long crocodile has been drawn to scale.':
     !f.open?'Send Skiff up to Bell by way of Sago. Ride the river with her or work the pipes from here.':f.family?'Pell has given the fish stall to his nephews. They sell only heads on Tuesdays.':'Pell sews a red pocket on his best shirt. Every few stitches he looks up.')
+  if(f.young)scene.push(broodText(f,river(f),names))
   return scene.join('\n\n')
 }
 function pipes(c,add){
@@ -121,6 +125,7 @@ function pipes(c,add){
 function beds(c,add,i){
   const f=c.f,n=f.shells[i],group='Gold snails'
   if(!i)return
+  invite(c,add,i)
   if(n)add('skim','Skim one layer · '+['','air seed','fish','snailglass','snailglass'][n],{group,hint:'Leaves '+(n-1)+'/4. '+
     ['','Trap a gulp of air for a dive.','Take the fish hunting among the shells.','The blue shell holds an edge.','Expose the adults.'][n]},()=>{
     f.shells[i]--
@@ -169,7 +174,7 @@ export function riverActions(c,add,i){
     f.panel='pipes'; c.log('“Root here.” “Veil listening.” A sneeze from Sago.')
   })
   go('pulse','Call a surge and stay here',{hint:'Skiff '+crossing(f,course(f))+'. Next beds · '+levels(next(f).shells)+'.'},()=>flood(c))
-  go('beds','Inspect or tend the snail beds',{hours:0,hint:'Next surge · '+levels(next(f).shells)+'.'},()=>{
+  go('beds',f.homeward?'Manage keepers and snail beds':'Inspect or tend the snail beds',{hours:0,hint:'Next surge · '+levels(next(f).shells)+'.'},()=>{
     f.panel='beds'; c.log('You listen down a tube of polished horn. Each bed makes a different sound.')
   })
   const group='Skiff'

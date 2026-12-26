@@ -109,7 +109,9 @@ export function account(c,a){
   const r=forecast(c,a),q=c.f.q
   return a.title+'\n\n'+a.start+'\n\n'+q.chairs.map((k,i)=>'ABC'[i]+' · '+entry(c,k)+(q.cues[i]?' → '+(q.cues[i]==='yes'?'Yes':'No'):'')).join('\n')+
     '\n\n'+a.bill+' · '+r.front.list+' = '+r.front.total+' (need +'+a.margin+')\n'+a.rider+' · '+r.back.list+' = '+r.back.total+' ('+say(r.back.total)+')\n'+
-    'Strain '+r.cost+'/'+r.max+'. '+(r.err||'Ready. '+a[r.back.total>0?'yes':'no'][1])+'\n\n'+(q.long?instruction:'The rider needs a positive return vote. Change a stool to rehearse.')
+    'Strain '+r.cost+'/'+r.max+'. '+(r.err||'Ready. '+a[r.back.total>0?'yes':'no'][1])+'\n\n'+(q.long?
+      instruction+'\n\nWith rider · '+a.yes[1]+'\nWithout rider · '+a.no[1]:
+      'The rider needs a positive return vote. Change a stool to rehearse. Show voting rules for both rewards.')
 }
 function settle(c,k,a,r){
   const f=c.f,q=f.q,result=r.back.total>0?'yes':'no'

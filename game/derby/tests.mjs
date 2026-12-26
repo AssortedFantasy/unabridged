@@ -14,7 +14,16 @@ const ranch=['go:green','go:market','go:pass','go:ranchYard','ranch:buyred','go:
 const redDog=['sse','swssww','wswnnn'].map((s,i)=>['ranch:drove'+i,...Array.from(s,k=>'ranch:sweep'+k)])
 const chalkRoad=['go:ranchYard','go:pass','go:market',...gate.slice(2)]
 const returnRoad=['go:spire','go:free','go:quay','go:market',...ranch.slice(2,4),'go:ranchChalk']
+const hear=s=>d('hearing',...Array.from(s,i=>'witness'+i),s.length===2?'quiet':'publish')
 export const tests=[
+  {name:'Sell an uncertain forecast after six bells',steps:[gate,'go:derbyKettle',d('racecard','back2','slip21','turn','sell0','photo')],
+    check:c=>c.f.net===2&&!c.f.forecasts&&c.count('coin')===14},
+  {name:'Pass a letter from a borrowed pigeon',steps:[gate,open[0],'go:derbyLoft',d('tostair'),post(0,'02'),d('party','seat1','flier6','closeparty','post1','chime2','erase','quitpost')],
+    check:c=>c.f.party[1]===6&&c.f.opened},
+  {name:'Unpick all three official results',steps:[gate,open[0],open[1],'go:derbyKettle',hear('01'),hear('135'),hear('45'),d('racecard','back3','slip3','turn','photo')],
+    check:c=>c.has('derbySlate')&&c.done('derby:terms')&&c.done('derby:ruling')&&c.f.net===0},
+  {name:'The other bench',steps:[gate,open[0],open[1],'go:derbyKettle',hear('025'),hear('35'),hear('124')],
+    check:c=>c.done('derby:justice')},
   {name:'The sky barley loan',steps:[ranch,redDog,chalkRoad,d('night'),flight(0,relays[0]),d('roof'),returnRoad,'ranch:sky0',chalkRoad,'go:derbyLoft',d('pair10','keep0','rear0')],
     check:c=>c.done('ranch:roof')&&c.f.coop[0].gift===10&&!c.has('derbyPacket')},
   {name:'A gate beneath every bed',steps:[stairs,d('stock','lane'),'ranch:buyred','go:ranchChalk','ranch:schoollane'],

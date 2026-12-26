@@ -1,4 +1,4 @@
-import {ring,town,flag,choose,phrase,writ,paragraphs,list,townsOf} from './dominions.mjs'
+import {ring,town,choose,phrase,writ,paragraphs,list,townsOf} from './dominions.mjs'
 const fates={
   aunt:['Call Ivet by name','Take her down out of the armour. Adopt the office of her aunt.','By the sixth time you say it, it is a child’s name, and the great gold suit, which was fitted to a god, no longer fits. You tuck Ivet in the crook of your arm. She holds her hand very still under the mare’s nose. You can feel the smile coming on before it gets to her face.','truceGlove','Got a god out of her armour'],
   reins:['Take the reins yourself','Cut Ivet loose with the last girth and ride as her successor.','Before the severed leathers can touch the grass, a white tent opens below them. The queen has been waiting to catch a falling god. You step up onto the bare back of the mare. The rush of the air strips away the months you thought you had left to learn to ride.','truceRein','Rode the mare of the Sorrel Sea'],

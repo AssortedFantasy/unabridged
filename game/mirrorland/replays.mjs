@@ -10,6 +10,14 @@ const rescue=[
 const wear='wear:mirrorlandLens'
 const m=s=>s.split(' ').map(k=>'mirror:'+k)
 export const tests=[
+  {name:'Lose the cutter, pause its replacement and return to the nursery',
+    steps:[open,r('year council launchot row5 row8 launchlinnet row1 out !rest enter row0 stove row3 row4 dock')],
+    check:c=>c.f.saved.includes(0)&&c.f.year===1&&c.f.voyage===null},
+  {name:'File a plate and find it by source',steps:[open,wear,r('out @glass focus focus atlas nextRegion nextRegion nextRegion nextRegion placeglass set2 pick2')],
+    check:c=>c.f.tiles[2]==='glass'},
+  {name:'The bucket girl takes a bow',steps:[rescue,r('depose rulebreak back roads giftbread back out @glass @ruin @pass @market !buy:wood @pass @ruin @glass @mirrorlandShop enter council revival'),
+    r('row7 row8 hold hold die row5 row2 nall trim trim3 angle0 row1 row0 stove stoke row3 row6 band row3 row4 dock')],
+    check:c=>c.f.third&&c.f.saved.length===4&&c.done('mirrorland:revival')},
   {name:'Two horses under two suns',steps:[league,wear,r('out @glass @miStair'),m('look cover oath honest'),r('@miBank'),
     m('mint writsaddle head tail strike under strike edge strike writwages strike tail edge strike head strike head head strike drawer'),
     r('@miStair'),m('stable rideOt'),...'222213144003'.split('').map(n=>'mirror:stride'+n),m('appeal mare wish pleapair yard'),

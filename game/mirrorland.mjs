@@ -35,7 +35,9 @@ export default {
   journal(c){
     const f=c.f
     if(!f.country)return
-    return f.country+' · Year '+f.year+'. '+(!f.year?'Let a year pass inside the glass. ':!f.busy?'Grow three towns of three families. ':f.bloom.length+' landscapes in flower so far. ')+
-      'Wear the handglass on the old survey roads to catch a landscape or step inside. The burnisher’s shed in the Glass Marches always has a way in.'
+    const goal=!f.year?'Give the pilot a year of weather.':!f.welcome?'Get five families ashore.':!f.heard?'Meet Linnet in council.':
+      f.voyage?'Your cutter is waiting under the press.':f.saved.length<4?'Bring the cutter home to B2. Rescues '+f.saved.length+'/4.':
+      !f.law?'The king’s ear is waiting. Hear the case in council.':!f.third?'Use the press in council or stage a single voyage with all four prizes.':f.bloom.length+' landscapes in flower so far.'
+    return f.country+' · Year '+f.year+'. '+goal+' Wear the handglass on the old survey roads or return to the burnisher’s shed in the Glass Marches.'
   }
 }

@@ -1,8 +1,12 @@
+import {tripItems,dispatchTick,dispatchNote,tripMenu,tripScene} from './words/trips.mjs'
 import {campaigns} from './words/replays.mjs'
+// trips.mjs runs field work from the current party. if.mjs recites opt-in
+// standing orders and reads the optional 343-row djinn imprint. The original
+// delta() remains authoritative for examination, field and battle spells.
 // The third echo, summer ring, embassy and conditional desk live under words/.
 // words:matchbell sends a charter to Qes. See under.mjs for the other crossings.
 import {pitPlaces,pitItems,pitScene,pitActions,pitNote} from './words/under.mjs'
-import {automate,note,writing} from './words/if.mjs'
+import {automate,note,writing,pierce} from './words/if.mjs'
 // Exports wdSchool (off ruin), wdFlake, wdExam, wdQuill.
 // Marks words:student, words:graduate, words:disperse, words:freehold, words:flight.
 // words:letter resolves Mole’s errand. f.letter changes his flights permanently.
@@ -52,8 +56,9 @@ const delta = (i,a,b,v) => {
   if(!n || [...x,...y].some(q=>q<0||q>6)) return null
   return [x,y]
 }
-function enact(grid,[i,a,b],v){
-  const change=delta(i,grid[a],grid[b],v)
+const inflect=c=>(i,a,b,v)=>v==='pierce'?pierce(c,i,a,b):delta(i,a,b,v)
+function enact(grid,[i,a,b],v,rule=delta){
+  const change=rule(i,grid[a],grid[b],v)
   if(!change) return false
   grid[a]=change[0]
   grid[b]=change[1]
@@ -100,14 +105,14 @@ function endings(c,add,p,repeat=''){
   const f=c.f, exam=onPaper(c), grid=board(c), [i,a,b]=p
   const spell=(v,label,hint)=>{
     if(repeat&&v!==repeat)return
-    const preview=delta(i,grid[a],grid[b],v)
+    const preview=inflect(c)(i,grid[a],grid[b],v)
     const fail=!preview ? 'No change, or a number would fall outside 0–6.' :
       v==='echo' && f.echo ? 'Finish or silence the current echo first.' : ''
     if(repeat&&fail)return
     add(repeat?'repeat':v,repeat?'Repeat '+phrase(p)+' · '+label:label,{
       group:repeat?'Spelling':'Endings',hint:hint+(preview?' → '+line(a,preview[0])+' · '+line(b,preview[1]):''),disabled:fail
     },()=>{
-      const result=enact(grid,p,v)
+      const result=enact(grid,p,v,inflect(c))
       f.draft=null
       c.log(phrase(p)+' — '+label+'. '+result+'.')
       if(exam){ f.moves++; return }
@@ -130,6 +135,7 @@ function endings(c,add,p,repeat=''){
   if(f.turn) spell('turn','Ek · twist','Change one '+qualities[i]+' into one '+qualities[(i+1)%3]+'.')
   if(f.choir) spell('choir','La · chorus','Move one of each quality together.')
 
+  if(!exam&&f.pierce&&c.state.flags.djinn?.table) spell('pierce','Pin · wind the sparrow','Run your sealed lines on '+name[a]+' '+qualities[i]+', '+name[b]+' '+qualities[i]+' and '+name[b]+' '+qualities[(i+1)%3]+'.')
   if(f.lark&&!exam) spell('echo','En · echo','Move one now and try again three times, every two hours.')
   if(!exam&&f.turn&&(c.wears('wordsCup')||c.done('study:star')||c.rank('lore')>=5&&c.trait('spirit')>0))
     spell('unwind','Ur · reverse the twist','Change one '+qualities[i]+' into one '+qualities[(i+2)%3]+'.')
@@ -371,18 +377,19 @@ export default {
     wdFlake:{name:'Stint, on the Wrong Side of Winter',links:[],desc:c=>aftermath[c.f.end]||'A plough stands up on its end. Along the share, in the crooked script of a child with a great deal of time, someone has cut the names of all the days of the week.'},
     wdExam:{name:'The Oral Examination',links:[],desc:'A hen, an egg, a fox. Give each 2 heat, 2 weight and 2 voice. The models reset between papers. Leaving forfeits the current paper only.'}
   },
-  items:{...pitItems,wdQuill:{name:'Lead-shod quill',slot:'tool',tags:'metal lead ink tool',traits:{focus:1},value:16,desc:'Wear for 1 fire, guard or speech per 3 heat, weight or voice stored. Zero weight gives 1 speed. At Lore 4 or with a survey licence, take a field impression.'}},
+  items:{...tripItems,...pitItems,wdQuill:{name:'Lead-shod quill',slot:'tool',tags:'metal lead ink tool',traits:{focus:1},value:16,desc:'Wear for 1 fire, guard or speech per 3 heat, weight or voice stored. Zero weight gives 1 speed. At Lore 4 or with a survey licence, take a field impression.'}},
   bonuses(c){
     if(!c.f.student||!c.wears('wdQuill'))return
     const [h,w,v]=c.f.bank.quill
     return {fire:Math.floor(h/3),guard:Math.floor(w/3),speech:Math.floor(v/3),speed:Number(!w)}
   },
-  init:()=>({student:false,bank:Object.fromEntries(Object.entries(first).map(([id,row])=>[id,[...row]])),used:{},pit:null,upper:null,lower:null,desk:'',hosts:[],grade:0,draft:null,echo:null}),
+  init:()=>({student:false,bank:Object.fromEntries(Object.entries(first).map(([id,row])=>[id,[...row]])),used:{},trips:null,pit:null,upper:null,lower:null,desk:'',hosts:[],grade:0,draft:null,echo:null}),
   tests,
   scene(c){
     const f=c.f
     if(!f.student) return
     if(c.at==='wordsUnder'||c.at==='wordsField')return pitScene(c)
+    if(tripScene(c))return tripScene(c)
     const d=current(c)
     const details=[]
     if(onPaper(c)){
@@ -399,12 +406,13 @@ export default {
     if(f.echo) add('stop','Silence the echo',{group:'Spelling',hours:0,hint:phrase(f.echo.p)+' · '+f.echo.left+' remaining.'},()=>{
       f.echo=null; c.log('You press your tongue to the nib. Silence.')
     })
-    if(c.at==='wordsUnder'||c.at==='wordsField'){pitActions(c,add,delta);return}
+    if(c.at==='wordsUnder'||c.at==='wordsField'){pitActions(c,add,inflect(c));return}
     if(!canWrite(c)) return
+    if(!current(c)&&tripMenu(c,add,field))return
     write(c,add)
     if(current(c)) return
     pitActions(c,add,delta)
-    writing(c,add,phrase,delta)
+    writing(c,add,phrase,inflect(c))
     quill(c,add)
     if(c.at==='wdSchool') lessons(c,add)
     else if(c.at==='wdFlake') village(c,add)
@@ -412,17 +420,21 @@ export default {
     else if(remote(c))outdoors(c,add)
   },
   after(c,a,prev){
+    if(c.f.trips?.mode&&c.at!=='wdSchool')c.f.trips.mode=''
     if(c.f.desk&&c.at!=='wdSchool')c.f.desk=''
-    automate(c,a,prev,enact,phrase)
+    if(c.f.upper||c.f.lower)automate(c,a,prev,(grid,p,v)=>enact(grid,p,v,inflect(c)),phrase)
   },
   tick(c,from,to){
     const f=c.f
     while(f.echo&&f.echo.next<=to){
+      // At the same hour a spoken echo just beats the delivery.
+      dispatchTick(c,f.echo.next-1,field)
       const e=f.echo, result=enact(f.bank,e.p,'one')
       c.log('Echo of '+phrase(e.p)+'. '+(result||'The line breaks.'))
       e.next+=2
       if(!result||!--e.left) f.echo=null
     }
+    dispatchTick(c,to,field)
   },
   journal(c){
     const f=c.f
@@ -431,6 +443,7 @@ export default {
     if(f.mole===1) notes.push('Mole needs a weightless kite with at least 2 voice on the High Drovers’ Road.')
     if(f.mole===2&&!f.letter) notes.push('Help Mole deliver his letter at Shingle Bay.')
     if(f.echo) notes.push('Echo · '+phrase(f.echo.p)+' · '+f.echo.left+' left, next in '+(f.echo.next-c.hour)+'h.')
+    if(dispatchNote(c))notes.push(dispatchNote(c))
     if(pitNote(c))notes.push(pitNote(c))
     if(f.upper||f.lower)notes.push(note(f,phrase))
     return notes.join(' ')

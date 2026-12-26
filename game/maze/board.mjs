@@ -57,7 +57,7 @@ const describe=(m,s)=>[s.walk?'Walk @ '+loc(m,s.foot):'Steer 1 '+loc(m,s.body[0]
 export const mapFor=f=>f.run.id==='drift'?f.drift:legs[f.run.id]
 export function boardScene(c){
   const {run}=c.f,m=mapFor(c.f),s=run.s
-  const under=[...s.body,s.foot].filter(i=>i>=0&&'XDP|!%abc*'.includes(m.tiles[i])&&!s.cargo.includes(m.tiles[i]))
+  const under=[...s.body,s.foot,...s.boxes].filter(i=>i>=0&&'XDP|!%abc*'.includes(m.tiles[i])&&!s.cargo.includes(m.tiles[i]))
     .map(i=>loc(m,i)+' '+m.tiles[i])
   const tasks=buried(m,s)
   return [m.name+' · '+m.goal,heading(m,s),describe(m,s)+'\n'+note(m,s),

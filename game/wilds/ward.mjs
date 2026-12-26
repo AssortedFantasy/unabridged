@@ -5,13 +5,13 @@ import {local,habitats} from './life.mjs'
 const place=['Jetty','Bell tower','Pump','Ward','Sickroom','Mews','Loft']
 const adjacency=[[1,2,3],[0],[0],[0,4,5,6],[3],[3],[3]]
 const cargo=['','','','','Doy','dormice','register']
-const labels={stay:'wait',ring:'bell',pipe:'whistle',pump:'drain',collect:'take',land:'land',dampen:'muffle'}
+const labels={stay:'wait',ring:'bell',pipe:'whistle',pump:'drain',collect:'take',land:'land'}
 const sound={ring:1,pipe:2,pump:2}
 const name=k=>labels[k]||place[Number(k)]
 const state=()=>({p:0,bundle:0})
 const missing={4:'Ring the bell on this beat to move the bed.',5:'The bell will frighten them. Wait for silence.',6:'Someone at the Pump must drain the box on this beat.'}
 const threshold=8
-export const beginWard=()=>({tapes:[],steps:[],saved:[],full:false,opened:false,stamp:false,kin:false})
+export const beginWard=()=>({tapes:[],steps:[],saved:[],full:false})
 function play(w,extra){
   const strips=[...w.tapes,extra?[...w.steps,extra]:w.steps]
   const crew=strips.map(state),me=crew.at(-1),got=[],taken=[]

@@ -14,7 +14,11 @@ function call(...dances){
 }
 const races=go('race0 step0 step1 step2 step5 step8 step7 step6 step3 race1 grow6 gather wheel step5 wheel grow0 wheel step8 wheel gather race2 step0 step1 step4 step5 grow8 wheel wheel step7 step4 step1 step0 wheel grow6 wheel wheel step3')
 const below=[into,call('60','67','63'),go('cloth recite knot1 knot2 recite knot0 knot1 recite knot0 knot3 recite')]
+const other=[into,go('gather step3 taste foot0 foot1 foot1 foot3 seeOther foot0 foot0 foot1 foot1 foot2 foot3 seeOther foot1 foot1 foot2 foot2 foot3')]
 export default [
+  {name:'two left feet',steps:[other,go('inviteOther reflect')],check:c=>c.f.path==='54'&&c.has('bonfireTwin')},
+  {name:'one face',steps:[other,go('leaveOther wear:bonfireFace wheel step1 step4 doze')],check:c=>c.f.ear==='3'},
+  {name:'same hand',steps:[other,go('undoOther foot1 foot1 foot2 foot3 shareOther lift wakeOther')],check:c=>c.rank('guile')>=2&&c.f.who==='me'},
   {name:'the afternoon',steps:[day,go('funeral wordglass wordname wordlight process lead'),...lead('436','13').map(id=>'bonfire:'+id),go('burn stride')],check:c=>c.f.burnt&&c.has('bonfireBowl')&&c.at==='red'},
   {name:'hold the tape',steps:[into,call('30'),races,go('chalk step0 noteh0 step1 noteh1 step2 noteh2 step5 noteh5 post race3 step0 step1 step2 step5')],check:c=>c.done('bonfire:chalk')&&c.f.best[2]===16},
   {name:'six gifts',steps:[into,call('43','48','41','40','45','46','58','28','52hot','30','81','13','12','07','06','25','35','54','76','83','74'),go('dinner')],check:c=>c.f.table==='common'&&c.has('bonfireBit')&&c.f.fly},

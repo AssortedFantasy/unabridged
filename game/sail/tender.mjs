@@ -33,8 +33,11 @@ export function tenderLine(f){
   const t=f.tender
   return t.rig?'\n'+title(t)+(pending(f)?' · take a bearing':lists(t)?' · seek ship / launch '+lists(t):' · line '+t.pull+'/3')+'.':''
 }
-function transfer(c){
+// Settle parcels and baths on arrival day, including passages over midnight.
+export function tenderAfter(c){
   const f=c.f,t=f.tender
+  if(!t.collect)return
+  delete t.collect
   if(!t.rig)return
   if(t.at===f.p){
     if(t.house==='salon'&&t.bath!==c.day&&c.hp<c.maxHp){
@@ -62,7 +65,7 @@ export function tenderArrival(c,leg){
     if(t.pos<t.strip.length)t.pos++
     t.pull=Math.min(3,t.pull+1)
   }
-  transfer(c)
+  t.collect=true
   if(pending(f))c.log('A wire comes taut between your two boats. Open the little launch controls to take a bearing.')
 }
 const outcome=(f,i)=>{
@@ -106,7 +109,7 @@ function bearing(c,m){
 function home(c){
   const f=c.f,t=f.tender
   t.at=f.p;t.strip='';t.pos=0
-  transfer(c)
+  t.collect=true
 }
 export function desk(c,add,arrive){
   const f=c.f,t=f.tender,m=pending(f),group='Side by side'

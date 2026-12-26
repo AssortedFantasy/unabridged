@@ -114,6 +114,15 @@ export function streetsActions(c,add){
   add('stitches','Climb up to the Back Wash',{hours:0,hint:'Your current walk will wait.'},()=>{
     c.move('shLaundry');c.log('One stitch, another, and you are up above the market.')
   })
+  add('streetmap','Read the shift timetable',{hours:0,hint:'See all the buildings on each road. Stairs stay within one ward.'},()=>{
+    const live=streets.filter(k=>l.town[ward(k)])
+    const lines=['Dawn','Noon','Night'].flatMap((name,j)=>[-1,-2].flatMap(side=>{
+      const on=live.filter(k=>k%3===j&&bank(l,k)===side)
+      if(!on.length)return []
+      return [name+' · '+coords(side)+' — '+on.map(k=>house(k)+(w?.path.includes(k)?' ✓':'')).join(', ')]
+    }))
+    c.log(lines.join('\n')+'\n\nStairs within each ward\n'+wards.flatMap((row,i)=>l.town[i]?[row.people.join(' / ')]:[]).join('\n'))
+  })
   if(!w){
     for(const [i,e] of errands.entries()){
       if(l.walks.includes(i))continue

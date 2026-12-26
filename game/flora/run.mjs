@@ -1,6 +1,6 @@
 // A circuit earns a route for the carrier. It is a manually dispatched
 // harvest from real plots. No work is done unless the manifest is accepted.
-import {land,records,turn} from './book.mjs'
+import {records} from './book.mjs'
 import {read,niche,rooted,note,standYield} from './land.mjs'
 import {weather} from '../weather/climate.mjs'
 import {exists,name} from './keel.mjs'

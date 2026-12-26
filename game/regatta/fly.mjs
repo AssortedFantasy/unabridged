@@ -153,7 +153,7 @@ export function fly(c,add){
   })
   if(f.last)add('echo','Play against your last winners',{hours:1,group,hint:'Face a model of your winning side against '+sides[f.last.i].name+'. Its orders run out after '+f.last.tape.length+' beats.'},()=>{
     const s=sides[f.last.i]
-    f.echo=kick(s.pitch,[...f.line,...f.last.boats.slice(0,3)],1-s.first,f.last.offset)
+    f.echo=kick(f.last.field||s.pitch,[...f.line,...f.last.boats.slice(0,3)],1-s.first,f.last.offset)
     c.log('Last game’s orders flipped end to end in the red drive. You have the green boats.')
   })
   add('down','Back to the slip',{hours:0,group},()=>{f.fly=false;c.log('The bath children have been jumping off the bridge again.')})

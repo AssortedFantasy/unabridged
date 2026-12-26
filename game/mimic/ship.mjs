@@ -133,8 +133,8 @@ export function ship(c,add){
         knock(c,'case',i,'You grow corners and put the '+goods[k]+' away in the dark.')
       })
     }
-    add('still','Do a convincing impression of a '+r.body,{hint:hint(r,r.body,i)+'. Spend one knock.'},()=>knock(c,r.body,i,'You settle into the small sounds that '+(r.body==='boot'?'leather makes when it dries.':'things make when no one is using them.')))
-    if(knows(c,r,2)&&!r.used)add('veil','Draw the veil over you',{hours:0,hint:'Your next change costs no suspicion, even if inspected. Once per trip.'},()=>{r.veil=true;r.used=true;c.log('A fall of night in the middle of the deck.')})
+    add('still','Keep still as '+(r.body==='urn'?'an ':'a ')+r.body,{hint:hint(r,r.body,i)+'. Spend one knock.'},()=>knock(c,r.body,i,'You settle into the small sounds that '+(r.body==='boot'?'leather makes when it dries.':'things make when no one is using them.')))
+    if(knows(c,r,2)&&!r.used&&!r.veil)add('veil','Draw the veil over you',{hours:0,hint:'Your next change costs no suspicion, even if inspected. Once per trip.'},()=>{r.veil=true;r.used=true;c.log('A fall of night in the middle of the deck.')})
     if((knows(c,r,5)||c.state.bag.sailPeal)&&!r.called&&r.call!==-1)add('ring','Call the inspector here',{hours:0,hint:'Replace the next inspection with this room. Once per trip.'},()=>{r.call=i;r.called=true;c.log('Two little notes, the sound of dinner on every sea. Heavy shoes break into a run.')})
     if(r.bag.length&&r.heat)add('eat','Digest the '+goods[r.bag.at(-1)],{hours:0,hint:'Lose the last ordinary parcel to clear all suspicion.'},()=>{r.bag.pop();r.heat=0;c.log('A good square meal. You have the look of something bought and paid for.')})
     for(const j of positions)if(i!==j){

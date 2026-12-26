@@ -55,7 +55,7 @@ export function library(c){
     if(!q.when)return 'Each time you do this the '+species[q.kind].name+' bites deeper. Even the first tooth gives '+strength(gifts[q.kind].traits)+'. At the fourth it breaks loose.'
     return 'When I '+conditions[q.when][0]+', let the '+species[q.kind].name+' bite me until I …\n\nThis event ends the spell’s power, gives its gift if due and resets it for the next bite. It wins ties with the opening word. Writing a line erases any stored teeth.'
   }
-  if(f.vow)return line(c)+'\n\nPer tooth · '+strength(gifts[f.vow.kind].traits)+'. '+gifts[f.vow.kind].prize+(f.twins==='fell'?' Your sister catches the fourth tooth.':' The fourth tooth snaps the spell. Heal it at the lectern.')
+  if(f.vow)return line(c)+'\n\nPer tooth · '+strength(gifts[f.vow.kind].traits)+'. '+gifts[f.vow.kind].prize+(f.twins==='fell'&&!f.loosen?' Your sister catches the fourth tooth.':' The fourth tooth snaps the spell. Mend it here or hunt the fugitive for its relic.')
   return 'The book opens on its own. A figure with your mouth and a dog’s body is chasing its tail among the capitals. Write a sentence and wear the book on your back to wake it. Remove it at any time to pause the curse.'
 }
 export function write(c,add){
@@ -68,6 +68,10 @@ export function write(c,add){
     return
   }
   if(!q){
+    if(f.twins==='fell')add('window',f.loosen?'Close the window':'Leave a window open',{...zero,hint:f.loosen?'Your sister catches the fourth tooth again.':'Allow a fourth tooth to break the line for a field hunt.'},()=>{
+      f.loosen=!f.loosen
+      c.log(f.loosen?'The next runaway will have a way out.':'She plants herself between the book and the window.')
+    })
     add('write',f.vow?'Rewrite the curse':'Put a curse on yourself',{...zero,hint:'Choose the creature, the bite and the release.'},()=>{
       f.draft={};c.log('You prick your finger with the pen.')
     })
@@ -143,11 +147,11 @@ export function after(c,a,p){
     f.copy=''
   }else if(tick){
     if(f.power===3){
-      if(f.twins==='fell'){
+      if(f.twins==='fell'&&!f.loosen){
         f.power=0;f.copy='';c.log('The fourth tooth rolls away. A hand comes out of the paper and picks it up. Your sister has saved the line.');return
       }
       f.power=0;f.broken=q.kind;f.copy=''
-      c.log('The '+who+' leaps clean out of the book. Repair the tear at the red lectern near Stillwater.')
+      c.log('The '+who+' leaps clean out of the book. Your journal shows where to follow. Or mend the tear at the Red Lectern near Stillwater.')
     }else{
       f.power++
       c.log('The '+who+' bites. '+f.power+'/3. Let go when you '+conditions[q.until][0]+'.')

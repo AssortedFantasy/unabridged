@@ -1,4 +1,5 @@
 import {cuts,names,roles,pairs} from './voices.mjs'
+import {stock,cutScene,cutRoll} from './minutes.mjs'
 
 const title = id => cuts[id].title
 const has = (f,id) => f.heard.includes(id)
@@ -24,6 +25,13 @@ function betray(c,id){
   const f=c.f
   if(!broken(f,id))return
   const p=cuts[id].seal
+  if(f.aid===p){
+    f.aid=''
+    if(p==='s'&&Object.keys(f.holes).length){
+      f.holes={}
+      c.log('Sid takes his pedal away. The cam is intact, but you will have to punch the overrides again.')
+    }
+  }
   f.lost.push(p); c.log(hurt[p])
 }
 export function play(c,id){
@@ -191,7 +199,8 @@ export function hearing(c,add){
       play(c,'first')
     });return
   }
-  if(!f.desk)listen(c,add)
+  if(f.desk==='reels')return cutRoll(c,add)
+  if(!f.desk){listen(c,add);stock(c,add)}
   else {
     if(f.desk==='bench')court(c,add)
     else library(c,add)
@@ -204,6 +213,7 @@ export function hearing(c,add){
 }
 export function hearingScene(c){
   const f=c.f
+  if(f.desk==='reels')return cutScene(c)
   if(!f.start)return 'The last operator has left you a list. Nell Pike, prisoner. Em Pike, her mother, owner of Long Laundry. Sid Haddo, husband of the dead man. The fourth name has been crossed out several times.'
   if(f.desk==='bench')return 'Choose one ruling on Nell and one on the laundry. You can alter either before judgment. Return to the exchange for more evidence.\n\n'+fields.map(k=>f[k]?records[k][f[k]][2]:'No ruling on '+(k==='order'?'the laundry':'Nell')+' yet.').join(' ')
   if(f.desk==='mix')return 'Any matched pair will run in private. You can get the records you need by connecting people on the exchange.'

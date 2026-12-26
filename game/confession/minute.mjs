@@ -143,6 +143,15 @@ function wheel(c,add){
     })
   }
   if(!f.edit){
+    if(!f.cam||f.cam.length===4&&run(f,o).err){
+      add('advice','Ask the old operator for a starting pattern',{hours:0,group:'Cam tools',hint:'A worked hint for this visit. Leave your wheel intact.'},()=>{
+        c.log([
+          '“I give him a lungful, then I let a little water out. He’ll be able to hear you now, so ring. You could use the last stroke to write something down. Or put a bit of his breath away for later.”',
+          '“Water keeps coming in. Drain twice, pump, do what you like with the last stroke. Then punch the knocks over the top. Ring in the second place on the first lap, the fourth on the second and the third on the last.”',
+          '“Start with Drain and Pump and give the rest to what you want for him. Two Bottles, for instance, to carry him about. Then punch a Ring on each lap, moving left. Fourth place first, third place second, second place last.”'
+        ][n])
+      })
+    }
     if(f.cam)add('wipe','Clear the wheel and punches',{hours:0,group:'Cam tools'},()=>{clear(f);f.cutting=true;c.log('The soft brass takes the flat of your thumb.')})
     add('stop','Step away from the wheel',{hours:0,group:'Cam tools',hint:'Keep the wheel and punches.'},()=>{f.cutting=false;c.log('The needle rides the smooth edge, going round without entering the groove.')})
   }
@@ -168,7 +177,7 @@ function allies(c,add){
     const lung=c.state.bag.afterLung,abridge=c.state.bag.afterMinute
     const pro=o.ear||lung||abridge
     add('air','Fit a starter lung',{group:'Workshop',hours:pro?1:3,cost:pro?{}:{cloth:1,oil:1},
-      hint:'Permanent +1 starting air. Free with craft + focus 4 or either a Spare breath or a Minute of dead time from Aul. Keep your goods.'},()=>{
+      hint:'Permanent +1 starting air. Free with craft + focus 4 or either a Spare breath or a Minute in a bottle from Aul. Keep your goods.'},()=>{
       f.glass=true;c.log(lung||abridge?'The little device from Cough Market reminds the lungs to breathe.':'The first thing you discover about making a lung is how very small one is when the wind goes out of it.')
     })
   }
@@ -182,7 +191,7 @@ function allies(c,add){
 function commit(c,r){
   const f=c.f,n=f.visit
   f.proof+=r.w>=2?1:0;f.gift+=r.b>=2?1:0;f.quiet+=r.h>=2?1:0
-  if(f.order==='same'&&r.h<2)f.leaks++
+  if(f.order==='same'&&!f.silence&&r.h<2)f.leaks++
   clear(f)
   f.answer=true
   c.xp('craft',2)
@@ -197,7 +206,7 @@ function commit(c,r){
     c.log('“I should tell you I’ve had quite a good life in here since you came. There’s no time to think about the weather or what one ought to have been. I’d sooner have a miserable old life with all that in it, though.”\n\nThe water parts. You can take him out through any of the open mouths of the machine.')
   }
   if(r.h>=2)c.log(['Off the monitor he asks if Sid has anybody to eat with.','Off the monitor he tells you that when he was twelve he wanted to be a man who came to mend clocks.','Off the monitor he asks you to keep an ear out for somebody else in the line. “Sounds like a lot of feet.”'][n])
-  else if(f.order==='same')c.log('From the theatre a small, delighted rustling of programmes.')
+  else if(f.order==='same'&&!f.silence)c.log('From the theatre a small, delighted rustling of programmes.')
 }
 const answers = [
   [
@@ -279,7 +288,7 @@ export function pipeScene(c){
   const o=caps(f,c)
   if(f.answer)return ['“Why do you make me say STOP?”','“Can you put me through?”','“It’s a funny thing wanting to be old.”'][n]+(n===2?' '+count(f.run)+'. Any choice here is final.':'')
   const state=headings[n]+' · '+captions[n]
-  if(!f.cutting)return state+'\n\nThe court can keep a moment of your life in brass and use it to punish somebody. It can’t tell whether you’re still in it. Three connections will let you speak to Ames, pass on a message, then decide his future. '+orders[f.order]+
+  if(!f.cutting)return state+'\n\nThe court can keep a moment of your life in brass and use it to punish somebody. It can’t tell whether you’re still in it. Three connections will let you speak to Ames, pass on a message, then decide his future. '+(f.silence&&f.order==='same'?'The workers have stopped the monitor.':orders[f.order])+
     (f.aid?' '+bonus[f.aid]:'')+'\n\n'+goals(f,o)+(n?'\n\nSaved visits · evidence '+f.proof+', gifts '+f.gift+', private '+f.quiet+'. A business of his own needs two gifts, one evidence, one private talk and a last breath.':'')
   const base=goals(f,o)+'\n\n'+(f.edit?'Replace stroke '+f.edit+(f.select?' on lap '+f.select:' everywhere')+' · ':f.cam.length<4?'Set stroke '+(f.cam.length+1)+' · ':'Wheel · ')+code(f.cam)
   if(f.cam.length<4)return base

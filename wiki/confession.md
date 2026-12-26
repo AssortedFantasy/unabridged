@@ -22,8 +22,9 @@ Cut four strokes, then read the dry run. The numbers after each stroke give air 
 
 ## Connections
 
-- [The Ninth Daughter](silk.md) union can vouch for the hands. Supplies from [Aul](after.md) can stand in for materials at the workshop. You keep them.
+- [The Ninth Daughter](silk.md) union can vouch for the hands. A Spare breath or Minute in a bottle from [Aul](after.md) can stand in for materials at the workshop. You keep them.
 - Wagtail, the heart under the coat or a rogues’ choir from [Good company for a rogue](disgrace.md) give an extra punch on each lap. A Visitor’s duplicate from [the Hundredweight](gaol.md) can support a prosecution.
+- Pass two bills with Patience, or win the laundresses’ veto at Twelve Towers, to **Play the meeting rolls** at the exchange. Erase a matching pair from the exposed ends of the two reels, or save one end on the pin. You can splice from the pin or erase against it. Assemble a complete motion in either order and clear all the spare sounds. Undo is free until you pass a motion. The third roll waits for the judgment.
 
 ## Spoilers
 
@@ -33,7 +34,7 @@ For neglect or murder, play the confession to Em, play her reply back to her, th
 
 For the inheritance, call Sid, Nell, Sid, Sid, Nell, Sid, Nell from the first record. Get **How to buy pears** by playing **Shirts in lieu of wages** to Nell. Turn it against **Ames does Nell**.
 
-Call Sid twice, then Em and Nell, to get the two sides of **Return current**. Let Sid hear the result and ask permission before publishing his pedal record. The mill can be severed without charging him.
+Call Sid twice, then Em and Nell, to get the two sides of **Return current**. Let Sid hear the result and ask permission before publishing his pedal record. You can sever the theatre tap without charging him.
 
 ### Three connections
 
@@ -51,4 +52,10 @@ Three final breaths let Ames travel, three words make him a witness and three si
 
 Go back through the punishment room to reach the drying roof. A traveller can find Ames a home after three of the six stops in the journal. With the switchboard, take one wire at a time and return to hear the other end. Keep at least two calls private for a Speaking window.
 
-The Last Court can hear one more case. Nell’s petition frees her even after a murder conviction. A successful prosecution of the borough pays 14 coin and ends live minutes. Tell Ames the truth to need only one visit with evidence instead of two. Either case gives an Inspector’s ribbon. Sit with everyone at the table for a meal every 48 hours.
+The Last Court can hear one more case. Nell’s petition frees her even after a murder conviction. A successful prosecution of the borough pays 14 coin and ends live minutes. Tell Ames the truth to need only one visit with evidence instead of two. Either case gives an Inspector’s ribbon. Sit with everyone at the table and clear it for a meal every 48 hours.
+
+### Patience’s three rolls
+
+1. Erase Seconded, then Carried. Splice the operator before erasing Contrary to put a fourth signature on Sugar’s press. Erase Contrary first to put Patience first. She can then clear complaints at the press and lend an extra stamp.
+2. Splice the theatre. Pin Bells. Erase Payday, Laugh, Bells, then splice the middle phrase. Erase House full and splice the women. This stops future leaks and opens the linen shift. For 12 coin and a Stolen minute instead, start with the pin, erase the same three pairs and splice the women first. If you won the veto, use it in place of either motion to take both sets of benefits.
+3. Pin Sit. Erase Please, Stand, Sit, Wait and Swear. Splice the prisoner, the middle phrase and the judge for a sworn affidavit. To secure a discharge instead, splice the judge and the middle phrase first. Pin Stand, erase Please, splice the prisoner, then erase the four pairs.

@@ -6,6 +6,10 @@ const dog=[start,act('buyred go:ranchChalk')]
 const ground=i=>[i?act('grounds'+i):[],...trials.slice(i*3,i*3+3).map((m,j)=>['ranch:drove'+(i*3+j),...Array.from(m.answer,d=>'ranch:sweep'+d)])]
 const firstwinter=[act('table winter workshop0 workshop1 scratch workshop1 workshop2 donate2 endweek'),...[2,1,0,0,0].map(i=>act('cutmeal'+i+' endweek'))]
 export default [
+ {name:'A shuffled winter without the cobbler',steps:[dog,ground(0),firstwinter,
+   act('deepwinter cutmeal0 workshop2 donate2 endweek cutmeal2 workshop1 endweek cutmeal1 endweek cutmeal2 endweek cutmeal1 endweek cutmeal0 endweek')],
+   check:c=>c.done('ranch:deepwinter')&&c.has('ranchWrap')},
+ {name:'A dog without a leader',steps:[start,act('buyred pagesell cut go:ranchChalk drove0 sweeps sweeps sweepe')],check:c=>c.f.white.best[0]===3&&!c.f.herd.length},
  {name:'Three hundred feet on the chalk',steps:[dog,...[0,1,2,3,4].map(ground)],check:c=>c.done('ranch:white')&&c.has('ranchCollar')},
  {name:'Three fires and a duck',steps:[dog,ground(0),firstwinter,act('irrigate shelterherd winterstock1')],check:c=>c.done('ranch:fires')&&c.f.herd[1].breed==='runner'},
  {name:'A biscuit returns to the pocket',steps:[dog,act('drove0 doghold0 sweeps dogundo')],check:c=>!c.f.white.drive.history.length&&c.f.white.drive.p.x.join()==='7,8'},

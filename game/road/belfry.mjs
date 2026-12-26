@@ -1,4 +1,4 @@
-import {home,lead,post,edgeName,roadKeys,tab,reset,edgeKey,stops} from './signals.mjs'
+import {home,lead,edgeName,roadKeys,tab,reset,edgeKey} from './signals.mjs'
 import {desk,watch,watchText} from './watch.mjs'
 import {postText,live} from './post.mjs'
 import {watches} from './watches.mjs'
@@ -11,6 +11,7 @@ export const prizes={
   roadPlait:{name:'Six-strand plait',desc:'Knotted by the five passengers. Make a ferry stop on the Salt Sound.',slot:'charm',traits:{heart:2,focus:1},tags:'textile'}
 }
 export function protectedBy(f,a,b){
+  if(!f.belfry?.length)return false
   const key=edgeKey(a,b)
   return !!(f.pickets?.includes(key)||f.belfry?.includes('queen')&&key.includes('4')||f.belfry?.includes('canal')&&key.includes('2'))
 }
@@ -36,9 +37,8 @@ function equip(c,add){
   const f=c.f
   for(const k of home)if(k!==f.windKit)
     add('saddle'+k,'Fit the pad to '+lead[k],{group:'Tack',hours:1,hint:'One extra wind. Move the pad freely between watches.'},()=>{
-      if(f.windKit!==-1)f.pace[f.windKit]--
+      if(f.windKit!==-1)f.pace[f.windKit]=Math.max(0,f.pace[f.windKit]-1)
       f.windKit=k;f.pace[k]++
-      f.pace=f.pace.map(v=>Math.max(0,v))
       f.loft='home';c.log(lead[k]+' gives an experimental roll in the mud. It stays on.')
     })
   tab(c,add,'loftHome','Leave the saddles','home','The tack goes back in the locker.')
@@ -69,7 +69,7 @@ export function belfry(c,add,quote){
         f.callers=true
       })
     if(c.at==='roadPool'){
-      if(c.done('caravanserai:home3')&&c.state.flags.caravanserai)add('longDrop','Ride the animal road to Tin Beach',{group:'Horse roads',hours:4,hint:'Travel to the lower inn. The wagon waits here.'},()=>{
+      if((c.done('caravanserai:home3')||c.done('caravanserai:guestmare'))&&c.state.flags.caravanserai)add('longDrop','Ride the animal road to Tin Beach',{group:'Horse roads',hours:c.done('caravanserai:guestmare')?2:4,hint:'Travel to the lower inn. The wagon waits here.'},()=>{
         c.move('caravanserai10');c.log('You follow the hoofprints until they give way to larger prints, and larger ones still. A roof made of stone slides over the sun.')
       })
       if(f.belfry.includes('lake')&&!f.veil){

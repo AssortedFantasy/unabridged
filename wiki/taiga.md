@@ -36,6 +36,20 @@ Try the central road through the Mill, Net House, Ox Horn, Rain Chapel and Green
 
 Book one passenger before each later crossing. Take Verd through both the Mill and Milk Falls to work spill wings from the chart. Take Marda through the Amber Stand, pick a cone and visit the Burn to learn planting. Visit Drum Head and Rain Chapel with the vicar without a layover for underground shortcuts.
 
+### Marda’s fire watch
+
+After a round trip, read the dispatch at the departure point with an empty seat. The watch is voluntary. Before you volunteer, check the wind, fire and lightning forecast. **Fire turns ground to ash and destroys log roads permanently.** A relief party can end the watch at any time. Finish the ordinary crossing before trying again.
+
+Collect each party with Gun in any order and gather the others at the far end before the deadline. A place that’s already burnt during this watch costs one extra melt to search. Fire takes two wind from animals in it. It spreads downwind one place per melt. Timber and fruit wood throw sparks sideways into depths below two. Rock and water at depth three or more stop the fire.
+
+Signal the bucket line to protect a threatened place for the whole watch. Start with two drops, plus one with three spawning beds and one after an ordinary Wire Loft rescue.
+
+These routes work with the original channels after a central round trip. Other water patterns or earlier fires may change them. Remember to gather twice.
+
+- **The school road** gives Blue thread mitts. Soak the Mill, then go Mill, Net House, Honeycomb Bog, Cradle Wood, White Mile, Rain Chapel, Green Mantle, Navel.
+- **Fire on both banks** gives five coal honey and lets you sow fireweed to restore grass on ash. From the Navel go Comb, Honey Trees, Rain Chapel, Ox Horn, Cradle Wood, Honeycomb Bog, Milk Falls, Mill, Hospice.
+- **The last lookout** gives a Lookout glass. Head north through the Amber Stand, Tusk Bridge, Burn, Ox Horn, Cradle Wood, White Mile and Drum Head.
+
 ### The sunback passage
 
 Between crossings, see through the scale at the Hospice. Swim upstream against the actual channels. Get at least two fish to the ice in nine strokes. You can leave on foot to redirect a channel and return to the shoal. Release a run to start again. Settled pairs stay.

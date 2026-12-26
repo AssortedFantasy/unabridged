@@ -1,6 +1,6 @@
 // The first passenger delivered sets the route's rule. Subsequent runs can
 // improve the delivery record, never replace Ivet's first apprenticeship.
-import {ring,town,choose,list,dot,paragraphs,camp} from './dominions.mjs'
+import {ring,choose,list,dot,paragraphs} from './dominions.mjs'
 import {sites,mothers,districts} from './mothers.mjs'
 const goes=[2,5,4,0,1,3]
 const weights=[2,1,3,1,2,1]

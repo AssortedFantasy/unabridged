@@ -1,4 +1,5 @@
 import {ice,house,flow,adjacent,directions,short,ids,addOnce} from './river.mjs'
+import {invitation,pickup,blaze,madeIt,smokeRisk,excavation} from './smoke.mjs'
 
 const names=['Gun','Pip','Red']
 const posts=['A gunshot in the distance. Again. A third. It comes from the old cow’s arthritic knee. Now you understand her name.',
@@ -88,6 +89,7 @@ function arrive(c){
     f.wrap=true
   }
   if(f.passenger)landPassenger(c)
+  madeIt(c)
   if(f.braid.length>=3&&c.mark('braid','Crossed three spill wings with the blue scouts')){
     c.give('taigaSpool');c.xp('heart',3)
     c.log('As the last of the scouts arrives Ul opens a little brass tin under its nose. It snorts so hard the lid flies out of her hand. You have the whole crossing on wire. Take it to the Wire Loft to guide one straggler at a time.')
@@ -96,7 +98,7 @@ function arrive(c){
 function march(c,j,result){
   const f=c.f,{into,wind,effects,rest}=result
   f.marches++
-  f.herd=into;f.wind=wind;f.pulse+=rest?3:1
+  f.herd=into;f.wind=wind
   c.move(ids[j])
   const news=[]
   if(effects.includes('clearing')){
@@ -116,6 +118,10 @@ function march(c,j,result){
     news.push('The line stops of its own accord. Two extra melts in camp. Even Red lies down on his side, all four feet pointing at the same star.')
   }
   if(f.passenger)ride(c,j)
+  const delay=Number(excavation(f,j))
+  f.waits+=delay
+  pickup(c,j)
+  for(let h=0;h<(rest?3:1)+delay;h++){blaze(c);f.pulse++}
   const note=(f.journeys===0?posts:f.journeys===1?returnPosts:[])[f.marches-1]
   c.log([note,...news].filter(Boolean).join('\n')||'One after another, three low notes. The herd comes on.')
   if(into.every(i=>i===f.to))arrive(c)
@@ -128,6 +134,7 @@ export function herdActions(c,add,i){
   })
   if(!f.herd.length){
     if(i===(f.journeys%2?ice:house))add('lead',!f.journeys?'Guide the blind mammoth':f.journeys%2?'Lead the family back south':'Take the northern road again',{group,hint:!f.journeys?'Begin at full strength. No supplies needed.':f.run?'Finish or release the shoal first.':'All three files start with four wind. Keep the current melt.',disabled:f.run?'The shoal is running.':''},()=>begin(c))
+    if(i===(f.journeys%2?ice:house))invitation(c,add)
     return
   }
   if(f.herd[0]!==i)return
@@ -143,9 +150,10 @@ export function herdActions(c,add,i){
   for(const j of options){
     if(j<ice&&f.herd.includes(j))continue
     const result=preview(f,j)
-    const hint=[j<ice&&'depth '+water[j],result.wind.map((v,k)=>names[k]+' '+v).join(' · '),result.rest&&'layover +2 melts',...result.effects].filter(Boolean).join(' · ')
+    const dig=excavation(f,j)
+    const hint=[j<ice&&'depth '+water[j],result.wind.map((v,k)=>names[k]+' '+v).join(' · '),result.rest&&'layover +2 melts',...result.effects,smokeRisk(f,result.into),dig&&'clear shelter +1 melt'].filter(Boolean).join(' · ')
     const wing=wings.includes(j)
-    add('march'+j,j===i?'Gather the stragglers':(wing?'Scout ford':Math.abs(j-i)===2&&i<ice&&j<ice?'Old bridge':directions(i,j))+' · March to '+short(j),{group,hint,hours:result.rest?12:4},()=>{
+    add('march'+j,j===i?'Gather the stragglers':(wing?'Scout ford':Math.abs(j-i)===2&&i<ice&&j<ice?'Old bridge':directions(i,j))+' · March to '+short(j),{group,hint,hours:(result.rest?12:4)+(dig?4:0)},()=>{
       if(wing&&f.braid.length<3)addOnce(f.braid,Math.min(i,j))
       march(c,j,result)
     })

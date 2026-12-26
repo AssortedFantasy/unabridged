@@ -126,7 +126,7 @@ At Sun send a ripe crop down in the rain to grow wild at the departure bank. The
 At Candle Fen choose **Find room for the cottages** on Doll’s barge. Raise the street. Lift one house at a time and return here for the next. Settle each permanently at a different bank. The following routes assume unaltered light and water and no preferred guiding plant.
 
 - Lift the baths, fill two buckets, go to Brackenford Green and then the High Drovers’ Road. Settle with at least three water on dry or drained ground. The baths irrigate stands like a feeder ditch.
-- Lift the bakery, go to Orr Ferry, Brackenford Green and Hartwood. Settle at exactly five rise. Knock back overshooting dough before the next crossing. Each stand harvest here adds a loaf, even by carrier.
+- Lift the bakery, go to Orr Ferry, Brackenford Green and Hartwood. Settle at exactly five rise. Knock the dough back if the next crossing would take it over five. Each stand harvest here adds a loaf, even by carrier.
 - Lift the school, go to Copper Delve, Hartwood, Candle Fen and the Jade Estuary. Use three different plant families. At the school, each new hand harvest also counts as a study.
 
 The three houses open a passenger ferry between them. You also get a cottage key ring and one more bed. At the baths or bakery check conditions in the crossing previews if you have changed water or shade.

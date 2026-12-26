@@ -8,17 +8,20 @@ import {body,move,turnVillage} from './bonfire/body.mjs'
 import {powers,parts,made,dress,caller,directions,kitchen,offer,preview} from './bonfire/stalls.mjs'
 import {judge,races,raceScene,chalkScene} from './bonfire/races.mjs'
 import {deep,deepScene} from './bonfire/deep.mjs'
-import {done,itinerary,ready,roam,ways,walk,choice,reach} from './bonfire/day.mjs'
+import {done,itinerary,ready,roam,ways,walk,choice,reach,nearby} from './bonfire/day.mjs'
 import {legacy,scene as epitaph,funeral} from './bonfire/funeral.mjs'
 import tests from './bonfire/tests.mjs'
+import {otherScene,shadows,mirror,swap} from './bonfire/other.mjs'
 const yard='bonfireYard',mare='bonfireMare',well='bonfireDeep'
 const places={
+  bonfireOther:{name:'The bed under the bed',links:[],desc:'A room full of feet. I put one of them forward.'},
   [yard]:{name:'The stile at Sedge',links:['red'],desc:'A white horse skull on a stick. Forty yards of black skirt, patched with a hundred different blacks, run back from it into the village. The wind gets under the skirt and the whole animal breathes.'},
   [mare]:{name:'Under the black skirt',links:[],desc:'Hot backs, elbows, the small of a knee. You can see the ground through a hole in the jaw. The rest you feel.'},
   [well]:{name:'Goose’s well',links:[],desc:'On the dry stone a line of tiny black beads, hard as shot.'}
 }
 function scene(c){
   const f=c.f
+  if(c.at==='bonfireOther')return otherScene(c)
   if(c.at===well)return deepScene(c)
   if(c.at===mare)return [body(f),f.rite?epitaph(c):f.chalk?chalkScene(f):f.race?raceScene(f):dress(f)+'\n'+directions(c)].join('\n\n')
   if(c.at===yard){
@@ -26,9 +29,9 @@ function scene(c){
     if(f.page==='day')return itinerary(c)+'\n\n'+done(f).map(k=>choice(f,k)[2]+'.').join('\n')
     const text=f.awake?f.name+' · '+dress(f)+'\n'+[f.ear,f.belly,f.coat].map(k=>parts[k][2]).join(' / ')+
       (f.out?'\nShe’s with you.':'\nTake her out to use these gifts.'):'A woman at the stile takes your wrists. “We need somebody at the teeth. You can come out whenever you like.”'
-    return [text,epitaph(c),f.message?'Overhead, in white on blue · '+f.message:''].filter(Boolean).join('\n\n')
+    return [text,epitaph(c),f.who?(f.who==='you'?'You’re awake. I’m asleep.':'I’m awake. You’re asleep.'):'',f.message?'Overhead, in white on blue · '+f.message:''].filter(Boolean).join('\n\n')
   }
-  if(f.out&&f.question)return ways[f.question][3]
+  if(f.out&&f.question&&ready(c).includes(f.question))return ways[f.question][3]
 }
 function lift(c,add){
   add('lift','Lift the skirt and step out',{hours:0,hint:'Keep your position.'},()=>{
@@ -47,6 +50,7 @@ function under(c,add){
     if(!f.race)caller(c,add)
     move(c,add,judge,f.race?undefined:preview)
     turnVillage(c,add,judge)
+    mirror(c,add,judge)
   }
   lift(c,add)
 }
@@ -82,6 +86,7 @@ function outside(c,add){
     c.move('griefLines');c.log('The mouth of the well tilts as the village turns. You land on the right side of the door at Penny Stairs.')
   })
   kitchen(c,add)
+  swap(c,add)
   if(f.goose==='below')add('draw','Lower a jug for Goose',{hours:2,hint:'Gain a bar of iron.'},()=>{
     c.give('iron');c.log('The iron comes up red and cools in the morning air. A new book goes down along with the empty jug.')
   })
@@ -92,14 +97,17 @@ export default {
   init:()=>({path:'430',pair:'',steps:[],menu:'',ear:'',coat:'',belly:'',page:'',words:[],name:'Sedge',trail:[],days:{},question:'',best:[0,0,0,0],verse:0,word:'00000'}),
   scene,
   actions(c,add){
+    if(c.at==='bonfireOther')return shadows(c,add)
     if(c.at===mare)return under(c,add)
     if(c.at===well)return deep(c,add)
     if(c.at===yard)return outside(c,add)
     if(c.f.out)roam(c,add)
   },
   bonuses(c){
-    if(!c.f.out)return
-    const stats=powers(c.f)
+    if(!c.f.out&&!c.f.who)return
+    const stats=powers(c.f)||{}
+    if(c.f.who==='you')stats.focus=(stats.focus||0)+2
+    if(c.f.who==='me')stats.guile=2
     for(const [k,n] of Object.entries(legacy(c.f)))stats[k]=(stats[k]||0)+n
     return stats
   },
@@ -117,7 +125,7 @@ export default {
     let text=f.name+' · '+count+' memories. '+(f.burnt?'The stone stands at Sedge.':count>=3?'Her funeral words are waiting at Sedge.':'Make three memories on the roads. Read the map at Sedge.')
     if(f.out){
       const here=ready(c)
-      text+=' '+(here.length?'Here · '+here.map(i=>ways[i][2]).join(', ')+'. ':'')+'Up to '+reach(c)+' roads. Tail · '+(f.trail.slice(-reach(c)).map(i=>c.place(i).name).join(' / ')||'none yet')+'.'
+      text+=' '+(here.length?'Here · '+here.map(i=>ways[i][2]).join(', ')+'. ':'')+'Up to '+reach(c)+' roads. Tail · '+(f.trail.slice(-reach(c)).map(i=>c.place(i).name).join(' / ')||'none yet')+'.'+nearby(c)
     }
     return text
   }

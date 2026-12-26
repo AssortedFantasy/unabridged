@@ -14,7 +14,7 @@ import {homes} from './kin/people.mjs'
 import {newHome,houseScene,houseActions,place,roster,count,aided} from './kin/care.mjs'
 import {district,roundScene,civicActions,officeActions} from './kin/round.mjs'
 import {office,council,archive,search,witness,enquiries,archiveScene,archiveActions,debate,charterScene,longView} from './kin/ledger.mjs'
-import {nightRoom,nightPlace,nightStart,nightScene,nightActions} from './kin/night.mjs'
+import {nightRoom,nightPlace,nightStart,nightScene,nightActions,nightNote} from './kin/night.mjs'
 import {nightTests} from './kin/night-replay.mjs'
 import {tests} from './kin/replay.mjs'
 
@@ -138,7 +138,7 @@ function actions(c,add) {
 function journal(c) {
   const f=c.f
   if (!f.open) return
-  const delivery=f.load?'Take the second bag to '+homes[f.load.i].name+'.':''
+  const delivery=nightNote(f)+(f.load?'Take the second bag to '+homes[f.load.i].name+'.':'')
   if (f.lastPage||f.saturday.grand&&!roster(c).length) return delivery
   const clues=roster(c)
   if (delivery) clues.push(delivery)

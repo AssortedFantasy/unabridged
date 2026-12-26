@@ -6,6 +6,15 @@ const heat='sailheat e s e e n e s s dock '
 const fist='sailfist n n e n n offw w w s s e e e e e dock '
 const well='sailwell n n e e offn n s s e s s s dock '
 const complete=start+lift+lock+heat+fist+well
+const salvage=[
+ 'sailcellar n n s e e wait s e e n n n w w w w dock board',
+ 'saillift e n e e flip s w w s s e e n e e s dock',
+ 'saillock e e n flip w w n n n n e e s s e e n n dock',
+ 'sailheat s w n e e s e e n e n n n flip s e n n n n w w n w w w dock',
+ 'sailfist n n offw w n n s s e e e e e s s flip w n n e e dock',
+ 'sailwell n n e e offn n s s e flip w s s e n w n e s s w w w n n e e n n w w dock',
+ 'sailcradle n n e e e s s flip w w n n offw w e e e s s w w w s s s dock'
+].join(' ')
 const post=['maze:mail',...Array.from({length:15},(_,i)=>c=>'maze:'+c.f.drift.track[i]),'maze:dock']
 const tag=(i,steps)=>['maze:game'+i,...steps.split(' ').map(k=>'maze:tag'+k),'maze:purse']
 const pens=complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock '
@@ -14,6 +23,8 @@ const bridge=[route('',complete+'land go:glass go:ruin go:crypt1A1').steps,'cryp
   ['22100032','100','1222122','112323203210','122230012','140334421'].map((s,i)=>['crypt:flight'+i,...[...s].map(k=>'crypt:bellStep'+k),'crypt:cadence']),
   ['back','go2','go5','go1','underJaw','bear0','crossJaw3','recallLamp','bear1','crossJaw2','bear1','crossJaw1','bear1','crossJaw1','braceJaw','toMadder'].map(k=>'crypt:'+k)]
 export const tests=[
+ route('Light the third lantern',complete+'past saillock e e n n w w n n flip s s dock deepPort deepRide',c=>c.done('maze:depths')&&c.at==='mazeTrain'),
+ route('Every seat at the long table',salvage+' table dinner askcomb asksale mealtruth sit guests talefund taleclaim talefruit talepack talesong talesun talesilk sit terms sign street mail dog',c=>c.has('mazeSun')&&c.has('mazeSilk')&&c.has('mazeWhistle')&&c.done('maze:charter')),
  {name:'The white calf comes alone',steps:[route('',pens+'hill fitbare').steps,
    tag(0,'n e e turn n n n'),tag(1,'e s rest turn n e s e e s s w s w w w'),
    tag(2,'s s w w n n n n n'),tag(3,'n w n w w turn s s s'),tag(4,'s w w w n n e n e e')

@@ -1,6 +1,7 @@
 // The river at Jade. cap opens the roof sea, family enables the hoist and
 // choir makes the dry slides safe. nursery frees the ship. ship and pier
-// change backwater voyages. rescue opens rain travel. forestPith is planting
+// change backwater voyages. rescue opens rain travel. brood unlocks bed
+// keepers, twice gives forestLaunch. forestPith is planting
 // stock for the field margins. An optional wildsDecoy replaces fish,
 // wildsTrace protects climbers and gives Pell a route outside the river.
 import {places,initial,pool,names,riverScene,riverActions} from './forest/river.mjs'

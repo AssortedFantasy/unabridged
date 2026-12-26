@@ -50,3 +50,14 @@ The fourth wish is permanent.
 - Split yourself. Wear the yoke with the lamp to hold two different words on your skin. Set the second at the mill.
 - Teach the calf. Requires all three wishes in Qes. Wear the grass cloak to double Deep sleeve yields and regain one breath on each road between far crossroads.
 - Share the work. Requires two stockades. Lower a ladder from the mill to any stockade. The pupil of the moon improves Lore, focus and sight.
+
+### School on the shoulder
+
+Grant all three wishes or win the [School of Cases](words.md) embassy match. Open a school in the square. Each lesson gives you several rows of three digits, read as **heat, weight, voice**. Write a sequence of commands that transforms every input into the number beside it. The lines run top to bottom. Each condition sees the current numbers. The spare is the one you left out of your chosen pair.
+
+The first lesson earns a sparrow. Use the press to seal up to six lines. Clear the slate to try a new lesson without losing the seal. You can keep a program even if it solves no school problem. After three lessons, take the primer to the summer ring under Stint to recruit two figures. All six earn two gems and unlock paid night classes.
+
+- Use the bird at the press to convert your walking city’s supplies. Read food, water and guard in that order. Only the first six of each go through the bird. Overflow cancels conversion. Automatic sorting is optional and happens after arrival bonuses. Sealing a new program turns it off.
+- Take a sealed program to the School of Cases to use it directly on the quill or turn it into the **Pin** spell ending.
+- For dirty shoes, exchange heat and weight unconditionally. For the brood box, give half the heat to voice only if the spare is positive. To sort three numbers, sort heat into weight, weight into voice, then heat into weight again.
+- For the bridges, sort heat into weight, pour heat into voice, then give one weight to heat. For the well, pour heat into voice if the target is empty, exchange heat and voice if the spare is zero, then give one voice to weight. For the unchosen, sort all three numbers, give half of voice to heat, then sort weight into voice.

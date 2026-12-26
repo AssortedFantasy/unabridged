@@ -40,7 +40,7 @@ export function nightScene(c){
     'Course / stamp · '+forecast(m,p.s.length),
     p.s?'Rung · '+signal(p.s):'',r.help?how:''].filter(Boolean).join('\n\n')
 }
-const lineCount=c=>Number(c.done('ranch:drove'))+Number(c.done('ranch:winter'))+Number(c.f.mash)+Number(c.done('derby:supper'))
+const lineCount=c=>Number(c.done('ranch:drove'))+Number(c.done('ranch:winter'))+Number(c.f.mash)+Number(c.done('derby:supper'))+Number(c.done('derby:terms'))
 export function nightGate(c,add){
   const f=c.f
   if(f.race)return

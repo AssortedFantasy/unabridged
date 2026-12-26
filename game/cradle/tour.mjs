@@ -1,4 +1,4 @@
-import {home,lines,change,said,name,trades,forecast,prose} from './common.mjs'
+import {home,lines,change,said,forecast,prose} from './common.mjs'
 import {stops} from './fairs.mjs'
 import {bathState,bathScene,bathActions,gifts} from './baths.mjs'
 import {album,family,menu,back} from './growing.mjs'
@@ -27,7 +27,7 @@ const table=f=>[
     ['Ask them to work out a rota',{pair:2},'They give you all of May to do exactly as you please and divide the ships of the world up between them.']
   ],[
     (yes(f,4,0)?'There are two old wooden shoes under the steps. ':'')+'“How long have you got?” asks §, very low. He’s noticed that your hair hasn’t changed colour once in eighteen years.',
-    ['Tell him about the time outside',{p:1,n:1},'You tell them how little of it has passed. “You’ll know our grandchildren,” says Nel. You have to put your head down on the table for a minute.'],
+    ['Tell him about the time outside',{p:1,n:1},'You tell them how little of it has passed. “You could meet my brother’s grandchildren,” says Nel. You have to put your head down on the table for a minute.'],
     ['Show them the stitches that hold you here',{pair:1,b:1},'Nine little islands. You go round the whole quilt, one hand after another, telling the stories behind the colours.']
   ],[
     '“Family meeting,” says Nel. “First item. ¤ has never, to my certain knowledge, had a bath.” They have the water ready. You know that expectant hush.',

@@ -65,6 +65,14 @@ After winning at the gate, return to the school. Cast an ordinary spell, open th
 
 The upper clause acts first. Each tries to recite after every matching action anywhere until it has **six successful casts**. It remembers the actual objects even if you leave the field station or erase an impression. En copies as Et. A failed cast spends no charges. Erase a clause for free at the desk.
 
+### Class trips
+
+After the gate match, open the field book at school. Plan up to three stops at the field stations above. The left, centre and right figures from your team go in that order. You may visit the same station more than once. One ticket for the class costs one bottle of battle ink, or ordinary ink if you have none. Change your team beneath Stint.
+
+Each pupil adds half its relevant quality rounded down, up to three. It removes weight instead for the truck or maypole. The pupil does the field task and sends home the usual goods if possible. Otherwise the preparation stays for next time. The preview assumes the numbers stay as they are until the visit. A spell in the meantime can change the outcome.
+
+The class reaches one stop every four hours even if you're away. Opening the school in Qes or resolving Mole’s letter cuts this to three hours. You can recall a class in the field book. Completed stops stand and the ticket isn't refunded.
+
 ## Connections
 
 Students have extra ways to repair the signal and clear the siding at [Little Sunday](loop.md). Graduates can operate its brake alone. Bring Wool from [the Ninth Borough](logic.md) to school to borrow the bell’s voice.
@@ -122,3 +130,17 @@ Help two wards to reach Pate. A victory and a schoolyard project each count for 
 In the collision, put the black dog on your right. Pour the enemy bell’s voice into it first. The louder team takes heat from the other before anyone strikes.
 
 The settlement is permanent. A school on the boundary gives repeatable ink and stove heat. The private meeting gives a cup that permits Ur after learning Ek while worn. Looking down another well requires helping all three wards and either surveying Stint, graduating or opening the school in Qes. It recruits the word If and lets you challenge your own reversed team in the summer ring. Your original settlement of Stint stays in force.
+
+### Long-distance pupils
+
+Your vote in Stint affects the class. Dispersal helps heat, freehold helps weight, flight helps voice. The bonus adds one to the pupil’s contribution, still capped at three.
+
+After successful work at three different stops, read the addresses in the field book to step from school to any successful stop in one hour. Cover all ten to earn Mistress Sallow’s hat. Wear it to send future classes for free.
+
+### The sparrow ending
+
+Win the embassy match or grant the three wishes of [Qes](djinn.md). Open the school on the shoulder in the square inside the lamp. Finish a lesson, then use the press to seal a program. At the School of Cases, **Run the sparrow on your quill** applies it directly. **Teach Sallow the ending Pin** makes it available between two ordinary nouns and on the field of If. It doesn't work in examinations.
+
+Pin takes the named quality from the source, the same quality from the recipient and the *next* quality from the recipient, cycling heat → weight → voice → heat. The bird rearranges these three numbers and writes them back. For example, seal a line that exchanges weight and voice. Ash from bell to snow, Pin now exchanges the snow’s heat and weight. You can use this in a conditional clause. Sealing new lines immediately changes any Pin spell, including those in active clauses.
+
+Bring the primer from Qes to the summer ring for lamp and calf figures. Once the school on the shoulder opens, moon sand lets you recruit the first drawn challenger in the ring, or fill the quill if there is no new piece to recruit.

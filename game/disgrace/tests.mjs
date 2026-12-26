@@ -2,7 +2,27 @@ const start=['path:past','path:pastcell']
 const steps=s=>s.trim().split(/\s+/).map(k=>k[0]==='!'?k.slice(1):k[0]==='@'?'go:'+k.slice(1):k==='h'?'disgrace:openhere':'disgrace:'+k)
 const test=(name,job,s,check)=>({name,steps:[start,job?['path:trainguile','path:take'+job]:[],steps(s)],check})
 const planted='!path:use h flick @green h openplant plantinn @inn h '
+const roll=s=>s.split(' ').map(k=>'!confession:'+k).join(' ')+' '
+const two='h pastwidow @green @market h qstart qhire @quay h qstart pass @free @spire h qstart qchair1 qseatmarket pass @brass @confessionRoom !confession:take '
+const hearing=roll('callm callm calln bench fileshift filesame seal jig rogue up')
 export default [
+ test('The five committees','','h pastwidow qstart qbarter @green @woods h qstart qchair2 qseatinn pass '+
+    '@green @market h qstart qhire @pass @mine h qstart qhire qchair1 qseatmine qchair2 qseatwidow pass '+
+    '@pass @market @quay h qstart qchair1 qseatchorus pass @free @spire h qstart qchair1 qseatmarket pass '+
+    '@free @court h qstart qhire qchair2 morevoices qseatcourt qchair2 qcueyes pass',
+   c=>c.done('disgrace:motions')&&c.has('disCup')&&c.done('disgrace:clean')&&c.done('disgrace:laundry')),
+ test('Counterfeit minutes and a cardboard director','',two+
+   roll('minutes rub12 undo rub12 rub02 keep0 rub02 keep3 keep2 passroll')+
+   roll('minutes keep1 pin0 rub02 rub03 rub24 keep3 rub03 keep2 veto')+hearing+
+   roll('minutes pin1 rub12 rub02 rub24 rub12 rub02 keep0 keep2 keep2 passroll')+
+   '@brass h qstart qsugar qremember qproxy qclaim',
+   c=>c.done('confession:proxy')&&c.done('confession:veto')&&c.done('confession:judge')&&c.done('disgrace:straw')&&c.has('disPocket')),
+ test('Turn the powers around','',two+
+   roll('minutes rub12 rub02 rub12 keep2 keep2 keep0 passroll')+
+   roll('minutes pin0 rub02 rub03 rub24 keep2 rub02 keep2 keep0 passroll')+hearing+
+   roll('minutes keep3 keep3 pin0 rub03 keep0 rub03 rub02 rub03 rub24 passroll')+
+   '@brass h qstart qboot',
+   c=>c.done('confession:surety')&&c.done('confession:spoke')&&c.f.q.bank.buyer==='hire'),
  test('How to govern with a shirt','','h pastwidow @green @market h qstart qhire @quay h qstart pass @free @spire h qstart qchair1 qseatmarket pass @brass h qstart qsugar qremember stampv ratify qwork',
    c=>c.done('disgrace:choir')&&c.done('disgrace:laundry')&&c.done('disgrace:names')&&c.has('disPress')),
  test('The royal order','','h pastwidow qstart qbarter @green @woods h qstart qchair2 qseatinn pass qviewseize qtakeinn',

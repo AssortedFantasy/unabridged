@@ -74,7 +74,13 @@ function settle(c){
       line+=ticket(b,t.key)+' sold for '+t.sold+(hit?' (worth '+payout(b,t.key)+'). ':'. ')
       continue
     }
-    if(!hit){line+=ticket(b,t.key)+' misses. ';continue}
+    if(!hit){
+      line+=ticket(b,t.key)+' misses. '
+      if(c.done('derby:ruling')&&f.rebate!==c.day){
+        f.rebate=c.day;f.net++;c.give('coin');line+='League rebate 1. '
+      }
+      continue
+    }
     const win=payout(b,t.key)
     c.give('coin',win);f.net+=win
     line+=ticket(b,t.key)+' returns '+win+'. '

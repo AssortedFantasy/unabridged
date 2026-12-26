@@ -46,7 +46,7 @@ function purge(r) {
   }
 }
 export function play(r,move) {
-  r={...r,q:r.q.map(v=>({...v})),fled:[...r.fled],acts:[...r.acts],merits:[...r.merits]}
+  r={...r,seat:r.seat.slice(),links:r.links.slice(),q:r.q.map(v=>({...v})),fled:[...r.fled],acts:[...r.acts],merits:[...r.merits]}
   const {q,seat}=r, i=r.acts.length, rat=seat[i], first=q[0], last=q.at(-1)
   const richest=most(q,v=>v.p), weak=most(q,v=>-v.h)
   let hits=0, marked=0
@@ -129,4 +129,5 @@ export const lines = [
   ['Whole generations of cats sing in the flues.','A hand made of hands rises through the floor.','“Two pennies a ticket, sir. No way round it, sir.”'],
   ['Kite points. The long pikes go down.','The militia blocks the way behind. Where is the front now?','A magnet like a city gate descends.'],
 ]
+
 

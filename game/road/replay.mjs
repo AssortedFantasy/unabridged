@@ -10,6 +10,7 @@ const lamps=play('lamps','03+24 12+34 03+24 12+34')
 const census=play('census','01+24 12+34 03 03+24 12 03 23')
 const moult=play('moulting','14+23 01+24 03+14 - 01+23 34 01')
 export const bells=(coalition,trip,dive,wild)=>[
+  {name:'Five fares on the last chime',steps:[start,learn,road('post books bag0 passenger bag1 passenger bag2 passenger bag3 passenger bag4 passenger post wire01 duet wire14 wire23 duet wire03 wire24 books bag0 fare bag1 fare bag2 fare bag3 fare bag4 fare')],check:c=>c.has('roadPlait')&&c.f.remit===40},
   {name:'The mounted patrol saves an hour',steps:[start,learn,road('pickets guard01 stairs feed rideroadKilns')],check:c=>c.at==='roadKilns'&&c.hour===25},
   {name:'The long comb',steps:[start,learn,lamps,census,moult],check:c=>c.has('roadComb')&&c.done('road:choir')},
   {name:'The crown and the third foal',steps:[coalition,trip('roadCup'),'road:queen',trip('roadHair'),learn,play('queen','01 12 14+23 12 01+34')],check:c=>c.done('road:wirequeen')},

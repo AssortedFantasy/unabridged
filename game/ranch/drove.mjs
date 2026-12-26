@@ -31,7 +31,7 @@ function plan(c){
   const [muscle,yielding,nerve,foot]=ok?traits(a):[0,0,0,0]
   const h=Number(f.hound||s.bone)
   return {dog:ok?a.id:0,buddy:ok?a.name+' ('+breeds[a.breed].name+')':'Marn’s dog',
-    limit:3+h+Number(f.settlement==='charter')+Number(ok&&a.blue)+Number(muscle>=4),
+    limit:3+h+Number(f.settlement==='charter')+Number(!!ok&&!!a.blue)+Number(muscle>=4),
     holds:1+Number(nerve>=4)+Number(f.settlement==='common')+Number(c.done('derby:pasture')),
     solos:Number(foot>=4)+Number(f.settlement==='share')+Number(c.done('derby:lane')),
     send:Number(c.done('derby:first')||f.prizes.length>=2),
@@ -53,7 +53,7 @@ export function boardScene(c){
   if(!r)return ['White Drove school · '+clearCount(s)+'/15 fields · '+grade(s)+' at par or better.',
     describe(plan(c))+' Change leader in the yard stock book.',
     'A strong leader buys time. High Yield brings hay. Nerve helps hold. Foot helps split the herd. Two show ribbons or a pigeon race win at Twelve Towers grant one air signal.',
-    s.best[2]||all(s,0)?'Visit the winter table here to settle the old promise.':''].filter(Boolean).join('\n\n')
+    all(s,0)?'Visit the winter table to settle the old promise. Clear Sparrow Cut and Well Head for the winter doors.':'Clear all three school fields for the winter table.'].filter(Boolean).join('\n\n')
   const m=trials[r.k],p=r.p,left=resources(r)
   return [m.name+' · '+r.history.length+'/'+r.cap+' calls · par '+m.answer.length+' · '+left.hold+' biscuits · '+left.solo+' whistles · '+left.send+' signals.',
     sketch(m,p)+'\nLowercase stock · capitals pens · # fence · ~ mud · = plank',

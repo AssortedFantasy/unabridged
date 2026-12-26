@@ -9,7 +9,7 @@ const triggers={
   lift:['After flying or marching',a=>a.id.startsWith('words:sail')||a.id.startsWith('djinn:march')||a.id==='djinn:launch'],
   spell:['After doing a field task',a=>a.id.startsWith('words:work')]
 }
-const called={half:'Is',turn:'Ek',trade:'Or',one:'Et',echo:'Et',pour:'Um',choir:'La',unwind:'Ur'}
+const called={half:'Is',turn:'Ek',trade:'Or',one:'Et',echo:'Et',pour:'Um',choir:'La',unwind:'Ur',pierce:'Pin'}
 const inks=c=>c.has('wordsInk')?'wordsInk':'ink'
 const slots=['upper','lower']
 const chant=(line,phrase)=>phrase(line.p)+' · '+called[line.v]
@@ -28,9 +28,42 @@ export function automate(c,a,prev,enact,phrase){
     c.log('If · '+chant(line,phrase)+'. '+text+'. '+(line.uses?line.uses+' uses left.':'The '+k+' line fades.'))
   }
 }
+// The optional Qes imprint is indexed by base-seven heat, weight, voice.
+// The 343 rows contain three decimal digits each. Read only this quill's
+// row, reject an invalid or non-conserving transfer, never execute player text.
+function imprint(c,q){
+  const table=c.state.flags.djinn?.table
+  if(!table||typeof table!=='string'||table.length!==1029)return null
+  const n=3*(49*q[0]+7*q[1]+q[2]),row=table.slice(n,n+3)
+  if(!/^[0-6]{3}$/.test(row))return null
+  const out=[...row].map(Number),sum=x=>x[0]+x[1]+x[2]
+  return sum(q)===sum(out)?out:null
+}
+// Pin is the player's own ending. It reads one value on the source, two
+// on the recipient. Standing orders follow a newly sealed program immediately.
+export function pierce(c,i,a,b){
+  const j=(i+1)%3,x=a.slice(),y=b.slice(),q=[x[i],y[i],y[j]]
+  const row=imprint(c,q)
+  if(!row||q.join('')===row.join(''))return null
+  ;[x[i],y[i],y[j]]=row
+  return [x,y]
+}
+function sparrow(c,add){
+  const q=c.f.bank.quill,out=imprint(c,q)
+  if(!out)return
+  if(!c.f.pierce)add('ending','Teach Sallow the ending Pin',{group:'Conditional desk',hint:'Use your sealed program as a spell on two nouns, in matches and in standing orders.'},()=>{
+    c.f.pierce=true;c.mark('pierce','Invented an ending at the School of Cases')
+    c.log('Sallow lays the sparrow on its back. “Here, these three little pins. Say Ash from bell to snow. First pin reads the heat of the bell, second the heat of the snow, third goes round one to weight of the snow. Set the bird going. Whatever the pins come to rest on, that’s your new spell.”')
+  })
+  add('sparrow','Run the sparrow on your quill',{group:'Conditional desk',hint:'Heat / weight / voice · '+q.join('/')+' → '+out.join('/')+'. Seal a new program in Qes.',disabled:out.join('')===q.join('')?'No change with the current lines.':''},()=>{
+    c.f.bank.quill=out;c.log('Three little clicks. The lead has settled at '+out.join('/')+'.')
+  })
+}
 export function writing(c,add,phrase,delta){
   const f=c.f
-  if(c.at!=='wdSchool'||!f.pit?.wins.includes('gate'))return
+  if(c.at!=='wdSchool')return
+  sparrow(c,add)
+  if(!f.pit?.wins.includes('gate'))return
   const group='Conditional desk',step=f.desk||''
   const leave=()=>{f.desk='';c.log('You wind the two slips back into the desk.')}
   if(!step){

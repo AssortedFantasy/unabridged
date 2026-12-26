@@ -107,13 +107,16 @@ export function hearing(c,add){
     }
     for(const j of [a,b])edit('ride'+j,'Ride with '+people[j]+' as a '+props[j],t.n<5?'Next meeting with '+people[pairings[t.n+1][j]]+'.':'Last meeting.',()=>advance(c,j,t.d,'You let the nails lie'))
   }else{
-    if(f.heard.length===6&&!t.altered){
+    if((f.heard.length===6||c.done('mimic:church'))&&!t.altered){
       for(let i=0;i<3;i++){
         const dest=[3,3,2][i]
         if(t.d[i]!==dest)edit('altar'+i,'At the sea church · '+nails[i]+' to '+people[dest],'Use your one final alteration. '+terms[i][dest],()=>{
           t.altered=t.d;t.d=t.d.slice();t.d[i]=dest;c.log('Under water the little church bell makes a sound like a pot boiling.')
         })
       }
+      if(t.d[0]!==1)edit('chart','Let Io chart the route','One final alteration. '+terms[0][1],()=>{
+        t.altered=t.d;t.d=t.d.slice();t.d[0]=1;c.log('Io spreads the map out under the altar cloth.')
+      })
     }
     if(!t.d.includes(4))add('file','Hammer in the nails',{hint:'Settle until at least tomorrow.'},()=>ratify(c,t))
   }
@@ -137,8 +140,8 @@ export function shipTerms(c,add,r){
   const [step,halt]=r.contract
   const act=(id,label,hint,fn)=>add(id,label,{hours:0,hint,group:'Diving articles'},fn)
   if(!r.turn){
-    if(step===1)act('delay','Turn the watch one room ahead','Set the first inspection. Repeat as needed.',()=>{
-      r.step++;c.log('Io strikes out a line in the watch book.')
+    if(step===1&&!r.call)act('delay','Turn the watch one room ahead','Set the first inspection. Repeat as needed.',()=>{
+      r.step=(r.step+1)%9;c.log('Io strikes out a line in the watch book.')
     })
     if(step>=2&&r.pos===7){
       const j=step===2?9:1

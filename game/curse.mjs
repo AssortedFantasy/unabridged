@@ -8,10 +8,12 @@ import {tests} from './curse/routes.mjs'
 import {carve,creations,meeting,destination,margin} from './curse/kin.mjs'
 import {dreaming,dream} from './curse/dream.mjs'
 import {open,twinScene,twins} from './curse/houses.mjs'
+import {coat,echo,field,quarry,runScene,trail,trophies} from './curse/loose.mjs'
 
 const desk='curseDesk'
 const bed='curseBed'
 const places={
+  [quarry]:{name:'The Fourth Tooth',links:[],desc:'The six houses throw their shadows a long way out into the world. The people in them are going about their business.'},
   curseHouses:{name:'A House on Each Bank',links:[],desc:'When you stand in the middle of the bridge you can hear the same little clock ticking at either end.'},
   [bed]:{name:'Under the Bed',links:[],desc:'The underside of the table. The letters of the houses are written backwards. Small hands go in and out of the slats.'},
   [home]:{name:'Mother Dight’s Rookery',links:['still'],desc:'A red brick house between the two banks of Stillwater. There is a proper roof over the old woman and a sloping roof over the birds and a stretch of open sky over the bed where you will sleep.'},
@@ -19,6 +21,7 @@ const places={
   [desk]:{name:'The Red Lectern',links:[home],desc:'A little piece of wood polished to a high gloss by the wrists of people writing very long sentences.'}
 }
 const items={
+  ...trophies,
   curseHem:{name:'Hem of the double dress',desc:'While worn, a paying release from your red book gives its full three-tooth gift.',slot:'body',tags:'cloth magic garment',traits:{heart:2,spirit:2}},
   curseShoe:{name:'Shoe from the seventh house',desc:'Wear with the red book for a second paying release in the same day.',slot:'feet',tags:'garment magic leather',traits:{speed:2,luck:2}},
   ...creations,
@@ -31,11 +34,13 @@ function init(){
     met:false,petition:'',hunt:null,proof:null,results:{},clean:{},wax:false,rig:'',
     draft:null,vow:null,power:0,paid:0,copy:'',proved:{},broken:'',ring:0,
     dream:null,room:'',carvings:[],won:{},names:[],mate:'',twins:'',pledge:'',
-    stair:0,record:{},step:null,undo:[],extra:0
+    stair:0,record:{},step:null,undo:[],extra:0,
+    caught:false,field:null,change:0,night:0,sleep:0,lesson:0,loosen:false
   }
 }
 function scene(c){
   const f=c.f
+  if(c.at===quarry)return runScene(c)
   if(c.at==='curseHouses')return twinScene(c)
   if(c.at===bed)return dreaming(f)
   if(c.at===table)return tableScene(c)
@@ -47,6 +52,7 @@ function scene(c){
 }
 function actions(c,add){
   const f=c.f
+  if(f.broken||c.at===quarry)field(c,add)
   if(c.at==='curseHouses'){
     twins(c,add)
     add('bridge','Go back over the bridge',{group:'Return',hint:'Keep the walkers in place.'},()=>{
@@ -87,11 +93,22 @@ function journal(c){
     destination(f)||(Object.keys(f.results).length>=3?'Look under your bed in the rookery.':''),
     open(c)&&!f.record[5]?'Visit the house on each bank from the rookery.':'',
     f.hunt?'A hunt is waiting.':f.proof?'Seal or melt the last hunt.':'',
-    f.broken?'Repair the curse at the Red Lectern.':line(c),
+    f.broken?trail(c):line(c),
     f.ring>c.hour?'Bell · +2 Spirit, +2 Focus for '+(f.ring-c.hour)+' hours.':''
   ].filter(Boolean).join(' ')
 }
 export default {
   id:'curse',title:'The Teeth of Ill Will',guide:{at:'still',text:'Fly a wooden rook for Mother Dight. Catch the curses that cross the river and put one to work under your own skin.'},
-  init,places,items,scene,actions,bonuses,after,journal,tests
+  init,places,items,scene,actions,journal,tests,
+  bonuses(c){
+    const t=bonuses(c)
+    if(!c.f.caught)return t
+    const extra=coat(c)
+    for(const [k,n] of Object.entries(t||{}))extra[k]=(extra[k]||0)+n
+    return extra
+  },
+  after(c,a,p){
+    after(c,a,p)
+    if(c.f.caught)echo(c,a,p)
+  }
 }

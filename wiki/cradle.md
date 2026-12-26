@@ -62,3 +62,9 @@ Once both children turn eighteen or older, **Read the children’s letters** at 
 | Roaming | Voice | Bird guide | Hartwood |
 
 At trust 4 you can ask for advice. Tea raises trust if needed. Rehearse as often as you want. Your final decision sets the pay for a daily shift and gives you a key. Use it to visit from Damson Row or to get back there by the back stair.
+
+### A day at the fair
+
+Finish the bath tour, hang the keys and **Read tomorrow’s laundry ticket**. The rings turn the other way for one Sunday. You’re six, and one of the children takes you to the fair. Start with two buttons and eight bells. At 4 trust your grown-up gives you another button. Nel covers the ring toss, her brother the lucky dip. With 4 kinship both come and both activities are free.
+
+Read the programme for the four memories. You can collect several on the same visit. Each stall takes one bell, including the stalls that pay you. The fair pauses if you step out. Go home by supper for the Child’s fair ticket. Be six again on other Sundays until you’ve kept all four memories for the Golden fair pass.

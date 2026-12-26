@@ -5,7 +5,7 @@ import {shoot,name,mark,cost,stroke,rollValues,newTable,boards,windows,bulbs,lay
 export function seat(person,types,board=boards[person.board],thread=5) {
   return {
     t:newTable(board,types.concat(person.rack)),turn:0,bank:[0,0],thread:[thread,5],
-    swaps:1,selected:0,record:[],enemy:person.id,chain:0,tolls:0,fairs:0,shut:0,soft:0
+    swaps:1,selected:0,record:[],shooters:[],enemy:person.id,chain:0,tolls:0,fairs:0,shut:0,soft:0
   }
 }
 export const fair=(m,turn=m.turn)=>m.t.board.fair.slice(2*Math.floor(turn/2),2*Math.floor(turn/2)+2)
@@ -17,6 +17,10 @@ function value(m,t){
   return (wash?0:count(t.w,2)-count(t.w,1))+net(award(t,fair(m)))*(settling?1:.47)
 }
 export function choose(m,person){
+  if(m.ghost){
+    const i=3+m.ghost.shooters[m.turn],r=m.ghost.runs[m.turn]
+    return {...shoot(m.t,i,r),i,r}
+  }
   let best,high=-Infinity
   const i=3+m.turn%3
   for(const r of rollValues){
@@ -41,6 +45,7 @@ export function choose(m,person){
   return best
 }
 export function beginTurn(m,person){
+  m.forecast=null
   m.selected=m.turn%3
   const play=choose(m,person)
   m.thread[1]-=cost(play.r)
@@ -59,6 +64,7 @@ export function response(m,r){
 }
 export function finishTurn(m,r,reply){
   m.record.push(r)
+  m.shooters.push(m.selected)
   m.t=reply.t
   m.thread[0]-=cost(r)
   m.bank=reply.bank
@@ -78,14 +84,16 @@ export function matchScene(m,p){
   const order=Array.from({length:6-m.turn},(_,i)=>mark((m.turn+i)%3)).join(' ')
   return [
     'You (amber) vs '+p.name+' (blue) · '+t.board.title+' · '+(m.turn+1)+'/6. '+m.lead,
+    m.ghost?'Remaining calls · '+(calls(m.ghost,m.turn+1)||'none')+'.':'',
     layout(t)+'. '+lights(t),
     m.drum&&m.turn<5?'After this shot every ball moves '+shift(m.drum[m.turn])+'. Windows stay lit. Steps left · '+m.drum.slice(m.turn).map(shift).join(' ')+'.':'',
     'Windows '+windows(t.w)+' · bank '+m.bank.join('–')+' · thread '+m.thread.join('–')+'. Fairs '+t.board.fair.map((x,i)=>String(x)+(i%2?i===5?'':' / ':', ')).join('')+'.',
     'Flick '+mark(m.selected)+' at '+t.men[m.selected]+' · '+bulbs[t.types[m.selected]][1]+' '+(now!==m.selected?'Swap on release. ':'')+'Order '+order+'. '+t.board.rule,
-    'After '+(m.turn%2?'this shot':'your next two shots')+' bank 2 per light at '+fair(m).join(' and ')+'. Each window you hold at the end scores 1. '+(m.turn===0?'Hit a ball to pass it your remaining steps. + goes upwards, 12 to 1.':'')
+    'After '+(m.turn%2?'this shot':'your next two shots')+' bank 2 per light at '+fair(m).join(' and ')+'. Each window you hold at the end scores 1. '+(m.turn===0?'Each step lights the moving ball’s colour. Hit a ball to pass it your remaining steps. + goes upwards, 12 to 1.':'')
   ].filter(Boolean).join('\n\n')
 }
 export const shift=n=>n?stroke(n):'0'
+export const calls=(plate,from=0)=>plate.runs.slice(from).map((r,i)=>mark(3+plate.shooters[i+from])+stroke(r)).join(' ')
 export function matchChoices(c,add,m,p,finish){
   const f=c.f
   if(f.reading){
@@ -95,8 +103,8 @@ export function matchChoices(c,add,m,p,finish){
   for(const r of rollValues){
     const reply=response(m,r), fee=cost(r)
     const line=reply.trail+' · lights '+reply.before+
-      (m.turn%2?' · bank +'+reply.points.join('–'):'')+(reply.rain?' · rain clears':'')+
-      (m.turn===5?' · final '+reply.total.join('–'):'')
+      (m.turn%2?' · bank +'+reply.points.join('–'):' · fair held '+award(reply.t,fair(m)).map(x=>x/2).join('–'))+(reply.rain?' · rain clears':'')+
+      (m.turn===5?' · final '+reply.total.join('–'):'')+(m.forecast?.[r]?' · then '+m.forecast[r]:'')
     add('hit'+r,'Flick '+mark(m.selected)+' '+stroke(r)+(fee?' · '+fee+' thread':''),{
       group:'Roll · previews show amber first',hint:line,hours:0,disabled:fee>m.thread[0]?'Short of thread.':''
     },()=>{
@@ -111,14 +119,27 @@ export function matchChoices(c,add,m,p,finish){
     add('swap'+i,(reset?'Return to ':'Try ')+mark(i)+' · '+name(m.t.types[i]),{
       group:'Change shooter',hours:0,
       hint:reset?'Keep your swap.':m.swaps+' left. Pay on release. Later turns stay in order.'
-    },()=>{m.selected=i;c.log('You set your thumb behind '+mark(i)+'.')})
+    },()=>{m.selected=i;if(m.forecast)listen(m,p);c.log('You set your thumb behind '+mark(i)+'.')})
   }
+  const conducting=c.wears('mastersBaton')
+  if(!m.forecast&&m.turn<5&&(conducting||!m.heard&&c.has('mastersEar')))add('trumpet',conducting?'Conduct the reply':'Listen for the reply',{hours:0,group:'Table',hint:(conducting?'':'Once this game. ')+'Add the next blue shot to each preview, even after swapping.'},()=>{
+    m.heard=true;listen(m,p);c.log('One end against the wood. At the other, the sound the glass will make when you take your thumb away.')
+  })
   add('rules','Read the rules and both racks',{hours:0,group:'Table'},()=>{
     f.reading=true;c.log('A small boy moves his ginger beer so you can read the rules.')
   })
   add('retire','Concede to '+p.name,{hours:0,group:'Table',hint:'Counts as a loss. You can leave and resume instead.'},()=>{
     finish(c,m,p,null)
   })
+}
+function listen(m,p){
+  m.forecast={}
+  for(const r of rollValues)if(cost(r)<=m.thread[0]){
+    const twin={...m,thread:m.thread.slice(),record:[],shooters:[]}
+    finishTurn(twin,r,response(m,r))
+    const next=choose(twin,p)
+    m.forecast[r]=stroke(next.r)+' '+next.trail
+  }
 }
 export function rules(m,p){
   return [

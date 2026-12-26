@@ -100,7 +100,7 @@ function conclude(c,i,line,cost) {
 export function councilScene(c) {
   const f=c.f,d=f.draft
   if(d)return stages[d.step]+'. '+(d.step===3?name(d)+' · '+text(d):keys.slice(0,d.step).map(k=>gods[d[k]].name).join(' · '))
-  if(!f.rule)return 'A woman is sitting on an upturned handcart writing an address on the palm of her hand. “Maya. There are seven of us who would like to join your religion,” she says. “Where shall we meet?” Write a rule by bringing a saint, a completed temple mystery or a defense of heresy here.'
+  if(!f.rule)return 'A woman is sitting on an upturned handcart writing an address on the palm of her hand. “Maya. There are seven of us who would like to join your religion,” she says. “Where shall we meet?” '+(gospel(c)?'She recognizes your last chapter. You can borrow from Sweeting’s teaching here.':'Bring a saint, a completed temple mystery, a defense of heresy or the completed Gospel from Rimhaven.')
   const r=f.rule
   if(f.order!=='own')return r.name+' · '+r.text+' Resume leadership to convene a council. The congregation keeps its place while you are away.'
   const state=show(f.goods)+' (limit 30 each). After each council · '+show(income(f),true)+'. '+f.houses.length+'/6 houses. '+f.round+' councils.'

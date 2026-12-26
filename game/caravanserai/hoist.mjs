@@ -30,7 +30,7 @@ export function hoistText(c){
   const p=plan(c)
   return top+'\n\nCable '+p.spans+'/'+p.rope+' lengths · drag '+p.drag+'. Down must beat up by the drag. The tank takes just enough water, plus any extra you order. The brake catches the surplus.'+
     '\nWater '+p.water+'/'+p.source+' (extra '+f.extra+') · descending weight '+p.weight+' / bearing '+p.max+' · surplus '+p.excess+' / brake '+p.brake+'.'+
-    '\n'+(p.problem||changeText(f,forecast(f,p.water)))+(collision(f)?'\n'+collision(f):'')
+    '\n'+(p.problem||changeText(f,forecast(f,p.water)))+(collision(c)?'\n'+collision(c):'')
 }
 export function routeText(c){
   const f=c.f

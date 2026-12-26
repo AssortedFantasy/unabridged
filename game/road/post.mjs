@@ -129,6 +129,12 @@ export function live(c,add,quote){
     })
   }
   compose(c,add,preview,execute)
+  if(!f.duet&&c.done('caravanserai:guestschool')){
+    for(const k of ['124','142','234','243']){
+      const p=preview([k])
+      add('circle'+k,edgeName(k),{group:'Moving school',hours:2,disabled:p.error||'',hint:p.hint},()=>execute([k],p))
+    }
+  }
   tab(c,add,'commands','Keep a string of orders','commands','Record the last eight calls or turn a saved sequence to the next knot.')
   tab(c,add,'loftHome','Return to the belfry','home','Leave all passengers and goods aboard. Fare bonuses still run.')
 }

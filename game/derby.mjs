@@ -10,6 +10,8 @@ import {bank,bankScene} from './derby/book.mjs'
 import {stair,stairScene,stairInit} from './derby/stair.mjs'
 // White Flight: :whiteflight and derbyPacket (ranchChalk), :lastcart.
 import {nightGate,night,nightScene,flightInit} from './derby/white.mjs'
+// :terms (private agreement), :ruling (public), :justice (all hearings).
+import {benchScene,hearingsDesk,hearingInit} from './derby/hearings.mjs'
 import {tests} from './derby/tests.mjs'
 
 export default {
@@ -24,6 +26,7 @@ export default {
     derbyLoft:{name:'The union pigeon loft',links:[],desc:'The roof of the school kitchen. A deafening rattle of dry peas in a tin. A thousand little blue heads in a thousand little doors.'}
   },
   items:{
+    derbySlate:{name:'League clerk’s slate',slot:'tool',traits:{guile:1,lore:2,speech:2},tags:'stone tool',desc:'One side for the race as sworn, the other for the race as run.'},
     derbyPacket:{name:'Roof seed packet',tags:'paper',desc:'The white kernels rattle against each other. Take to the White Drove dog school at Cross Sticks.'},
     derbySleeve:{name:'The relay sleeve',slot:'offhand',traits:{haul:3,wild:1,speed:1},tags:'cloth',desc:'Twenty-four women sewed a single seam.'},
     derbyRing:{name:'Onion’s silver band',value:10,tags:'silver metal',desc:'A boy has drawn the school on the inside. On the outside, tracks of many small feet.'},
@@ -37,7 +40,7 @@ export default {
     derbyBand:{name:'Three names ring',slot:'charm',traits:{wild:2,heart:1},tags:'metal',desc:'Red enamel. The names go all the way round.'},
     derbyClock:{name:'Moss’s racing clock',slot:'tool',traits:{focus:3,sight:1},tags:'tool brass',desc:'Within each second another face with another little hand, and another within that.'}
   },
-  init:()=>({...raceInit(),...loftInit(),...stairInit(),...kettleInit(),...flightInit(),bank:null,bankLast:''}),
+  init:()=>({...raceInit(),...loftInit(),...stairInit(),...kettleInit(),...flightInit(),...hearingInit(),bank:null,bankLast:''}),
   journal(c){
     const f=c.f
     if(f.race)return 'Finish the race from the Oyster Street roof at Twelve Towers.'
@@ -48,7 +51,7 @@ export default {
   },
   scene(c){
     const f=c.f
-    if(c.at==='derbyKettle')return f.bank?bankScene(f):kettleScene(c)
+    if(c.at==='derbyKettle')return f.bench?benchScene(f):f.bank?bankScene(f):kettleScene(c)
     if(c.at==='derbyStair')return stairScene(c)
     if(c.at==='derbyRelay')return nightScene(c)
     if(c.at==='derbyRoof')return racingScene(f)
@@ -56,8 +59,11 @@ export default {
   },
   actions(c,add){
     if(c.at==='derbyKettle'){
-      if(!c.f.bank)kettle(c,add)
-      bank(c,add)
+      if(!c.f.bank&&!c.f.kettle)hearingsDesk(c,add)
+      if(!c.f.bench){
+        if(!c.f.bank)kettle(c,add)
+        bank(c,add)
+      }
     }
     if(c.at==='derbyRoof'){racing(c,add);nightGate(c,add)}
     if(c.at==='derbyRelay')night(c,add)

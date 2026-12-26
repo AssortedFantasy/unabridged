@@ -27,6 +27,12 @@ Stake one or three coin. Select a leader, then back it to win or pick a second p
 
 Watch two races to try bookmaking for free. Start with 14 counters. In four races take at least ten slips and end with 18 or more counters. Check the projected balance range as you take and return slips. A winner and a forecast can both cost you money on the same finish. A negative balance ends the trial. Win eight coin and a licence granting free figures in the kettle.
 
+### League bench
+
+Finish or watch two races to hear complaints at the Eel and Abacus. The clerks replay all 24 possible endings to a disputed race. Call a witness to filter those endings by their account. The hint shows the effect of calling or excusing them.
+
+You need **zero finishes supporting the charge** and at least one finish consistent with the witnesses. With two witnesses you can settle quietly. With three you can publish if exactly one finish remains. Adjourn to start that hearing over or use the tavern.
+
 ## The spare ring
 
 Finish any open race and ask Moss at the loft about the spare ring. The same birds can deliver letters in a five-storey house. Here you can repeat a bell as many times as you like.
@@ -48,6 +54,14 @@ The dog school whistle and a clear winter at Cross Sticks each supply a free lin
 Each win pays eight coin the first time and three on repeats. Carry the roof seed packet to the dog school before collecting another. Planting sky barley makes Soot available as a guest at the loft. Her gift adds three yards when another bird wheels.
 
 ## Spoilers
+
+### The hearings
+
+Tess and Pell can settle the first complaint. Bram and Bim can settle the second. The kite club and the night nurse can settle the third. For public rulings you can add Aunt Sun on the first and Hugh on the second. On the third, try Moss, Lett and the kite club.
+
+Your first public ruling grants a daily one-coin return on the first losing slip you hold at settlement. Your first quiet agreement gives an extra White Flight line. Complete the three hearings for the League clerk’s slate.
+
+### The race roof
 
 With Thimble, iron, copper, silver, silver, iron, copper scores 40 in Laundry Day. For the Opera try silver, gold, gold, copper, silver, iron, copper.
 
