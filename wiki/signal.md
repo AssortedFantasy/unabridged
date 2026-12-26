@@ -35,6 +35,8 @@ The Golden alphabet from [The Little Gull](press.md) copies a firing order witho
 
 After one rescue, look under the ferry at Orr Ferry for [The Inshore Stars](orbit.md). On the barge, go down to the ballast room. Recovering two seas gives a Spirit level. Return to Sleet Four to send separate commands to a pair of heads. Cycle **Split** to choose A, B or both. Lowercase directions move A alone. The numbers 1, 2, 3 and 4 move B alone north, east, south and west. Solo commands bypass B’s usual rule and cancel any delayed command.
 
+Take wireless passengers to the river between cups on the relief barge. Each has a special move once per voyage and a personal meeting in one channel. You can repeat a route if you missed a meeting. The crew list tells you where to look.
+
 ## The ninth line
 
 Rescue the voice at Sleet Four or bring the Spirit level after two rescues. Step into the photograph and move each part of the picture between three different times. Try actions when new things line up. Changes to the picture stay put when you shift the scenery. Read the darkroom notebook for remaining combinations. Even after you choose what to send, you can come back for missed discoveries.
@@ -90,3 +92,18 @@ Choose one permanent use of the light.
 - Get a pear from Pear tree and Moon. With a pilot, weave baskets under Lake, Pear tree and Airship. Send the airship to open rides to the Blue Stair and Ninth Borough.
 
 After stopping the shot, mix Lake, Lens and Moon to open a route from the street to Orr Ferry. If you helped the whales, a lake also reflects the moon even with something else in the sky.
+
+### Walking nights
+
+Put a passenger ashore at their river meeting and return to Vanishing Street. Walk together there once to open a permanent route. The passenger can be back at Sleet Four by then. All eight walks give Signed walking shoes.
+
+| Passenger | Voyage | Channel | Destination |
+| --- | --- | --- | --- |
+| Gannet | Behind the tongue | Swan tide | Shingle Bay |
+| Aunt Bell | Behind the tongue | Chain of teacups | Ninth Borough |
+| Quince | Behind the tongue | Old tin soldier | Last Court |
+| Pim | Behind the tongue | The customs girl | Lettered Coast |
+| Moss | Behind the tongue | Auntie Throat | Windward Steps |
+| Sen | The swallowed ship | Boiling bend | Twelve Towers |
+| Lo | The swallowed ship | Sleepwalkers | Glass Marches |
+| Ivo | The swallowed ship | Hull of the Green Linnet | Meridian |

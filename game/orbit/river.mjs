@@ -4,6 +4,7 @@ import {crewHint,helm,sail,boatScene} from './keel.mjs'
 import {begin,fund,o,place,villages,opt} from './common.mjs'
 import {pairOfSeas,fillUp} from './hold.mjs'
 import {river} from './rapids.mjs'
+import {boarding,manifest} from './guests.mjs'
 
 const mistCrew=[begin,pairOfSeas,fillUp([2,3,7,11]),o('river mate2 mate7 mate11')]
 const talk=i=>['orbit:reach'+i,...Array.from({length:river[i][2].length-1},(_,j)=>o('die'+(j%3)+' current'))]
@@ -85,7 +86,7 @@ export default {
       return v[2]+' · '+(i==null?'open':families[i]+' · '+gift(c,i,j).label)
     }).join('\n')
     if(c.at==='orbitMouth')return z.boat?boatScene(c):['Routes '+z.routes.length+'/3 · Friends '+z.friends.length+'/18 · Pearls '+z.songs.length+'/3.',
-      'Crew · '+(z.crew.map(i=>mouths[i][0]).join(', ')||'empty')+'. Take two or three. A fourth replaces the first. The pilot fills any third seat.',
+      'Crew · '+(z.crew.map(i=>mouths[i][0]).join(', ')||'empty')+'. Take two or three. A fourth replaces the first. The pilot fills any third seat.'+(boarding(c).length?'\n'+manifest(c,boarding(c)):''),
       'Each voice rolls one die per round. Spend it to row, shield, match a knock or use a current. Memories strengthen currents. A home for Ven and an escort from Oar each add two starting hull.'].join('\n\n')
   },
   actions(c,add){

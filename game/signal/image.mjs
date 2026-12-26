@@ -1,3 +1,4 @@
+import {walks} from './walk.mjs'
 // The ninth line belongs to the light itself. Mix three exposures,
 // allowing one age of the street to do work in another. Events
 // happen inside the photograph. The eight earlier rescues stand.
@@ -132,6 +133,7 @@ function townScene(c){
 }
 function town(c,add){
   const p=c.f.negative
+  walks(c,add)
   const trip=(id,to,label)=>add(id,label,{group:'Travel'},()=>{c.move(to);c.log('The lights of the street fall away.')})
   trip('hut','signalHut','Walk back to Sleet Four')
   if(p.door)trip('moon','quay','Step through to Orr Ferry')

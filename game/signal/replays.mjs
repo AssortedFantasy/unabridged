@@ -21,13 +21,30 @@ const dig=c=>a('hole'+candidates(c.f)[0].find(k=>!c.f.dug.includes(k)))
 const clips=(...ids)=>ids.map(k=>a('clip'+k))
 const booth=[first,lock('film'),sweep('film'),ride('film'),'go:pass','go:ruin','go:glass',a('visitfilm')]
 const sand=[first,ride('post'),'go:pass','go:ruin','go:court','go:still','go:ink',a('visitprint'),a('walk'),a('sanddrag'),a('sandLaundry')]
-const phone=[full,ride('tank','box'),'go:sky','go:clock','go:brass',a('visitphone')]
+const afterFirst=(...ids)=>[first,...ids.map(k=>[lock(k),sweep(k)])]
+const phone=[afterFirst('tank','box'),ride('tank','box'),'go:sky','go:clock','go:brass',a('visitphone')]
 const local=s=>s.split(' ').map(a)
-const flash=[full,local('enter expose0 expose1 expose2 slide22 expose3 slide12 expose5 slide01 expose4 slide02 slide11 expose8')]
+const showPlate=local('enter expose0 expose1 expose2 slide22 expose3 slide12 expose5 slide01 expose4 slide02 slide11 expose8')
+const flash=[afterFirst('film','tank','station'),showPlate]
 const crossover=[first,'go:frost','go:high','go:pass','go:market','go:quay',
   ...'saucer open hold glass0 phase pourN pourE pourS decant glass1 pourN pourW decant deck out'.split(' ').map(x=>'orbit:'+x),
   'go:market','go:pass','go:high','go:frost','go:signalHut']
+const ship=s=>s.split(' ').map(x=>'orbit:'+x)
+const board=(m,n)=>[ride(m,n),'go:pass','go:market','go:quay','orbit:saucer']
+const home=[ship('bank deck out'),'go:market','go:pass','go:high','go:frost','go:signalHut']
+const boost=ship('die0 current die1 current die2 current')
+const cup=(i,answer)=>['orbit:glass'+i,{id:'orbit:sequence',answer},'orbit:decant']
+const wander=[
+  full,showPlate,local('slide21 expose12 replysafe hut'),board('pool','post'),ship('open hold'),
+  cup(0,'NES'),cup(1,'ESWNW'),cup(2,'WSESNW'),cup(3,'SSEWSEN'),cup(10,'SENSWSNESWNWSES'),
+  ship('river mate1 mate3 mate10 leg0 reach1 walkpool reach2'),boost,ship('reach4 walkpost'),home,
+  board('cells','crater'),ship('hold river leg0 reach0 die0 current die1 current reach2 walkcells reach5 walkcrater'),home,
+  board('film','tank'),ship('hold river leg1 reach7 walktank reach9 walkfilm reach10'),boost,ship('die0 current'),home,
+  board('box','station'),ship('hold river leg0 reach0 walkbox spill leg1 reach7'),boost,ship('reach9'),boost,ship('reach11 walkstation'),home,
+  a('town'),keys.map(k=>a('steps'+k)),a('roadpool')
+]
 export const tests=[
+  {name:'Eight roads from the swallowed river',steps:wander,check:c=>c.has('signalShoes')&&c.at==='coast'},
   {name:'Arrest the beam',steps:[flash,local('slide21 expose12 replysafe ward')],check:c=>c.has('herb',3)&&c.done('signal:lamp')},
   {name:'Through the middle row',steps:[flash,local('slide00 expose9 expose10 slide10 slide21 expose13 replyimage trade')],check:c=>c.has('signalPear')&&c.done('signal:photograph')},
   {name:'Baskets and moon',steps:[flash,local('slide20 expose6 expose7 slide12 expose14 slide21 expose11 slide11 slide22 expose15 replyride moon')],check:c=>c.at==='quay'&&c.has('signalWicker')},

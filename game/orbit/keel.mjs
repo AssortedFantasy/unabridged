@@ -3,6 +3,7 @@
 import {mouths} from './oceans.mjs'
 import {river,rules,currentNames,voyages} from './rapids.mjs'
 import {opt} from './common.mjs'
+import {boarding,signalHelp} from './guests.mjs'
 const names=id=>id===-1?'Pilot':mouths[id][0]
 const power=id=>id===-1?'pool':mouths[id][4]
 const aboard=(s,id)=>s.crew.includes(id)
@@ -44,7 +45,7 @@ export function sail(c,leg){
   const z=c.f.brine,crew=z.crew.slice()
   if(crew.length===2)crew.push(-1)
   const max=16+(aboard({crew},9)?4:0)+(c.f.houses[0]?2:0)+(c.f.treaty==='escort'?2:0)
-  z.boat={max,hull:max,crew,leg,enemy:-1,stage:0,rescues:[],help:c.done('signal:life'),bread:false}
+  z.boat={max,hull:max,crew,leg,enemy:-1,stage:0,rescues:[],help:c.done('signal:life'),guests:boarding(c),used:[],bread:false}
   c.log('A boat appears on the surface of the cup. '+crew.map(names).join(', ')+'. You get in last. The banks go up on either side of you.')
 }
 function row(s,d){
@@ -150,6 +151,7 @@ export function helm(c,add){
   }else{
     const j=s.slot
     if(j<0){
+      signalHelp(c,s,add,(calm=true)=>land(c,s,calm))
       for(const [i,d] of s.dice.entries())if(d)opt(c,add,'die'+i,names(s.crew[i])+' · '+d,()=>{
         s.slot=i;c.log('The die is still wet.')
       },{group,hint:'Row '+row(s,d)+' · shield '+(d+1)+' · '+currentNames[power(s.crew[i])]+(d===next(s)?' · exact knock':'')})
@@ -162,10 +164,12 @@ export function helm(c,add){
       if(s.help)opt(c,add,'radio','Let Sleet Four answer',()=>{
         s.help=false;knock(s);spend(c,s,'A knock on a microphone, light years away.')
       },{group,hint:'Answer one knock without a die. Once this voyage.'})
-      opt(c,add,'pullAll','Row with all remaining dice',()=>{
+      const trial={...s}
+      for(const val of s.dice)if(val){trial.miles+=row(trial,val);trial.first=false}
+      opt(c,add,'pullAll','Row with all remaining dice · '+(trial.miles-s.miles),()=>{
         for(const val of s.dice)if(val){s.miles+=row(s,val);s.first=false}
         s.dice.fill(0);spend(c,s,'All hands to the oars.')
-      },{group,hint:'Ends this round. No added shield.'})
+      },{group,hint:trial.miles>=current(s)[1]?'Pass before the blow.':'End the round. Lose '+damage(s).net+' hull.'})
     }else{
       const d=s.dice[j],n=s.crew[j],role=power(n)
       opt(c,add,'paddle','Row '+row(s,d),()=>{s.miles+=row(s,d);s.first=false;spend(c,s,'The oar bites.')},{group})

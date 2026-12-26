@@ -48,6 +48,7 @@ Each crew member rolls one die per round. Row to cover the distance, or answer a
 - A matching knock also adds two shield. The mist current answers any knock. Six different friends earn a Speaking knocker. Answer all three reaches in one voyage to earn an hour pearl once per route.
 - Turn all remaining dice over once per round. A 1 becomes 6, a 2 becomes 5 and so on. Your shield usually lasts one round. Mend repairs hull, which lasts the whole voyage.
 - A house for Ven and an escort from Oar each add two hull. A rescue at Sleet Four lets you answer one knock per voyage without a die.
+- Put passengers in the wireless at Sleet Four before launching. Each gets a special action once per voyage. Check the crew list for a personal meeting on one channel. Put that passenger ashore to gain a friend without rolling and open a walk on [Vanishing Street](signal.md). You keep your passengers.
 - Bring the Green Linnet home to assign three permanent berths. Visit each trade at its new address for supplies once a day. A personal right in that ward doubles the gift.
 
 ## Beyond the ferry

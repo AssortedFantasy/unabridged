@@ -18,6 +18,7 @@ export default {
   },
   items:{
     ...fieldItems,
+    signalShoes:{name:'Signed walking shoes',slot:'feet',tags:'leather',traits:{speed:3,heart:1,spirit:2},desc:'Signed underneath by eight people who are learning how to walk again.'},
     signalPear:{name:'Moon pear seed',slot:'charm',tags:'seed',desc:'A child drew the whole sky on the inside of the shell.',traits:{heart:2,spirit:2}},
     signalWicker:{name:'Pearwood basket',slot:'back',tags:'wood',desc:'Puts out long roots over water. Rises in the wind.',traits:{haul:3,sail:2}},
     signalEye:{name:'Flash camera',slot:'tool',tags:'glass tool',traits:{sight:3,focus:1},value:22,desc:'A lens that opens like a flower. Tove has taken the flash powder out.'}
