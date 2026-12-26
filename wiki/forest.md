@@ -37,3 +37,26 @@ Ask Iri why she stayed. Take the footprints down to Pell. Set Root to send all s
 ### Five singing beds
 
 Keep all beds between one and three inclusive to make dry climbs safe and open the outside route for Pell. From a fresh start tether Skiff, set Veil to Ink 1 and Fan 2, then call one surge. Later, skim heavy beds or fill gaps with air seeds from Veil.
+
+### Diving the Roof Sea
+
+Wear Iri’s mask before diving for 8 air instead of 7. At Ink, strip the snail bed or wear Stealth to get the copper lung for another 3 air and open a refill at Pump. Wear glider fins from Fan or Speed 2 to save one air and avoid noise when fighting a current. You can always reel straight back to Bell. Cargo stays at your last stop, even if the sawfish cuts your tow.
+
+Each swim uses the flow of one branch. With two or more streams, going up costs 1 air and down costs 3. With one stream, both cost 2. Without water the costs reverse. Check the dive chart for all crossings and loads. Bubble Wood refills your air. Prune its trees for balloon pith and plant a piece elsewhere for a permanent refill. Bite an air seed for up to 4 air once per dive.
+
+Swims against strong currents and swims up dry runs add 1 noise. Towing adds 1 air and 1 noise per swim. At 3 noise the sawfish cuts the line or hits you for 3 health. Wait silently for 1 air to reset noise or spend a fish to cancel the strike.
+
+To cross, send two streams to Bell and swim through Sawgrass, Egg Bank and Mast to Sun. Bring rope to rig a shortcut. Either shore can start a dive. Tow the logbook from Cabin through Bubble Wood to Sun, read it on shore, then look for Lele at Fan.
+
+### The wreck
+
+Bring the windlass from Mast and the wheel from Paddle to Keel. You can moor a load at any stop, go home, then pick it up on a fresh dive. If you have the five singing beds, play the song at Organ. The crabs can now haul each part to Keel for an air seed.
+
+- Leave the sapling at Keel and grow a living pier. The passenger car connects the shores, five more sites refill air and you receive a waistcoat of living wood. The pier lets you dock at 16 and 1 as well as 0 in the backwater.
+- Instead, take the sapling from Keel down to Bell, dive again and tow it through Sawgrass to Egg Bank. Plant it there permanently to open another refill. Raise the ship at Keel for a two-sided sextant and two extra strokes in the backwater.
+
+### The backwater
+
+At Sun launch a towboat. Land exactly on a house’s mark to take it in tow. Each stroke moves by the flow of one branch. You have seven strokes and can reverse once. Lele can steer one mark once per trip. Finish at 0 to save the tow. Houses saved on earlier trips stay safe.
+
+For all six in one pass, send three streams to Sago, two from Sago to Bell and all three from Veil to Fan. Pull 2, 3, 1, 3, 2, 3, 3 for three canopy pearls. Rescue all six over any number of trips for 18 coin and passage in the rain to Jade, Hartwood or the Yearwood.

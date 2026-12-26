@@ -1,8 +1,12 @@
 // The river at Jade. cap opens the roof sea, family enables the hoist and
-// choir makes the dry slides safe. An optional wildsDecoy replaces fish,
+// choir makes the dry slides safe. nursery frees the ship. ship and pier
+// change backwater voyages. rescue opens rain travel. forestPith is planting
+// stock for the field margins. An optional wildsDecoy replaces fish,
 // wildsTrace protects climbers and gives Pell a route outside the river.
 import {places,initial,pool,names,riverScene,riverActions} from './forest/river.mjs'
 import {visits,banks} from './forest/landing.mjs'
+import {seaPlaces,gear,seaInit,diveScene,diving,shore} from './forest/sea.mjs'
+import {skyScene,sailing,glider} from './forest/rain.mjs'
 import tests from './forest/tests.mjs'
 
 const items={
@@ -18,15 +22,25 @@ const items={
 export default {
   id:'forest',title:'The River That Goes Up',
   guide:{at:'jade',text:'Go to Root Landing and read the message on a fish. A woman high in the rain forest wants a live crocodile.'},
-  places,items,init:initial,
+  places:{...places,...seaPlaces},items:{...items,...gear},init:()=>({...initial(),...seaInit()}),
   scene(c){
+    if(c.at==='forestSun')return skyScene(c)
+    if(c.at==='forestSea')return diveScene(c)
     const i=pool(c)
     if(i>=0)return riverScene(c,i)
   },
   actions(c,add){
+    if(c.at==='forestSun'){
+      sailing(c,add)
+      if(!c.f.boat)shore(c,add,true)
+      return
+    }
+    if(c.at==='forestSea')return diving(c,add)
     const i=pool(c)
     if(i<0)return
     if(!c.f.panel)visits(c,add,i)
+    if(!c.f.panel&&i===3&&c.f.open)shore(c,add,false)
+    if(!c.f.panel&&i===5)glider(c,add)
     riverActions(c,add,i)
     if(!c.f.panel)banks(c,add,i)
   },
@@ -36,7 +50,9 @@ export default {
     const task=!f.open?'Iri needs Skiff at Bell via Sago. Signal the forks and ride two surges.':
       f.family?'The family hoist connects Root to Bell.':
       !f.letter?'Ask Iri why she stayed at Bell.':!f.asked?'Show the footprints to Pell at Root.':'Take Pell up to Bell from Root.'
-    return 'Root Landing beyond Jade. Skiff at '+names[f.croc]+'. '+task
+    const sky=!f.open?'':!f.cross?' Dive from Bell through the Roof Sea to Sun.':
+      !f.fate?' Salvage at Keel. Check the dive chart for cargo.':!f.rescue?' The backwater at Sun needs a towboat.':' The rain at Sun carries travellers.'
+    return 'Root Landing beyond Jade. Skiff at '+names[f.croc]+'. '+task+sky
   },
   tests
 }

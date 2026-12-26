@@ -89,9 +89,9 @@ export function riverScene(c,i){
     '',
     'A miller with flour in his eyebrows says the cap over Bell is hard enough to blunt an axe.',
     '“I get off at Fan,” says a small boy in a hammock. “If the water’s running. Otherwise I’m asleep.”',
-    f.open?'A few white fragments still spin in the open shaft. Blue light pours down.':'A woman in red trousers crouches on a great white lid, with a wooden mallet between her knees. “I’m Iri. Did you get the note? I need Skiff up here.”',
+    f.open?'A few white fragments still spin in the open shaft. “Watch the currents,” Iri says. “Two streams will take you straight through to the other side. If you lose your way, read the chart.”':'A woman in red trousers crouches on a great white lid, with a wooden mallet between her knees. “I’m Iri. Did you get the note? I need Skiff up here.”',
     f.ink?'The frogs have cleared a path down to the little pump.':'Behind the frogs, something shines in the black water.',
-    f.fan?'The wind cups your heels.':'The fire belongs to an old woman picking thorns out of a yellow skin.'
+    f.lele?'A yellow skin hangs here for the next glider.':f.fan?'The wind cups your heels.':'The fire belongs to an old woman picking thorns out of a yellow skin.'
   ][i])
   else scene.unshift(!f.read?'A fisherman named Pell hands you a tag he cut from a fish. “My daughter’s hand. Seven years and now this.” The tag says SEND THE BIGGEST CROCODILE YOU CAN. ALIVE PLEASE. IRI, BELL ORCHARD. A board on the bank reads DO NOT FEED SKIFF. Below it, an exceptionally long crocodile has been drawn to scale.':
     !f.open?'Send Skiff up to Bell by way of Sago. Ride the river with her or work the pipes from here.':f.family?'Pell has given the fish stall to his nephews. They sell only heads on Tuesdays.':'Pell sews a red pocket on his best shirt. Every few stitches he looks up.')
