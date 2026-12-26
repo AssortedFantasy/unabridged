@@ -46,6 +46,7 @@ export function deal(c){
   return best
 }
 const hasPaper=c=>c.f.paper||c.rank('lore')>=4||c.state.bag.pressCard||c.done('derby:bank')
+export const clerk=f=>f.annuity==='in business'?'Tully':'Kett'
 const fractions=(b,k)=>odds(b,k)+'/24'
 const value=(b,t)=>t.sold!=null?'sold for '+t.sold:'returns '+payout(b,t.key)
 export function form(b){
@@ -88,28 +89,29 @@ function settle(c){
       f.forecasts++
       if(c.mark('forecast','Called the first two home at the Sunday kettle')){
         c.give('derbyGlass');c.xp('guile',2)
-        c.log('“You’ve the eyes for it,” says Kett. “Have the rest.” He drops a little leather case into your hat.')
+        c.log(clerk(f)==='Kett'?'“You’ve the eyes for it,” says Kett. “Have the rest.” He drops a little leather case into your hat.':'Tully reaches up to the shelf for a little leather case. “He was always leaving these at the window. You’ll make better use of them.”')
       }
     }else f.singles++
   }
   f.winner=line.trim();f.kettle=null;f.ticket='';f.paper=false;f.guide=false;f.sample=''
   c.log(f.winner)
-  if(f.days===2)c.log('Kett wipes a circle in the window and points out the small red curtain at the back. “Fancy sitting on the other side?”')
+  if(f.days===2)c.log(clerk(f)+' wipes a circle in the window and points out the small red curtain at the back. “Fancy sitting on the other side?”')
 }
 export function kettle(c,add){
   const f=c.f,b=f.kettle
   if(!b){
     add('racecard','Open the next race card',{group:'Sunday kettle',hint:'Watch for free or stake 1 or 3 coin on up to '+(f.annuity==='in business'?3:2)+' slips. Four of eight calls are in.'},()=>{
       f.kettle=deal(c);f.kettle.full=f.annuity==='two shops';f.guide=!f.days
-      c.log('Kett turns the handle. Four ivory counters drop in a row on the green baize. The pigeons are already halfway home.')
+      c.log(clerk(f)+' turns the handle. Four ivory counters drop in a row on the green baize. The pigeons are already halfway home.')
     })
     return
   }
   if(b.calls.length>4){
     b.tickets.forEach((t,i)=>{
       if(t.sold!=null||!bid(b,t))return
-      add('sell'+i,'Sell '+ticket(b,t.key)+' for '+bid(b,t),{hours:0,group:'Buyback',hint:'Guaranteed coin now. Kett keeps any payout.'},()=>{
-        t.sold=bid(b,t);c.give('coin',t.sold);f.net+=t.sold;c.log('Kett pins your slip to his sleeve.')
+      const buyer=b.full?'Tully':clerk(f)
+      add('sell'+i,'Sell '+ticket(b,t.key)+' for '+bid(b,t),{hours:0,group:'Buyback',hint:'Guaranteed coin now. '+buyer+' keeps any payout.'},()=>{
+        t.sold=bid(b,t);c.give('coin',t.sold);f.net+=t.sold;c.log(buyer==='Kett'?'Kett pins your slip to his sleeve.':b.full?'Tully pays the full average through her window. Across the street Kett lifts his hat.':'Tully slips the ticket behind the glass of the clock.')
       })
     })
     add('photo','Watch the finish',{group:'Last two bells',hours:0,hint:'Settle all remaining slips.'},()=>settle(c))
@@ -118,17 +120,18 @@ export function kettle(c,add){
   const already=k=>b.tickets.some(t=>t.key===k)
   if(b.tickets.length<(f.annuity==='in business'?3:2)){
     if(!f.ticket)singles.forEach(k=>{
-      add('back'+k,'Back '+ticket(b,k),{group:'Choose a leader',hours:0,hint:'Single pays '+payout(b,k,f.stake)+' for '+f.stake+' or pick a second bird.'+(hasPaper(c)?' '+fractions(b,k)+' wins.':'')},()=>{
+      const offer=already(k)?'Single already backed. Pick a second bird for a forecast.':'Single pays '+payout(b,k,f.stake)+' for '+f.stake+' or pick a second bird.'
+      add('back'+k,'Back '+ticket(b,k),{group:'Choose a leader',hours:0,hint:offer+(hasPaper(c)?' '+fractions(b,k)+' wins.':'')},()=>{
         f.ticket=k
       })
     })
     else {
       for(const key of [f.ticket,...pairs.filter(k=>k.startsWith(f.ticket))]){
-        const p=payout(b,key,f.stake)
+        const p=payout(b,key,already(key)?0:f.stake)
         add('slip'+key,(key.length===1?'Win · ':'Forecast · ')+ticket(b,key),{group:'Place bet',cost:{coin:f.stake},disabled:already(key)?'Already backed.':'',hours:0,
           hint:'Returns '+p+' coin including stake.'+(hasPaper(c)?' Lands '+fractions(b,key)+'.':'')},()=>{
             f.net-=f.stake;b.tickets.push({key,stake:f.stake});f.ticket=''
-            c.log(ticket(b,key)+' for '+f.stake+'. Kett sets the slip under your saucer.')
+            c.log(ticket(b,key)+' for '+f.stake+'. '+clerk(f)+' sets the slip under your saucer.')
           })
       }
       add('leavebet','Change leader',{group:'Place bet',hours:0},()=>{f.ticket=''})
@@ -142,7 +145,7 @@ export function kettle(c,add){
   add('turn','Draw two more bells',{group:'Sunday kettle',hint:'Close the pools and see the final two possibilities.'},()=>{
     const tune=c.pick(tunes).slice(0,2)
     b.wing=path(b,tune);b.calls+=tune;f.sample='';f.ticket=''
-    c.log('Kett throws the bolt across the little window. '+signal(tune)+'. '+table(b.wing)+'.')
+    c.log(clerk(f)+' throws the bolt across the little window. '+signal(tune)+'. '+table(b.wing)+'.')
   })
   add('bethelp',f.guide?'Close betting rules':'Read betting rules',{hours:0,group:'Sunday kettle'},()=>{f.guide=!f.guide})
 }

@@ -128,7 +128,7 @@ export function matchChoices(c,add,m,p,finish){
   add('rules','Read the rules and both racks',{hours:0,group:'Table'},()=>{
     f.reading=true;c.log('A small boy moves his ginger beer so you can read the rules.')
   })
-  add('retire','Concede to '+p.name,{hours:0,group:'Table',hint:'Counts as a loss. You can leave and resume instead.'},()=>{
+  add('retire','Concede to '+p.name,{hours:0,group:'Table',hint:(m.cup?'Lose this cup fixture.':'End this game without a record.')+' You can leave and resume instead.'},()=>{
     finish(c,m,p,null)
   })
 }

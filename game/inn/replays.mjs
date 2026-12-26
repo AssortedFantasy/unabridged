@@ -51,6 +51,21 @@ tests.push(
   {name:'Rumour on a wager',steps:[tap,acts('gossip rumour1'),solve,acts('rumour1 count'),solve],check:c=>c.count('coin')===14&&c.f.right===2}
 )
 const walk=s=>s.split(' ').map(x=>'go:'+x)
+tests.push(
+  {name:'The cutters build a ship, the harvest lifts the moon, the cooper lights the city',
+   steps:[jars,acts('cloak promise0 pair3 single pair2'),walk('inn green'),'spin','spin','spin',
+    'go:woods','inn:keep',walk('fen under'),acts('keep carrier0'),walk('green inn innTap'),
+    acts('conceal promise1 pair5'),walk('inn green market pass ruin'),'inn:keep',walk('pass high'),
+    acts('keep carrier1'),walk('pass market'),'buy:ink',walk('green inn innTap'),
+    acts('conceal promise3 pair4'),walk('inn green vine'),'inn:keep','go:free','inn:keep',
+    'rest',acts('carrier3 carrier4')],
+   check:c=>c.done('inn:cover')&&c.at==='free'&&c.f.carriers.flat().join()==='0,2,1,5,3,4'&&!c.f.risk},
+  {name:'The Excise must give back the second jar and the cooper’s oil',
+   steps:[truth,acts('raid deck1 deck2 lootmanifest deck5 deck8 deck7 deck6 lootjars deck0 land public promise3 pair4'),
+    walk('inn green market'),'buy:ink',walk('green vine'),'inn:keep',walk('free court'),'inn:release',
+    'go:free',acts('keep carrier3')],
+   check:c=>c.at==='vine'&&c.f.carriers[0].join()==='3,4'&&c.f.risk===2&&c.f.sponsor===-1}
+)
 tests.push({name:'No fruit before planting',seed:2,steps:[tests.find(t=>t.name==='Both stoves').steps,walk('inn green market'),'buy:rope','buy:herb',walk('green inn innTap'),acts('taste plant')],check:c=>c.f.rounds===1&&c.f.plucked===1&&!c.has('innCordial')})
 const run=(n,way,there=[],home=way.split(' ').slice(0,-1).reverse().join(' '))=>['inn:promise'+n,walk('inn green '+way),there,'inn:keep',home?walk(home):[],walk('green inn innTap')]
 const seized=[jars,'inn:cloak',walk('inn green'),'spin',walk('inn innTap'),run(0,'woods',['wood']),run(1,'market pass ruin'),

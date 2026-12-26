@@ -43,6 +43,7 @@ export default {
   init:()=>({...raceInit(),...loftInit(),...stairInit(),...kettleInit(),...flightInit(),...hearingInit(),bank:null,bankLast:''}),
   journal(c){
     const f=c.f
+    if(f.bank?.last)return 'Settle the Sunday book at the Eel and Abacus in Twelve Towers. '+f.bank.held+' coin in the till.'
     if(f.race)return 'Finish the race from the Oyster Street roof at Twelve Towers.'
     if(f.night)return 'Finish the White Flight at the race roof in Twelve Towers.'
     if(c.has('derbyPacket'))return 'Carry the packet of roof seed to the White Drove dog school at Cross Sticks Stock Farm.'

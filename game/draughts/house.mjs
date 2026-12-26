@@ -31,7 +31,7 @@ export function houseScene(c){
   const h=c.f.house,lesson=lessons[h.stage],b=state(h)
   const grid=[0,4,8,12].map((j,i)=>String(i+1)+'  '+Array.from(b.slice(j,j+4),k=>'·①②③④⑤⑥⑦'[k]).join(' ')).join('\n')
   const targets=lesson.doors.map((m,i)=>b.includes(String(i+1))?(i+1)+' exits '+dir(m):'').filter(Boolean)
-  return lesson.name+' · '+h.path.length+' slides'+(h.stage&&c.f.best?' · best '+c.f.best:'')+
+  return lesson.name+' · '+h.path.length+(h.path.length===1?' slide':' slides')+(h.stage&&c.f.best?' · best '+c.f.best:'')+
     '\n   A  B  C  D\n'+grid+'\n'+(targets.join(' · ')||'Everyone out.')+
     '\nSlide any row or column one place, including the gaps. Only the right door will open. Repeats allowed. Undo freely.'
 }

@@ -114,6 +114,12 @@ export function label(g,m){
 }
 export function chooseGuard(g,m){
   const side=1-g.side,target=endPos(g,m),pool=runners(defence(g))
+  // Both sides sign the same restriction. A substitution suspends the tie.
+  const tie=g.pit
+  if(tie?.ribbons&&!tie.broken&&carrier(g).id===(g.side?tie.rival:tie.ours)){
+    const marker=pool.find(x=>x.id===(side?tie.rival:tie.ours))
+    if(marker)return marker
+  }
   const hero=g.captain&&side===0
   const score=x=>skill(x,3)*4+Math.min(6,x.breath)-dist(x.pos,target)*5+
     (has(x,'rooted')&&target===x.pos?10:0)+(has(x,'teeth')&&m.kind==='wrap'?8:0)
@@ -195,6 +201,7 @@ function tally(g,n){
 // a shot can score at the final beat, except a foul on any attempted play.
 export function resolve(c,g,m,d){
   const s=g.side,x=carrier(g),y0=guardMove(g,d),{y,spot,foul,p}=odds(g,m,d)
+  const stops=y.box.stops
   const forced=Math.min(remaining(g),left(g))===1
   const marker=g.support?runners(g.teams[0]).find(z=>z.id===g.support):null
   const pos=endPos(g,m),from=x.pos,points=goalValue(g),shot=m.kind==='goal'
@@ -264,6 +271,12 @@ export function resolve(c,g,m,d){
         result='steal'
       }
     }
+  }
+  const tie=g.pit
+  if(tie?.ribbons&&!tie.broken&&y.box.stops>stops&&
+      x.id===(s?tie.rival:tie.ours)&&y.id===(s?tie.ours:tie.rival)){
+    tie.ribbons[1-s]++
+    text.push(nick(y.id)+' tugs the ribbon. Stops '+tie.ribbons.join('–')+'.')
   }
   if(!reset)reposition(g,x,y,receiver,marker)
   g.chart.push({s,id:x.id,from,ring:g.ring,p,m:m.kind,d:d.kind,r:result,

@@ -6,6 +6,8 @@ const dog=[start,act('buyred go:ranchChalk')]
 const ground=i=>[i?act('grounds'+i):[],...trials.slice(i*3,i*3+3).map((m,j)=>['ranch:drove'+(i*3+j),...Array.from(m.answer,d=>'ranch:sweep'+d)])]
 const firstwinter=[act('table winter workshop0 workshop1 scratch workshop1 workshop2 donate2 endweek'),...[2,1,0,0,0].map(i=>act('cutmeal'+i+' endweek'))]
 export default [
+ {name:'Leave a sack in Well Head',steps:[dog,ground(0),act('table winter workshop0 loadlimit givefeed21 scratch givefeed21 endweek')],
+   check:c=>c.f.winter.food.join()==='5,0,0'&&!c.f.winter.debt&&!c.f.winter.limit},
  {name:'A shuffled winter without the cobbler',steps:[dog,ground(0),firstwinter,
    act('deepwinter cutmeal0 workshop2 donate2 endweek cutmeal2 workshop1 endweek cutmeal1 endweek cutmeal2 endweek cutmeal1 endweek cutmeal0 endweek')],
    check:c=>c.done('ranch:deepwinter')&&c.has('ranchWrap')},

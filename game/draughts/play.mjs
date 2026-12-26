@@ -4,10 +4,10 @@ import {replies} from './pearly.mjs'
 
 export const position=(g,path=g.line)=>Array.from(path).reduce((s,m)=>shove(s,+m),g.start)
 export const notation=(start,line)=>Array.from(line,(m,i)=>moveName(+m,i%2?3-start.turn:start.turn)).join(' ')
-export function rules(c){
+export function rules(c,linked=false){
   c.log('You insert a ring ○ at one end of a row. 2→ enters on the left of row 2 and pushes right. The other player inserts a button ● at the top or bottom of a column. A↓ enters at the top of A. Occupied squares push the next piece along, up to the first vacancy □. If the line is full, the far piece falls. Never play the same row twice in a row. Buttons must change columns too.')
   c.log('A bed is any two-by-two square with at least three of one colour. Beds can overlap. Each is named for its top left square. A1, for example, covers A1 B1 A2 B2. Only the final beds count. A knocked-off enemy is worth a permanent point. Nobody scores for knocking their own piece off. The local rules are on the board.')
-  c.log('Moves show the scores immediately after each push, yours first. You still have to survive the reply. Try out both sides in chalk before committing.')
+  c.log('Moves show the scores immediately after each push, yours first. You still have to survive the reply. '+(linked?'The first score is upstairs. Play the same row on every board.':'Try out both sides in chalk before committing.'))
 }
 export function chart(s){
   const details=[1,2].map(t=>{
@@ -17,7 +17,7 @@ export function chart(s){
   return diagram(s)+'\n'+details.join('\n')
 }
 export function viewBoard(s){
-  return chart(s)+'\n'+(s.left?(s.turn===1?'○ Row':'● Column')+' to move · '+s.left+' pushes left'+
+  return chart(s)+'\n'+(s.left?(s.turn===1?'○ Row':'● Column')+' to move · '+s.left+(s.left===1?' push':' pushes')+' left'+
     (s.rest===-1?'':' · '+(s.turn===1?'Row '+(s.rest+1):'Column '+'ABCD'[s.rest])+' rests')+
     (s.other===-1?'':(s.turn===1?' · No reply on '+'ABCD'[s.other]:' · Reply off row '+(1+s.other))):'Bell')+
     '\n'+laws[s.law][0]+'. '+laws[s.law][1]
@@ -123,7 +123,9 @@ export function tableActions(c,add,finish){
     c.log(log)
     if(!next.left){
       c.f.game=null;c.move(g.from)
-      c.f.last={line:g.line,start:g.start,name:opponent(g).name}
+      // Keep the rival's read at the deal, before clubFinish updates it.
+      const rival={key:g.key,offset:g.offset,watch:g.watch||'',glove:g.glove||'',carry:g.key==='mina'?c.f.title:null}
+      c.f.last={line:g.line,start:g.start,name:opponent(g).name,rival}
       c.f.games++
       c.log('Bell. You ○ '+score(next)+' ● '+opponent(g).name+'\n'+chart(next))
       finish(c,g,next,false)

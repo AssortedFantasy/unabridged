@@ -101,6 +101,10 @@ const names=[act('songs'),{id:'arena:writebanner',answer:'Bring it home!'},{id:'
 const boast=act('sing pass2 run1 run1 goal mark2 pass2 run1 goal')
 tests.push(
   {name:'a called duel',steps:[go,home,names,act('scrub pit duel0'),boast],check:c=>c.f.kept===1&&c.f.slights.tea0.wins===1&&c.f.banner==='Bring it home!'},
+  {name:'Oak binds Tinker to a return match',seed:2,steps:[go,home,act('scrub pit duel0 manage delegate home scrub pit nominate1 ribbon0 manage delegate')],
+    check:c=>c.f.last.pit.ours==='oak'&&c.f.last.pit.ribbons[0]===2&&c.f.slights.tea0.loss===1&&c.f.slights.tea0.ribbon},
+  {name:'the ribbon rests on the bench',seed:2,steps:[go,home,act('scrub pit duel0 manage delegate home scrub pit nominate1 ribbon0 manage sub choose1 on0 manage delegate')],
+    check:c=>c.f.last.pit.ours==='oak'&&c.f.last.pit.ribbons[0]===0&&!c.f.slights.tea0.ribbon},
   {name:'a win that tastes like a loss',steps:[go,home,names,act('scrub pit promiseFour'),boast],check:c=>c.f.wins===1&&c.f.thunder===-2&&c.f.burns.tea.score==='3–0'},
   ...[['cell','guile','barter'],['chart','lore','glass']].map(([past,skill,job])=>({
     name:job+' in the pit',steps:['path:past','path:past'+past,'path:train'+skill,'path:take'+job,go,home,act('scrub pit promiseClean')],

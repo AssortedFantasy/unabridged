@@ -9,7 +9,7 @@ import {pitActions,pressure,startNoise,chant,turnNoise} from './pit.mjs'
 
 const progress=g=>Math.min(remaining(g),left(g))
 const hero=g=>runners(g.teams[0]).find(x=>x.id==='me')
-const starRow=x=>nick(x.id)+' '+x.box.points+'pt · shots '+x.box.goals+'/'+x.box.shots+
+const starRow=x=>nick(x.id)+' · rating '+worth(x.box)+' · '+x.box.points+'pt · shots '+x.box.goals+'/'+x.box.shots+
   ' · pass '+x.box.passes+'/'+x.box.tries+' · '+x.box.assists+' assists · '+x.box.stops+' stops'
 const card=x=>full(x.id)+' · '+grades(x)+' · '+traits[x.trait].join(' · ')
 const half=g=>g.n===g.half?'Second half':g.n<g.half?'First half':'Second half'

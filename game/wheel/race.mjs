@@ -115,7 +115,7 @@ function final(c){
   }
   const order=sort(f,score),rank=order.indexOf('you')
   // Optional consumer wheelhouse reads the finish only when finishes rises.
-  if(mode==='pick')f.lastHeat={name:course.name,v:you.v,gap:score.you-Math.max(...order.filter(k=>k!=='you').map(k=>score[k])),heat:you.heat,spring:you.spring,x:you.x,behind:!!r.trailed,calls:r.calls.slice()}
+  if(mode==='pick')f.lastHeat={name:course.name,v:you.v,gap:score.you-Math.max(...order.filter(k=>k!=='you').map(k=>score[k])),heat:you.heat,spring:you.spring,x:you.x,behind:!!r.trailed,crossed:r.crossed,calls:r.calls.slice()}
   if(mode!=='back'&&mode!=='stock'&&(!f.records[k]||f.records[k].x<you.x)){
     f.records[k]={x:you.x,ghost:r.ghost,build:{...f.build},calls:r.calls}
     c.log('Personal best for '+course.name+'. '+you.x+' lengths before any steward’s adjustment.')
@@ -226,6 +226,12 @@ export function race(c,add){
     r.ghost.push(result.x)
     r.calls.push(m)
     const front=sort(f,row(f,r))[0]
+    // A dead heat belongs to the home boat. Only a genuine deficit at
+    // the end of a sector counts for the Loose Axle's comeback ticket.
+    if(r.mode==='pick'){
+      if(front!=='you')r.trailed=true
+      r.crossed=rowBefore!=='you'&&front==='you'
+    }
     if(result.wreck){
       r.wrecks++
       c.log('The boat squats down like a dog on a hot road. A blur of arms. Fast hands on the lifting bar. You are moving again.')

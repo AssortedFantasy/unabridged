@@ -1,3 +1,5 @@
+import {position} from './play.mjs'
+import {score} from './board.mjs'
 const enter=['go:green','go:vine','go:free','go:spire','go:draughtsCourt']
 const a=s=>s.split(' ').map(k=>'draughts:'+k)
 const play=(line,prefix='push')=>Array.from(line,m=>'draughts:'+prefix+m)
@@ -7,6 +9,13 @@ const pearl=[enter,a('meetpearl'),play('57373535')]
 const door=[pearl,a('stairs name billdoor peek'),pair('35353535')]
 const printRoute=line=>line.split(' ').flatMap(m=>['cards:rvpair'+m[0],'cards:rvland'+m[1]])
 export const tests=[
+  {name:'reconsider a narrow loss without rewriting it',steps:[enter,a('meetpearl'),play('24242131'),
+    a('study review practice save earlier again2 retract again2 again0 again3 again0')],
+    check:c=>c.f.games===1&&c.f.records.pearl.loss===1&&!c.f.records.pearl.win&&c.count('coin')===12&&
+      score(position(c.f.last))==='9–10'&&score(position(c.f.study.practice.boards[0]))==='5–4'},
+  {name:'the downstairs board stays on file',steps:[door,a('out study keep drawer look1 practice save'),
+    pair('535'),a('retract both5 leavePractice')],
+    check:c=>c.f.games===3&&c.f.study.name==='Fay the Tanner'&&c.f.study.original===c.f.kept.linked.boards[1].line},
   {name:'a reply for Pearly’s father',steps:[enter,a('study puzzle7 set4 set2 close out askPearl'),
     'go:spire','go:free','go:vine',a('seeBunt endBunt'),'go:free','go:spire','go:draughtsCourt',a('meetpearl bunt push1')
   ],check:c=>c.f.game.seen&&c.done('draughts:keys')},

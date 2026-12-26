@@ -140,8 +140,8 @@ function hauls(c,add){
   if(!t.loaded&&c.at===from){
     for(const fast of [false,true]){
       const time=fast?hours-3:hours
-      add(fast?'rush':'load',fast?'Take the express rate':'Load the cart',{hours:1,hint:time+' hours after loading. '+(pay+(fast?6:0))+' coin. Carry to '+c.place(to).name+'.',disabled:!a||a.id!==t.id?'Bring '+p.name+' on the halter.':!ready(a)?'Rest and feed your partner.':burden(c,a)<weight?'Capacity has fallen below '+weight+'.':fast&&traits(p)[3]+c.trait('speed')<5?'Need foot and speed totalling 5.':''},()=>{
-        Object.assign(t,{loaded:true,end:c.hour+1+time,rush:fast})
+      const load=add(fast?'rush':'load',fast?'Take the express rate':'Load the cart',{hours:1,hint:time+' hours after loading. '+(pay+(fast?6:0))+' coin. Carry to '+c.place(to).name+'.',disabled:!a||a.id!==t.id?'Bring '+p.name+' on the halter.':!ready(a)?'Rest and feed your partner.':burden(c,a)<weight?'Capacity has fallen below '+weight+'.':fast&&traits(p)[3]+c.trait('speed')<5?'Need foot and speed totalling 5.':''},()=>{
+        Object.assign(t,{loaded:true,end:c.hour+load.hours+time,rush:fast})
         c.log('You line the cart with clean straw and tie down the '+goods+'. '+waybill(c))
       })
     }

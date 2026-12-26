@@ -3,7 +3,7 @@
 // only through explicit donations. Six weeks last six normal game hours.
 import {all} from './drove.mjs'
 import {cap} from './graze.mjs'
-import {room,chosen,ready} from './base.mjs'
+import {room,chosen,ready,breeds,fields} from './base.mjs'
 import {adopt} from './stock.mjs'
 
 const villages=['Sparrow Cut','Well Head','Winter doors']
@@ -18,8 +18,8 @@ const turns=[
 ]
 const projects=[
   ['Open the cobbler’s shop','Give one extra on transfers from now on, without taking it from the sender.','A boy comes in with a size nine foot and goes out with size ten boots. “For the wool,” says the cobbler. Now every driver has two pairs.'],
-  ['Sink the warm well','Well Head gains 1 each future week.','A thread of steam goes up like a root growing the wrong way. All along the well shaft the grass starts growing again.'],
-  ['Roof the winter houses','The doors save 1 on each future negative week.','The first roof goes on at night. In the morning a woman opens her door, looks up and sits down very suddenly on the step.']
+  ['Sink the warm well','Well Head gains 1 each week, starting now.','A thread of steam goes up like a root growing the wrong way. All along the well shaft the grass starts growing again.'],
+  ['Roof the winter houses','The doors save 1 in bad weeks, starting now.','The first roof goes on at night. In the morning a woman opens her door, looks up and sits down very suddenly on the step.']
 ]
 export const winterInit=()=>({winter:null,winterBest:null,promises:[false,false,false],writ:'',ward:-1,wardDay:0,lot:0,farmer:false})
 const plus=n=>n>0?'+'+n:String(n)
@@ -51,7 +51,7 @@ export function winterScene(c){
   const ahead=w.order.slice(w.round+1).map((v,j)=>turns[v][0]+' · '+values(vector(w,w.round+1+j)))
   return [event(w)[0]+' · week '+(w.round+1)+'/6 · '+(3-touched(w))+' crews ready · '+w.aid+' relief · '+w.debt+' borrowed.',
     'Stores now · '+values(w.food)+'\nWeather · '+values(vector(w))+'\nAt close · '+values(report(w)),
-    'Built · '+list(w.built)+'. '+(w.help?info:''),
+    'Built · '+list(w.built)+'. '+(w.limit?'Transfer limit '+w.limit+'. ':'')+(w.help?info:''),
     w.forecast?'Ahead\n'+ahead.join('\n'):ahead.length?'Next · '+ahead[0]:'Last week.'].filter(Boolean).join('\n\n')
 }
 function begin(c,hard){
@@ -83,6 +83,14 @@ function finish(c,w){
 }
 const snapshot=w=>({food:w.food.slice(),built:w.built.slice(),used:w.used.slice(),aid:w.aid})
 function round(c,add,w){
+  const limit=w.limit||3
+  if(w.food.some((v,i)=>v>1&&!w.used[i])){
+    const next=limit===3?1:limit+1
+    add('loadlimit','Change transfer limit · '+limit+' → '+next,{hours:0,group:'Carters',hint:'Move up to this much per trip for the rest of this week. Cycle 1, 2, 3. No crew needed.'},()=>{
+      w.limit=next
+      c.log('Marn moves the chalk mark on the side of the cart. Limit '+next+'.')
+    })
+  }
   for(const i of [0,1,2]){
     if(w.used[i])continue
     const group=villages[i]+' · '+w.food[i]+' stores'
@@ -91,7 +99,7 @@ function round(c,add,w){
       c.log(sites[i]+' · '+title+'. At close · '+values(report(w))+'.')
     })
     if(!w.used.some(label=>label.startsWith('Gather')))take('cutmeal','Gather at '+sites[i]+' · +4','Use the shared scythe for the week.',()=>{w.food[i]+=4})
-    const size=Math.min(3,w.food[i]),gain=size+Number(w.built[0])
+    const size=Math.min(limit,w.food[i]),gain=size+Number(size>0&&w.built[0])
     for(const j of [0,1,2])if(j!==i)take('givefeed'+j,sites[i]+' → '+sites[j]+' · '+size+' for '+gain,'Move stores this week. The receiving crew can still work.',()=>{
       w.food[i]-=size;w.food[j]+=gain
     },size?'':'No stores.')
@@ -110,7 +118,7 @@ function round(c,add,w){
   })
   const v=report(w),lost=v.reduce((n,x)=>n+Math.max(0,-x),0)
   add('endweek','End week '+(w.round+1)+(lost?' · borrow '+lost:' · no loan'),{group:'Table',hint:(3-touched(w))+' crews will rest. '+(lost?'No winter prize with loans.':'Keep all unused stores.')},()=>{
-    w.debt+=lost;w.food=v.map(x=>Math.max(x,0));w.round++;w.history=[];w.used=['','',''];w.given=false
+    w.debt+=lost;w.food=v.map(x=>Math.max(x,0));w.round++;w.history=[];w.used=['','',''];w.given=false;w.limit=0
     if(closed(w))finish(c,w)
     else c.log((lost?'The dealer lends '+lost+' feed. ':'')+event(w)[2])
   })
@@ -150,9 +158,10 @@ function services(c,add){
     f.sickDay=c.day;for(const x of f.herd){x.ail='';x.shape=Math.min(6,x.shape+1)}
     c.log('Each woman has a pennyworth of oil and a bit of a blanket. They have nearly a thousand years of practice between them.')
   })
-  if(!f.farmer&&c.done('ranch:winter'))for(const [i,k,name] of [[0,'peatface','Black muzzle'],[1,'runner','Rain duck'],[2,'white','Abbey White']]){
+  if(!f.farmer&&c.done('ranch:winter'))for(const [i,k] of ['peatface','runner','white'].entries()){
     if(!f.promises[i])continue
-    add('winterstock'+i,'Accept a '+name,{group:'One animal in return',hint:'Choose only one. Completing other shops opens other choices.',disabled:room(f)?'':'No spare stall.'},()=>{
+    const b=breeds[k],goods=b.goods.map(x=>c.item('ranch'+x).name).join(', ')
+    add('winterstock'+i,'Accept '+b.name+' · '+b.kind,{group:'One animal in return',hint:fields[b.land]+' · '+b.ration+' feed a night · '+goods+'. Choose only one. Other shops open other choices.',disabled:room(f)?'':'No spare stall.'},()=>{
       f.farmer=true;c.move('ranchYard');adopt(c,k)
       c.log('The animal comes in with her own little bag of feed. One of the children has tucked in a small letter asking you to write.')
     })

@@ -39,7 +39,12 @@ export function simulate(g,m){
   const a=copy(g.b),t=a.t
   if(m.i!==m.j)[a.hand[1][m.i],a.hand[1][m.j]]=[a.hand[1][m.j],a.hand[1][m.i]]
   a.first=m.turn
+  // These are consecutive plays. A tax, gift or exchange on the first
+  // card can change which fares are possible for the second.
+  const funds=[]
   for(const side of [a.first,1-a.first]){
+    funds[side]=a.brass[side]
+    if(m.pay[side]&&funds[side]<toll(a))return {funds,blocked:hands[side]+' has '+funds[side]+' brass at boarding. Cancel its fare or change the pair.'}
     board(a,side,{i:m.i,lane:side?rear(g,t,m.l):m.l,pay:m.pay[side]})
   }
   const lane=cur(a),sums=totals(a)
@@ -48,7 +53,7 @@ export function simulate(g,m){
   const pardon=!hit&&g.stay
   const text=boats[lane]+' '+sums.join('–')+' · '+(hit?'safe':pardon?'pardon':'miss')+(g.plan[t]==='fleet'?' ('+occupied+' paired)':'')
   sail(a)
-  return {b:a,hit,pardon,text}
+  return {b:a,hit,pardon,text,funds}
 }
 export function advance(g,m){
   const {b,hit,pardon,text}=simulate(g,m)
@@ -73,7 +78,7 @@ export function voyageScene(g){
   const b=g.b,t=b.t
   if(g.panel==='rules')return [
     'Nine bells. Pick a pair, then a ferry for the face. The back goes to the indicated ferry in the cycle Oak → Ash → Elm → Oak. They board in the order shown, then the sailing ferry faces inspection. A change of departure by a card counts. Wakes happen after the inspection.',
-    'Only safe crossings count towards this passage. Normal card scoring still awards brass and affects cards that read the score. Paying boosts one side by 2 before its effects. A cut exchanges two backs permanently, keeping the new pairings in hand.',
+    'Only safe crossings count towards this passage. Normal card scoring still awards brass and affects cards that read the score. A fare adds 2 power before that card takes effect. The first card can give or take the brass needed by the second. A cut exchanges two backs permanently, keeping the new pairings in hand.',
     'The ferry choices preview the exact result and the next departure. You can rewind even after bell nine until you sign for the voyage. The two hands and both brass purses are yours.',
     modes[b.mode].join(' · ')
   ].join('\n\n')
@@ -82,7 +87,7 @@ export function voyageScene(g){
   const intro=g.parcels?g.letter:cases[g.key].title+' · '+g.safe+'/'+g.target+' safe'
   if(t===9)return intro+'\n'+g.played.map((x,i)=>(i+1)+'. '+x.text).join('\n')+'\n'+(g.parcels?'Register the route, rewind or scrap the run.':g.safe>=g.target?'Passage earned. Sign or rewind.':'Missed the passage. Rewind or sign to finish.')
   const pair=g.i===null?'':b.hand.map((h,i)=>{
-    const id=h[i?g.j:g.i];return hands[i]+' · '+face(id)+' · '+desc(id)
+    const id=h[i?g.j:g.i];return hands[i]+(g.pay[i]?' (+2)':'')+' · '+face(id)+' · '+desc(id)
   }).join('\n')+'\n'
   return intro+' · Bell '+(t+1)+'/9\n'+label(g,t)+' · '+twistName[g.twist[t]]+' · '+hands[g.turn]+' first'+
     '\n'+read(b)+'\n'+pair+'Brass '+b.brass.join('–')+' · score '+b.score.join('–')+' · cuts '+g.cuts+(g.stay?' · pardons '+g.stay:'')+' · '+modes[b.mode][0]+
@@ -108,17 +113,20 @@ export function voyageActions(c,add,g,finish,out){
       button('pair'+i,face(id)+' / '+face(back),()=>{g.i=i;g.j=i},desc(id)+' / '+desc(back),'Choose a pair')
     })
   }else{
+    const payable=[false,false]
     for(const l of lanes){
       const m=choice(g,l),p=simulate(g,m)
-      const after=p.b.t<9?' · next '+boats[cur(p.b)]+' '+totals(p.b).join('–'):''
+      for(const side of [0,1])if(p.funds[side]>=toll(b))payable[side]=true
+      const after=p.b?.t<9?' · next '+boats[cur(p.b)]+' '+totals(p.b).join('–'):''
       add('rvland'+l,boats[l]+' / '+boats[rear(g,b.t,l)],{hours:0,group:'Board face / back',
-        hint:p.text+after+' · brass '+p.b.brass.join('–')},()=>{
+        disabled:p.blocked||'',hint:p.blocked?'':p.text+after+' · brass '+p.b.brass.join('–')},()=>{
         advance(g,m);c.log('Bell '+g.b.t+'. '+p.text+'.')
       })
     }
     button('hand','Reselect the pair',()=>clear(g))
-    for(const side of [0,1])if(b.brass[side]>=toll(b)){
-      button('pay'+side,(g.pay[side]?'Cancel fare · ':'Pay '+toll(b)+' for +2 · ')+hands[side],()=>{g.pay[side]=!g.pay[side]},'Spend only on boarding.')
+    for(const side of [0,1])if(g.pay[side]||payable[side]){
+      button('pay'+side,(g.pay[side]?'Cancel fare · ':'Pay '+toll(b)+' for +2 · ')+hands[side],()=>{g.pay[side]=!g.pay[side]},
+        b.brass[side]<toll(b)&&payable[side]?'Funded by the first card.':'Spend only on boarding.')
     }
     if(g.free)button('turn','Let '+hands[1-g.turn].toLowerCase()+' board first',()=>{g.turn=1-g.turn})
     if(g.cuts)b.hand[1].forEach((id,j)=>{

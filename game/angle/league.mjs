@@ -107,7 +107,7 @@ export function league(c,add){
     })
   }
   const until=(event(c.hour)+1)*144-c.hour
-  add('next','Camp until '+season[(turn(c.hour)+1)%4],{hours:until,hint:'Pass '+until+'h. Time passes everywhere. Any match will close.'},()=>{
+  add('next','Camp until '+season[(turn(c.hour)+1)%4],{scheduled:true,hours:until,hint:'Pass '+until+'h. Time passes everywhere. Any match will close.'},()=>{
     c.log('The stewards let you share their tent. You put in some time unpicking the old dates on the ribbons.')
   })
 }

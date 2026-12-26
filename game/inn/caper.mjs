@@ -132,6 +132,38 @@ const landings=[
   ['high','The snow guard','A promise to put the moon back over the pass.','The king borrowed the moon for a hunt. In the tent where he slept a white disk shudders under a cloth.','rope','inn:bell','Jaw lifts the moon with the aid of a sling and the bells give tongue for miles around.','You reel her out like a kite. There is a long silence as people check to see if she’ll stay up.']
 ]
 const patron=c=>landings[c.f.route]
+// Each household can supply two others. second travels alongside route.
+// Once the first jar opens, sponsor keeps the goods safe through a seizure.
+// Completed pairs become permanent two-way carriers, independent of the flag.
+const trades=[
+  {2:['boot trees','A cutter listens at the trunk. “This one wants to be a ship.” He puts the whole stand at the widow’s disposal.'],
+   3:['oak galls','A child fills a little sack with oak apples. Each one, she says, has a letter inside. The grown-ups know how to get the ink out.']},
+  {0:['old colours','The youngest lays the company colours on the table. “I’d sooner see those wrapped round a warm pair of feet.”'],
+   5:['harvest rope','They twist a rope out of the stubble, passing the free end down the line until it reaches a field where it is already night.']},
+  {4:['lamp oil','The widow pours out her last keg of lamp oil. “I used to keep one burning for him. Let him find me by all the lights of the town.”'],
+   1:['ship’s biscuit','One thing the sea has never taken from her is her appetite. She sends six dozen biscuits with orders to soak them first.']},
+  {4:['casks of oil','She taps a little cask behind the counter. A drop of oil quivers on the lip. She has saved enough, she says, to see a whole street home.'],
+   5:['barrel hoops','The cooper’s child undoes the rope hoops on a hundred casks. They have held in a good deal more than the moon.']},
+  {3:['lampblack','The girls hold a saucer over each lamp. A little water, a little gum and the whole city can write by its own light.'],
+   0:['work aprons','One by one they take off their thick work aprons. “We’d better have those back. With pockets.”']},
+  {1:['field bread','The guard open their packs. Each loaf has a hole through it for the sling. You thread the loaves on an arm.'],
+   2:['sledge runners','In the moonlight a pair of sledge runners cast a single shadow. The guard turn them keel up and there is the start of a boat.']}
+]
+const destination=(c,i)=>landings[i][1]+' at '+c.place(landings[i][0]).name
+function pack(c,add){
+  const f=c.f
+  if(f.route<0||f.sponsor>=0)return
+  const i=f.route
+  for(const key in trades[i]){
+    const j=Number(key)
+    if(f.delivered.includes(j)||f.second===j)continue
+    const extra=f.plan!=='cloak'&&!covered(f)
+    job(add,'pair'+j,'Also carry · '+landings[j][1],c.place(landings[j][0]).name+'. First stop supplies '+landings[j][4]+'. '+(extra?'Two jars add 1 suspicion. ':'Second jar hidden. ')+forecast(c,i,c.done(landings[i][5]),true)+' Finish both for a permanent ride.',()=>{
+      f.second=j;c.log('Two jars in one sling. The voices start trading addresses. '+jobJournal(c))
+    },{group:'Second jar'})
+  }
+  if(f.second>=0)job(add,'single','Carry just one jar','Leave the second promise here.',()=>{f.second=-1;c.log(jobJournal(c))},{group:'Second jar'})
+}
 export function jobScene(c){
   const f=c.f
   if(f.raid)return ship(f.raid)
@@ -159,7 +191,8 @@ export function jobJournal(c){
     if(f.risk>=5)return 'Recover the cargo at the Last Court.'
     if(f.route===-1)return 'Choose a promise at the private table in the Firkin.'
     const [at,title,desc,,,mark]=patron(c)
-    return title+' at '+c.place(at).name+'. '+desc+' '+(c.done(mark)?'A friend can help.':'Bring '+patron(c)[4]+'.')+' '+forecast(c,f.route,c.done(mark))
+    const goods=f.sponsor>=0?'Carrying '+trades[f.sponsor][f.route][0]+' from '+landings[f.sponsor][1]+'.':c.done(mark)?'A friend can help.':'Bring '+patron(c)[4]+'.'
+    return title+' at '+c.place(at).name+'. '+desc+' '+goods+' '+forecast(c,f.route,c.done(mark),f.second>=0)+(f.second>=0?' Then '+destination(c,f.second)+'.':'')
   }
   if(f.phase===4)return 'Ask after the last little passenger behind the settle.'
   if(f.phase===5)return returned(c)?'Call the old company at the Firkin’s private table or look for the shield bearer on Brackenford Green or at Saint Orra’s Keep.':
@@ -180,22 +213,31 @@ function board(c,add){
   })
 }
 const covered=f=>f.plan==='copies'&&f.delivered.length<2
-function risk(c,i,help){
+function risk(c,i,help,double){
   if(covered(c.f))return 0
-  return help||c.f.plan==='papers'||c.job==='ford'||i<2||c.trait('sail')>=2?1:2
+  const base=help||c.f.plan==='papers'||c.job==='ford'||i<2||c.trait('sail')>=2?1:2
+  return base+(double&&c.f.plan!=='cloak'?1:0)
 }
-function forecast(c,i,help=false){
+function forecast(c,i,help=false,double=false){
   if(c.f.delivered.length===5)return 'Last delivery clears suspicion.'
-  const next=c.f.risk+risk(c,i,help)
+  const next=c.f.risk+risk(c,i,help,double)
   return 'Suspicion '+c.f.risk+' → '+next+(next>=5?' · boat seized.':'.')
 }
 function deliver(c,help){
   const f=c.f,[,,,story,,,line,closing]=patron(c)
-  const change=risk(c,f.route,help)
-  f.risk+=change;f.delivered.push(f.route);f.route=-1
+  const change=risk(c,f.route,help,f.second>=0),i=f.route
+  f.risk+=change;f.delivered.push(i);f.route=-1
   if(f.plan==='public')c.give('coin',4)
   c.xp(help?'heart':'craft',2)
   c.log(story+'\n\n'+(help?line:closing)+(f.delivered.length===6?' Suspicion cleared.':' Suspicion +'+change+'.')+(f.plan==='public'?' Subscribers pay 4 coin.':''))
+  if(f.second>=0){
+    f.sponsor=i;f.route=f.second;f.second=-1
+    c.log(trades[i][f.route][1]+' Next stop · '+destination(c,f.route)+'. Supplies aboard.')
+  }else if(f.sponsor>=0){
+    f.carriers.push([f.sponsor,i])
+    c.log('The first return load goes back in a cart with a seat beside the driver. Ride either way between '+c.place(landings[f.sponsor][0]).name+' and '+c.place(landings[i][0]).name+' whenever you like.')
+    f.sponsor=-1
+  }
   if(f.delivered.length===6){
     f.phase=4;f.risk=0;c.mark('cover','Kept six promises on the King’s behalf');c.give('innFlag')
     c.log('The last jar breaks along its seam like a ripe fruit. All over the river boats are lowering their flags to you. You have the freedom of the water. Back at the Firkin there is still one small voice behind the settle.')
@@ -223,9 +265,10 @@ export function jobActions(c,add){
   }
   else if(f.phase===2)board(c,add)
   else if(f.phase===3&&f.risk<5){
+    pack(c,add)
     landings.forEach(([at,title,desc,,,mark],i)=>{
-      if(!f.delivered.includes(i)&&f.route!==i)job(add,'promise'+i,title,c.place(at).name+'. '+desc+' '+(c.done(mark)?'With help · ':'')+forecast(c,i,c.done(mark)),()=>{
-        f.route=i;c.log(jobJournal(c))
+      if(!f.delivered.includes(i)&&f.route!==i)job(add,'promise'+i,title,c.place(at).name+'. '+desc+' '+(c.done(mark)?'With help · ':'')+forecast(c,i,c.done(mark))+(f.sponsor>=0?' Give up the return load and ride.':f.second>=0?' Unpack both jars first.':''),()=>{
+        f.route=i;f.second=-1;f.sponsor=-1;c.log(jobJournal(c))
       })
     })
     const chart=f.path.reed===3&&f.branch.reed===0&&f.chartDay!==c.day
@@ -279,8 +322,17 @@ export function jobRoad(c,add){
   }
   if(f.phase===3&&f.risk<5&&f.route>=0&&patron(c)[0]===c.at){
     const [,title,,hint,material,mark,line]=patron(c)
-    job(add,'keep','Keep the promise · '+title,hint+' '+forecast(c,f.route),()=>deliver(c,false),{hours:2,cost:{[material]:1}})
-    if(c.done(mark))job(add,'aid','Ask for help · '+title,line+' '+forecast(c,f.route,true),()=>deliver(c,true),{hours:1})
+    const supplied=f.sponsor>=0
+    job(add,'keep','Keep the promise · '+title,(supplied?'Use the '+trades[f.sponsor][f.route][0]+'. ':hint+' ')+forecast(c,f.route,false,f.second>=0),()=>deliver(c,false),{hours:2,cost:supplied?{}:{[material]:1}})
+    if(c.done(mark))job(add,'aid','Ask for help · '+title,line+' '+forecast(c,f.route,true,f.second>=0),()=>deliver(c,true),{hours:1})
+  }
+  for(const pair of f.carriers){
+    const side=pair.findIndex(i=>landings[i][0]===c.at)
+    if(side<0)continue
+    const j=pair[1-side],at=landings[j][0],load=trades[pair[0]][pair[1]][0]
+    job(add,'carrier'+j,'Ride to '+c.place(at).name,'On the '+load+' cart. Free in either direction.',()=>{
+      c.move(at);c.log('The driver taps the board beside her. “Still got your seat.” A hundred little voices rattle in the spokes all the way to '+c.place(at).name+'.')
+    },{group:'Household carriers',hours:1})
   }
   if(f.phase===5&&(['knMarch','ruin'].includes(c.at)||returned(c)&&c.at==='green'))job(add,'look','Look for the little shield bearer','The girl in your collar knows his name.',()=>found(c),{hours:1})
   if(f.fox&&c.at==='woods'&&f.hunt!==c.day)job(add,'hunt','Follow the six-footed cub','Recover a trinket once a day.',()=>{

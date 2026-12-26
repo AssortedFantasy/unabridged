@@ -182,7 +182,7 @@ export default {
     angMoon:{slot:'charm',tags:'star',traits:{spirit:2,focus:1}},
     angBell:{slot:'offhand',tags:'bell',traits:{heart:1,sail:2}}
   },
-  id:'angle',title:'Nine Reaches of the Orr',items,places,init,scene,actions,tests,
+  id:'angle',title:'Nine Reaches of the Orr',items,places,init,scene,actions,tests,needs:['exchange'],
   guide:{at:'quay',text:'Take the steps to Penny’s Chair. Build a rod, follow the salmon home or fish the whole Orr for four ribbons.'},
   after(c,a,old){
     const f=c.f

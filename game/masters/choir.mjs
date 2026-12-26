@@ -15,7 +15,9 @@ export function choirScene(f){
 }
 function duet(c,k){
   const f=c.f,plate=current(f)
-  const board=k===2?f.board:boards[people[plate.opponent].board]
+  // A suspended rehearsal keeps its own fairs, paste and crossings, even if
+  // the player recuts those pairs in place at the bench before resuming.
+  const board=k===2?structuredClone(f.board):boards[people[plate.opponent].board]
   const swapped={...board,men:board.men.slice(3).concat(board.men.slice(0,3))}
   const p=people[11],m=seat({...p,rack:plate.types.slice(0,3)},k===0?plate.types.slice(3):f.rack,swapped)
   m.home=c.at;m.ghost=plate;m.original=k===0

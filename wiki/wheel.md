@@ -89,7 +89,7 @@ Visit [The Loose Axle](wheelhouse.md) from Rimhaven. Managing a solvent shift op
 
 You can also qualify on any ground for the long trawl. Qualify on three different grounds or serve the number office to enter the parlour race. Qualifying there recruits Cal and wins a betting envelope.
 
-The bookmaker aboard the Loose Axle takes bets on single heats and fishing runs. Serving all four icehouse customers or winning six different bookmaker conditions opens a private berth in **Choose a running mate**. Copy your current rig and name the second skipper. Refit your own ship separately afterwards. The copy keeps its fittings and trim without crew or driving style bonuses.
+The bookmaker aboard [the Loose Axle](wheelhouse.md) takes bets on single heats and fishing runs. A comeback means ending a sector behind another ship and winning the heat. After three different successful conditions, look for the clerk’s wager on a change of lead in the last sector. Serving all four icehouse customers or winning six different bookmaker conditions opens a private berth in **Choose a running mate**. Copy your current rig and name the second skipper. Refit your own ship separately afterwards. The copy keeps its fittings and trim without crew or driving style bonuses.
 
 ### Mr Loft’s house
 
@@ -148,7 +148,7 @@ With your original boat, ordinary driving, no crew, Don and cotton, you can catc
 - Orchard nets. Run and release, ride and cross, wind both, wind and ride, brake and ride.
 - Narrow Water. Run both, run and release, brake both, run both, brake and run, run and ride.
 
-Three different tags open Narrow Water. The last fish there is the house sturgeon. Approach with a gap of three to five lengths.
+Three different tags open Narrow Water. The last fish there is the house sturgeon. Approach with a gap of three to five lengths. Entering its house and joining the Pins’ front steps on the road earn separate deeds.
 
 ### Tilt routes
 

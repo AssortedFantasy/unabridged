@@ -77,7 +77,7 @@ From the boathouse go to **The four locks**. No fencing required. Take two punts
 
 A sabre equipped on Nail Row in [Stoke](fire.md) earns extra coin and blade practice for completing bouts. A pupil who completes the whole circuit unlocks the Six Boards company in [the war of the unpaid dead](host.md).
 
-On the floating boards, bring a skater from [Cutwater Ice Club](doubles.md) after passing Sunday school. They follow your last performance on repeat and the two of you can change boards freely. Your last winning near plank can in turn teach the club a new line.
+After passing Sunday school, bring your last partner from [Cutwater Ice Club](doubles.md) to the floating boards. They follow your last performance on repeat and you can change boards freely. In a relay the opening skater comes. A regular partner knows a special move you can call for, determined by your choice off the ice. At the club either plank from your last win can teach a new line.
 
 | Skate | Drill |
 |---|---|

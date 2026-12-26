@@ -23,6 +23,8 @@ export const tests=[
     'wear:mastersBaton',a('glasshouse trumpet hit1 trumpet')],
     check:c=>c.done('masters:conductor')&&c.f.match.forecast[1]&&c.f.savedPlate.opponent===0},
   {name:'lesson, resume and short shots',steps:[door,a('lesson swap2 swap0 rules close hit1 leave @free @mastersSmoke resume'),play([-2,1,-1,2,-2])],check:c=>c.f.games===1&&c.f.stock.includes('gilt')},
+  {name:'recut a fair during choir rehearsal',steps:[lesson,a('@mastersClub club2 echo glasshouse leave @mastersSmoke @mastersBench carve fairs pair2 pin4 pin11 resume')],
+    check:c=>c.f.board.fair.slice(0,2).join()==='4,11'&&c.f.match.t.board.fair.slice(0,2).join()==='3,9'},
   {name:'treble with plain clay',steps:[door,'go:mastersClub',league],check:c=>c.done('masters:treble')&&c.has('mastersMoth')},
   {name:'seven hours',steps:street,check:c=>c.f.day&&c.f.clean.length===7&&c.has('mastersLamp')&&c.has('mastersHour')&&c.has('mastersStrip')},
   {name:'borrow and undo',steps:[lesson,a('back hour1 loanclay flick2 undo quit hour0 flick1 flick1 wind coach coach')],check:c=>c.f.solved.includes(0)&&!c.f.clean.length},

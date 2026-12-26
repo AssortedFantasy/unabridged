@@ -30,7 +30,7 @@ function show(e,r){
   return [m.name+' · Exchange '+(r.i+1)+'/'+m.turns+' · '+tally(r),
     m.goal,
     ...boards.map((d,i)=>names[i]+' · '+(i===me?'You':r.crew.name+' uses '+e.moves[move][0]+(want!==move?' (tired)':''))+' vs '+e.circuit[d.id].name+' · '+e.moves[foes[i]][0]+' · tide '+signs(wave[i])+'\n'+boardState(d)),
-    'Calls '+r.calls+' · Rail rescues '+r.rail+(r.quick?' · Quick feet':'')+' · −4 on either board is overboard.',
+    'Calls '+r.calls+(r.crew.sign?' · '+r.crew.name+' knows '+e.moves[r.crew.sign][0]:'')+' · Rail rescues '+r.rail+(r.quick?' · Quick feet':'')+' · −4 on either board is overboard.',
     r.help?'\n'+directions+'\nDrill · '+line(e,r.crew.pattern)+'\nTides near / far · '+m.weather.join(' / '):''
   ].filter(Boolean).join('\n')
 }
@@ -66,7 +66,7 @@ function end(c,r){
   p.won[r.id]=true;c.mark(marks[r.id],m.name+' on the old channel')
   c.log(m.end);c.xp('blade',2)
   if(r.id==='lesson'){
-    c.log('Your winning steps are on the alder board. At Cutwater Ice Club in the Pale Reach a partner can follow their strokes on the ice.')
+    c.log('Fia chalks a line down an alder board. On the left she writes the strokes of the near fencer, on the right those of the far. “Take it up to Cutwater Ice Club in the Pale Reach. They can skate either half.”')
   }else if(r.id==='return'){
     c.give('listsFoil');c.give('coin',12)
     c.log((r.answered.every(Boolean)?'Both fathers return the old salute.':'Your chalk has marked the same place on both men.')+' Fia looks down at her feet, bare of any shadow. “There were two of us. So who have I been standing on?”\n\nThe fathers have made a foil out of river grass for you. They also hand you two purses of six coin, each perfectly certain the other has forgotten to pay.')
@@ -97,16 +97,24 @@ function fight(c,add,e,r){
     r.cross=!r.cross;c.log(r.cross?'You signal a crossing.':'You hold your side.')
     if(r.order&&preview(e,r).want!==preview(e,r).move){r.order='';c.log('Too tired for the call now. You take it back.')}
   })
-  if(r.calls)for(const k of ['cut','butt','heave','turn','rest']){
+  if(r.calls)for(const k of ['cut','butt','heave','turn','rest',...(r.crew.sign?[r.crew.sign]:[])]){
     const [name,cost,,,,,,hint]=e.moves[k]
     if(r.order===k)continue
     add('call'+k,'Call for '+name,{hours:0,group:support,disabled:boards[side].air<cost?'Partner needs '+cost+' breath.':'',hint:hint+' Spend a call when you attack.'},()=>{
-      r.order=k;c.log('You show your partner the sign for '+name+'.')
+      r.order=k;c.log(k===r.crew.sign?iceSigns[k]:'You show your partner the sign for '+name+'.')
     })
   }
   if(r.order)add('uncall','Return to the drill',{hours:0,group:support},()=>{r.order='';c.log('The sign passes.')})
   add('pairRules',r.help?'Fold the bill':'Show rules and tide table',{hours:0,group},()=>{r.help=!r.help;c.log('The bill is printed on sailcloth.')})
   add('pull','Pull in the boards',{hours:0,group,hint:'Concede this attempt only.'},()=>{c.f.reach.run=null;c.log('Back to the bank with both planks.')})
+}
+const iceSigns={
+  arch:'“I’m the light end,” says Sedge. She takes two steps back for the jump.',
+  coil:'A bowline drops neatly about a wrist. There is no slack in Sedge’s end.',
+  toll:'Jory watches the other blade in the water. “I can see him start to think about it.”',
+  staff:'Jory lays his bell against the shaft. A long, low note goes up the river.',
+  mill:'Tal flicks the blade round. “Midge taught me this one. You can tell her I said so.”',
+  slip:'“Watch the first crack,” Tal calls. “That’s all the room you need.”'
 }
 function enter(c,e,id,race){
   const f=c.f,p=f.reach,crew=mate(c,e)

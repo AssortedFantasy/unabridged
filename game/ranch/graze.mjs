@@ -122,8 +122,8 @@ export function fieldsMenu(c,add){
   else for(const n of [1,3,7,14])add('watch'+n,'Book '+n+(n===1?' night':' nights'),{hours:0,group:'Night watch',hint:'Until the next '+n+' midnights, even away. No money or bag supplies taken.'},()=>{
     f.watch=n;c.log('A red mark against each date on the slate. The first hand will come to work tonight.')
   })
-  add('sleep','Work to midnight',{hours:due(c)-c.hour,hint:f.watch?'Resolve a booked night.':'Time passes. Book a watch for growth and grazing.'},()=>c.log('The gate chain swings as the animals go past it. A lamp moves up the hill.'))
-  if(f.watch>1)add('pass','Stay through the watch',{hours:due(c)-c.hour+(f.watch-1)*24,hint:'Pass the whole booked period everywhere, even if feed runs short.'},()=>c.log('One day it is Sunday and the next time you look up at the weathervane it is Sunday again.'))
+  add('sleep','Work to midnight',{scheduled:true,hours:due(c)-c.hour,hint:f.watch?'Resolve a booked night.':'Time passes. Book a watch for growth and grazing.'},()=>c.log('The gate chain swings as the animals go past it. A lamp moves up the hill.'))
+  if(f.watch>1)add('pass','Stay through the watch',{scheduled:true,hours:due(c)-c.hour+(f.watch-1)*24,hint:'Pass the whole booked period everywhere, even if feed runs short.'},()=>c.log('One day it is Sunday and the next time you look up at the weathervane it is Sunday again.'))
   add('reserve',f.reserve?'Graze to the roots':'Hold back two grass',{hours:0,group:'Feed',hint:'Leaving two grass protects soil. Off-field rations come from the manger.'},()=>{
     f.reserve=!f.reserve;c.log(f.reserve?'You raise the bottom rail. The sheep grumble about it.':'You let the stock at the short grass.')
   })

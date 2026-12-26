@@ -52,6 +52,8 @@ Spare materials such as a feather, silk or a piece of hardwood can replace a tac
 
 ## Connections
 
+Take whole fish to [the Twelve Yards](exchange.md). With wood and salt, a pair of catches or one catch and one ordinary fish makes two Kipper barrels. Check the sale price before giving up the fillets of a large fish.
+
 Scoop perch fry from a bank with a brush shelter to stock the pond at [Cross Sticks](ranch.md) or the feeder pond at [the Hartwood Collection](wilds.md). The shepherd at the Hanging Pastures has a lamb for the farm if you bring the flock home.
 
 The folding coracle from [Candle Fen](fen.md) gives immediate survey boat access. Restoring the lost tributary [under the Delve](deep.md) brings the Drowned vicar to both the Cut and the mill. [Rue’s woodcutters](core.md) can bring Scrumpers to the Chair and Willows or help with the bottom post. Opening the glass loach run in the mountains lets you fish for them at the Chair and the Fold throughout the year.

@@ -83,7 +83,7 @@ function finish(c,broke=false){
   // Published only on a completed run. Existing saves may have an earlier net.
   f.hauls++
   f.lastCatch={name:n.name,score:n.points,goal:n.goal,count:n.hits||0,sectors:n.road.length,
-    changes:n.changes||0,stock:total(n.hold),clean:n.clean,gap:Math.abs(n.boats[0].x-n.boats[1].x),bait:n.baits||0}
+    changes:n.changes||0,crossed:n.crossed,stock:total(n.hold),clean:n.clean,gap:Math.abs(n.boats[0].x-n.boats[1].x),bait:n.baits||0}
   if(n.points>0)c.xp('wild')
   if(n.id==='roam')f.highWater=Math.max(f.highWater,n.points)
   if(n.points<n.goal){
@@ -119,7 +119,8 @@ function advance(c,n){
 function sail(c,n,k,r){
   n.boats=[r.a,r.b]
   const side=Math.sign(r.a.x-r.b.x)
-  if(side&&n.lead&&side!==n.lead)n.changes=(n.changes||0)+1
+  n.crossed=!!(side&&n.lead&&side!==n.lead)
+  if(n.crossed)n.changes=(n.changes||0)+1
   if(side)n.lead=side
   const reportLine='You '+r.a.x+' · '+partner(n)+' '+r.b.x+' · gap '+r.gap+'. '
   if(r.snag){

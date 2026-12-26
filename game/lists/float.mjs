@@ -87,6 +87,10 @@ export function exchange(e,r,key){
 }
 
 const figures={glide:'rest',trace:'dart',mirror:'turn',catch:'butt',pass:'mill',throw:'heave',lift:'arch'}
+// Cutwater's last.key is the opening partner, even in the relay. Their
+// permanent off-ice choice grants a call, never a lesson for the player's hand.
+const skaters={sedge:'Sedge',jory:'Jory',tal:'Tal'}
+const iceCalls={flight:'arch',hook:'coil',glass:'toll',wire:'staff',knife:'mill',spring:'slip'}
 export const skating=c=>{
   const tape=c.state.flags.doubles?.last?.beats
   if(c.done('doubles:school')&&tape?.length&&tape.every(k=>figures[k]))return tape.map(k=>figures[k])
@@ -100,7 +104,12 @@ export function partners(c,e){
   }
   if(f.plan.length)out.pupil={name:f.office==='commons'?'Your pupil':'Your guard',pattern:[...f.plan],blurb:'Follows your drill from the yard.'}
   const ice=skating(c)
-  if(ice)out.ice={name:'The Cutwater skater',pattern:ice,blurb:'Your last skate. You can change boards without spending breath.'}
+  if(ice){
+    const club=c.state.flags.doubles,key=club.last.key
+    const sign=iceCalls[club.path?.[key]]||''
+    out.ice={name:skaters[key]||'The Cutwater skater',pattern:ice,sign,
+      blurb:'Your last Cutwater skate. Change boards freely.'+(sign?' You can call for '+e.moves[sign][0]+'.':'')}
+  }
   if(c.done('doubles:door'))out.oar={name:'The girl from the door',pattern:['turn','mill','toll','staff','rest','thorn'],blurb:'One free rail rescue.'}
   if(f.shadow==='free')out.shade={name:'Your shadow',pattern:['toll','arch','back','toll','mill','rest'],blurb:'Counters for ground and breath.'}
   for(const id of f.learned)if(id!=='fia'){

@@ -5,14 +5,14 @@ import {shows,state,effect,curtain} from './company.mjs'
 
 const title=s=>s.charAt(0).toUpperCase()+s.slice(1)
 // Optional game/lists/float.mjs history: [human move, partner move, human board].
-// Map the near plank to a lateral step and reflect off the edges of the strip.
-function plankLine(c){
+// me=0 means the player was on the near plank, even after a crossing.
+function plankLine(c,far=false){
   const tape=c.state.flags.lists?.reach?.tape
   if(!tape?.length)return ''
   const values={heave:-2,arch:-2,dart:-1,slip:-1,mill:-1,rest:0,turn:1,toll:1,thorn:1,butt:1,cut:2,coil:2,staff:2,back:2}
   let x=5
   return Array.from({length:10},(_,i)=>{
-    const t=tape[i%tape.length],d=values[t[t[2]]]||0
+    const t=tape[i%tape.length],d=values[t[far?1-t[2]:t[2]]]||0
     x+=x+d<1||x+d>7?-d:d
     return x
   }).join('')
@@ -41,7 +41,7 @@ function pairLine(r){
 export function clubText(c){
   const f=c.f,r=f.run,key=f.key
   if(!r){
-    if(f.book)return 'Copy a partner’s path from a rescue, or turn your last skate left for right and teach that. Short lines run backwards to fill the course. Changes apply to Sunday school and local cups. Relay partners always use their own lines.'
+    if(f.book)return 'Copy a partner’s path from a rescue, or turn your last skate left for right and teach that. Short lines run backwards to fill the course. Changes apply to Sunday school and local cups. Relay partners always use their own lines.'+(plankLine(c)?'\n\nFia’s alder board records your last win on the water. Pick a plank. If you traded places, the line trades hands with you.':'')
     if(!key)return 'Seven lanes on the millpond. You take the left boot out of the bin and fish about for a right of nearly the same size. Pick a partner for a free six-beat lesson. You can switch between runs.'
     const p=partners[key],skill=getSkill(f,key)
     return p.name+' · '+(skill?skills[skill]:f.invited[key]?'Meet off the ice.':'Wants '+p.wish+' in a single run, win or lose.')+
@@ -141,7 +141,11 @@ export function clubActions(c,add){
     })
     if(f.last)teach('self','Mirror your last skate',[...f.last.tape].map(x=>8-Number(x)).join(''))
     const river=plankLine(c)
-    if(river)teach('river','Follow the near plank',river)
+    if(river){
+      teach('river','Follow the near plank',river)
+      const far=plankLine(c,true)
+      if(far!==river)teach('far','Follow the far plank',far)
+    }
     for(const [id,line] of Object.entries(f.cuts))teach(id,streets[id].name,line)
     teach('clear','Use each partner’s own line','')
     add('closeBook','Close without changes',{hours:0},()=>{f.book=false;c.log('You shut the book.')})

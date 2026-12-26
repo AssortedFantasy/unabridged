@@ -65,7 +65,7 @@ export function shouts(c,add,g){
     effect(next,g)
     const disabled=!shots(next).length?'Would strand you':JSON.stringify(next)===JSON.stringify(g.s)?'No change':''
     add('shout'+id,who+' · '+label,{group:'Away end · once each',hours:0,hint,disabled},()=>{
-      g.s=next;g.fans.splice(g.fans.indexOf(id),1)
+      g.s=next;g.threats=null;g.fans.splice(g.fans.indexOf(id),1)
       g.help=who+' · '+hint+(next.f>=0?' '+names[next.f]+' ready.':'')
       c.log(g.help)
     })

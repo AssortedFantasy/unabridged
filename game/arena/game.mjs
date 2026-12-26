@@ -6,7 +6,7 @@ import {clubScene,clubActions,link,back,treasury,line,register,signings} from '.
 import {terraceActions,terraceScene,fans} from './terraces.mjs'
 import {gymActions,gymScene,academy} from './gym.mjs'
 import {grounds,roadActions,roadScene,tourDoor} from './road.mjs'
-import {pit,pitScene,songs,walkIn,sign,looseWhistle,clinic,shadow} from './pit.mjs'
+import {pit,pitScene,songs,walkIn,sign,looseWhistle,clinic,shadow,verdict} from './pit.mjs'
 import {liftState,liftActions,liftScene} from './gantry.mjs'
 
 export const init=()=>({
@@ -59,7 +59,7 @@ function chamber(c){
     case 'record':return treasury(f)+' · best run '+f.best+' wins\n\n'+(f.recent.join('\n')||'No fixtures yet.')
     case 'final':return boardTitle(g,f)+(g.pens?' · penalties '+g.pens.score.join('–'):'')+(g.forfeit?' · conceded':'\n'+
       'Star · '+f.headline+'\nPlays '+g.turns.join('–')+' · expected goals '+g.chances.map(v=>(v/100).toFixed(1)).join('–'))+
-      (g.type==='league'?'\n\n'+place(f):'')+(pending(f)?'\n\nBack room · '+pending(f):'')
+      (g.pit?'\n'+verdict(g):'')+(g.type==='league'?'\n\n'+place(f):'')+(pending(f)?'\n\nBack room · '+pending(f):'')
     case 'report':return boardTitle(g,f)+'\n\n'+report(g)
     case 'ledger':return ledger(g)||'No plays recorded.'
     default:{

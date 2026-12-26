@@ -63,7 +63,7 @@ function prize(c,id){
   if(done(f,id))return
   f.rooms.push(id)
   c.xp(id===5?'heart':'craft',2)
-  if(id===0)c.mark('threshold','Entered the house on the sturgeon')
+  if(id===0)c.mark('fishDoor','Entered the house on the sturgeon')
   if(id===2){
     c.give('wheelDog')
     c.log('Petty Cash follows you to the landing. A dog with a good nose for a number.')

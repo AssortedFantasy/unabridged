@@ -131,7 +131,9 @@ To widen your choices, get a manifest at the office, use a key or Long Petal in 
 
 Shield-bearers can change the watch. A cutpurse can lift the passing guard’s key. Copyists can reproduce the charter from the manifest and smugglers can lose all alarm with the jars aboard. River guides avoid distance tax on deliveries.
 
-Choose wool for a simple smuggling run, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. Pick one household at a time. The journal shows supplies and expected suspicion. Each delivery normally adds 1, plus 1 for the four distant households unless you call a friend, have Sail 2 or have another exemption.
+Choose wool to hide a second jar, the manifest for payments, the charter to avoid distance tax at the cost of later river tolls, or the mould for two safe deliveries and a lasting sail bonus after the last errand. The journal shows supplies and expected suspicion. Each delivery normally adds 1, plus 1 for the four distant households unless you call a friend, have Sail 2 or have another exemption.
+
+After picking a household, **Also carry** a second jar if you want the first household to supply the next. Two jars add 1 suspicion on the first stop unless wool or a safe delivery covers it. Go straight to the second stop. The goods stay with the boat even if it’s seized. Changing the route at the private table forfeits the pairing. Finish both to open a permanent, free, one-hour ride each way. You can make three routes by pairing the axe gang with the widow, the abbots’ boys with the snow guard and the cooper’s child with the lamp girls.
 
 Hide the boat between runs with cloth, guile 4 or stealth 2. At suspicion 5 recover the cargo at the Last Court. With Speech 2 or Heart 4 you can talk your way out in an hour. Otherwise work for eight hours or pay 3 coin and spend two hours. The sixth delivery clears suspicion without a seizure.
 

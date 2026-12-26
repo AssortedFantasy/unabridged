@@ -5,6 +5,14 @@ const back=['go:spire','go:free','go:quay','go:market','go:green','go:inn','go:i
 const shaft='quick 7 4 1 1t 6 9 2t lift panel gate4 pass3 pass4 gate6 pass3 pass7t pass6 '
 const all=shaft+'gate2 pass6 pass4 pass1 pass2 gate8 pass4 pass6 pass9 pass8 gate1 pass4 pass3 pass7 pass6 pass1t gate9 pass2 pass4 pass6 pass7 pass8 pass9 gate3 pass6 pass8 pass7 pass4 pass1 pass3 gate7 pass1t pass2 pass3 pass4 pass5 pass8 pass7 panel '
 export const tests=[
+  {name:'See the trap and the losing cut before committing',seed:8,steps:play('quick study'),check:c=>c.f.match.help.includes('Tap to 2 (no reply)')&&!!c.f.match.threats['Cut to 2']},
+  {name:'Bring two favours home on one trip',seed:8,steps:[
+    play('quick study 4 2 8 1 friendly face1 9 7 2 1t 6 bench people meet0 task meet1 task bench go:spire go:free errand go:court errand'),
+    c=>{
+      if(c.f.friends.length||c.f.parcels.join()!=='0,1')throw Error('Favours should wait for the return to the laundry')
+      return 'go:free'
+    },'go:spire','go:ballWash','ball:glove','ball:wear1'
+  ],check:c=>c.f.friends.join()==='0,1'&&!c.f.parcels.length&&!c.f.addresses.length&&c.f.skill===1},
   {name:'Coach the late class and face their own programmes',steps:play('quick 7 4 1 1t 6 9 2t school pupil0 draw watch open0 cue4 watch open2 cue2 watch draw watch open0 cue1t watch open2 cue3 watch exam 2 6 8 2 1t 7 class pupil1 draw watch open0 cue3 watch draw watch open1 cue3 watch exam 3 6 9 7 8 1 6 class pupil2 draw watch draw watch exam 6 9 3 1 1 3'),check:c=>c.has('ballBoard')&&c.done('ball:school')&&c.f.classroom.every(p=>p.honours)},
   {name:'Keep the pupil’s personal preference under fresh beads',steps:play('quick 7 4 1 1t 6 9 2t school pupil1 board clear plus2 plus2 plus3 plus5 holdback teach0 board draw watch'),check:c=>c.f.classroom[1].w.join()==='0,0,2,1,0,1'&&c.f.classroom[1].hold},
   {name:'Take the Firkin team away and bring a ribbon back',seed:2,steps:[

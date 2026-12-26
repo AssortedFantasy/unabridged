@@ -41,7 +41,9 @@ Rivals learn your habits within a match. Two voluntary shots in a row can draw a
 
 ## Put your name on a game
 
-In **The Pit**, rename the team, write a chant or choose what the stand calls you. Before your first play, **Take the horn** to promise a clean win, a four-point margin, two long goals or a personal victory over a rival. All require a team win. In a duel, compare the player captain or coach’s first starter with the opponent you called out. Rating counts points, runs, passes and rebounds, adds twice the stops and assists, then subtracts fouls and lost balls.
+In **The Pit**, rename the team, write a chant or choose what the stand calls you. Before your first play, **Take the horn** to promise a clean win, a four-point margin, two long goals or a personal victory over a rival. All require a team win. In a duel the player captain must beat the rival’s rating. A coach can pass the horn to any starter before naming a rival. Rating counts points, runs, passes and rebounds, adds twice the stops and assists, then subtracts fouls and lost balls.
+
+Once you’ve called someone out, **Tie ribbons** on a return visit to make the two duellists guard each other whenever either carries the ball. Try drawing a good defender away from the chimney. The tie lasts while both are on the field and the promise stands. Keep the promise with at least one stop against your rival to win their ribbon and two extra drills, once per rival.
 
 Taking the horn activates a crowd meter. Each positive notch cuts rival attack odds by 3 percentage points. Each negative notch cuts yours by 4. A chant pulls the crowd one notch your way. In the second half, a hostile crowd lets you retract the promise to end the swings and lose just one standing.
 

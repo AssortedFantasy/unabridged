@@ -58,7 +58,8 @@ export default {
     ...identity(),...ache(),...coachState(),
     mode:'',trust:{},invite:{},die:-1,opponent:'',played:[],tells:{},wins:[0,0,0,0],net:0,cup:0,game:null,
     secrets:[],met:[],gifts:{},friend:'',calls:{},visits:0,visited:0,path:{},first:{},branch:{},letters:0,
-    tales:[],rounds:0,plucked:0,served:{},told:0,right:0,whispers:0,scout:{},phase:0,delivered:[],route:-1
+    tales:[],rounds:0,plucked:0,served:{},told:0,right:0,whispers:0,scout:{},phase:0,delivered:[],route:-1,
+    second:-1,sponsor:-1,carriers:[]
   }),
   scene(c){
     if(c.at===tap)return menus[c.f.mode]?.[2](c)||room(c)

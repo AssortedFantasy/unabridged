@@ -25,7 +25,11 @@ Regulars other than Pearly remember your last completed sequence against them un
 
 ## Study
 
-At the bench you can take back pushes and play variations on your last game. File it to keep it through the next one. To print a problem, reach a position with rings to move and one to five pushes left. The editor wants exactly one winning push or, if there's no win, exactly one drawing push. Test any number of variations before printing.
+At the bench you can take back pushes and play variations on your last game. File it to keep it through the next one. A linked bout keeps every board. Open any one to study it separately.
+
+**Replay the last three turns** brings back the original opponents, including the opening they expected. Linked boards play together again with the stitches you had left. You can take back a turn or start earlier without risking coin or changing the result on file. In the final three turns, **Look for a way through** tests the replies these players will actually make. Set a stitch first if you want to test a reversal. The search assumes no further stitches.
+
+To print a problem, reach a position with rings to move and one to five pushes left. The editor wants exactly one winning push or, if there's no win, exactly one drawing push. Test any number of variations before printing.
 
 The local edition pays 5 coin and takes an ink unless you have Craft 4 or the Readers’ clip from [Nine Crossings](cards.md). If you hold the publisher’s card, print it at [the Little Gull](press.md) for 12 coin instead. Check the bench after 12 hours for letters and another 4 or 10 coin respectively. A new column replaces the old one.
 

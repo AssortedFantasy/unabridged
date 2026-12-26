@@ -1,3 +1,4 @@
+import {simulate} from './turnover.mjs'
 const pick=s=>s.split(' ').map(k=>'cards:'+k)
 const enter=['go:green','go:cardsParlour',pick('join verso')]
 const runs={
@@ -11,6 +12,15 @@ const runs={
 }
 const route=k=>[pick('sail'+k),runs[k].split(' ').map(p=>pick('rvpair'+p[0]+' rvland'+p[1])),pick('rvsign')]
 export const versoTests=[
+  {name:'Slag Cart pays the face fare, even after rewind',steps:[enter,
+    pick('saillock rvpair1 rvland0 rvpair0 rvpay0 rvland1 rvundo rvpair0 rvpay0 rvland1')],
+    check:c=>{const b=c.f.verso.game.b;return b.results[1].sums.join()==='8,8'&&b.brass.join()==='2,2'}},
+  {name:'cutting in Rain Tax invalidates a reserved fare',steps:[enter,
+    pick('sailcast rvpair2 rvland0 rvpair0 rvland1 rvpair0 rvland2 rvpair0 rvland0 rvpair0 rvland1 rvpair0 rvpay0 rvcut2')],
+    check:c=>{
+      const g=c.f.verso.game
+      return g.b.brass[0]===2&&!!simulate(g,{i:g.i,j:g.j,l:2,turn:g.turn,pay:g.pay}).blocked
+    }},
   {name:'two sides, a cut, a replay and a new binding',steps:[
     enter,pick('sailpint rvrules rvreturn rvpair1 rvcut0 rvland2 rvout verso rvundo rvquit rvscrap'),
     route('pint'),route('lock'),route('finch'),route('knot'),pick('rvspine rvbindthread rvpeople rvseelock rvmate rvalley rvriver sailhelm rvpair1 rvpay0 rvpay1 rvland0 rvrestart')

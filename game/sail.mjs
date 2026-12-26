@@ -1,6 +1,8 @@
 // sailDeck (board at coast). Items sailLens, sailPeal, sailScale.
 // Deeds sail:pilot, sail:orchard, sail:escape, sail:accord, sail:inquest,
 // sail:spoil, sail:hatch, sail:charted, sail:bones, sail:circuit.
+// sail:sleeve at Down after hatch. savedWind holds a heading until Pearl
+// spends it on a compass leg. Switching watches or taking a shortcut keeps it.
 // Clockwork packet hooks, licences and free sling travel in sail/post.mjs.
 // sail:voice, sail:swap, sail:mirren and two careers in sail/tender.mjs.
 // The winter inquiry owns shared relief flags. See sail/winter.mjs for
@@ -101,13 +103,17 @@ function arrive(c,p,leg=false) {
 }
 function navigate(c,add){
   const f=c.f, port=ports[f.p]
-  for(let i=0;i<4;i++) {
-    const leg=course(c,i)
-    if(!leg) continue
+  function passage(i,leg,release=false) {
     const {p,h}=leg
-    const action=add(headings[i][0],headings[i]+' to '+p+' · '+site(p),{group:'Set course',hours:h,
+    const catchWind=!release&&f.mate==='gull'&&!f.savedWind&&c.done('sail:sleeve')&&wind(c.hour)===(i+2)%4
+    const stored=headings[(i+2)%4]
+    const action=add(release?'fly':headings[i][0],(release?'Open Pearl’s sleeve · ':'')+headings[i]+' to '+p+' · '+site(p),{group:'Set course',hours:h,
       disabled:f.water?undefined:'Out of water. Distil a jar on deck.'},()=>{
         f.water--
+        if(release){
+          f.savedWind=''
+          c.log('Pearl pulls the string. The sleeve goes limp and every sail on the Magpie fills at once.')
+        }
         if(lit){
           f.litDay=1+Math.floor(at/24)
           c.log('The new lamps go dark one after another. You steer through the only patch of light left.')
@@ -118,14 +124,28 @@ function navigate(c,add){
           reset(c)
           c.log('She turns over with awful delicacy. The excise cutter tows you and the empty hull home. The yard will have her afloat again by morning.')
           c.hurt(5)
-        } else arrive(c,p,true)
+        } else {
+          if(catchWind){
+            f.savedWind=stored
+            c.log('Pearl ties off the sleeve with her beak. A wind blowing '+stored.toLowerCase()+', to use when you please.')
+          }
+          arrive(c,p,true)
+        }
       })
     // The engine has applied time modifiers. Preview and sail on the same tide.
     const {at,hit,danger,lit}=hazards(c,leg,action.hours)
     const warning=hit>=f.hull?' Will sink the boat and lose the cargo.':
       f.towline==='C2'&&at>f.winter.deadline?' Arrive after the pier floods.':''
     action.hint='Arrive at '+tide(at)+' tide. '+(lit?'Use the shore lamps. ':'')+(hit?danger+' (−'+hit+' hull).':'Clear passage.')+warning+(action.hint?' '+action.hint:'')
-    if(hit<f.hull)action.hint+=tenderHint(f,p)
+    if(hit<f.hull)action.hint+=(catchWind?' Catch a wind toward '+stored.toLowerCase()+'.':'')+tenderHint(f,p)
+    return action
+  }
+  for(let i=0;i<4;i++) {
+    const leg=course(c,i)
+    if(!leg) continue
+    const regular=passage(i,leg)
+    const fair=1+Number(!!f.towline)
+    if(f.mate==='gull'&&f.savedWind===headings[i]&&leg.h>fair&&regular.hours>1)passage(i,{...leg,h:fair},true)
   }
   function deck(id,name,opts,fn){add(id,name,{group:'On deck',...opts},fn)}
   if(f.p==='E3') deck('land','Go ashore at Shingle Bay',{hours:0,hint:f.towline?'The tow returns to anchor.':''},()=>{
@@ -301,6 +321,11 @@ function island(c,add){
     f.egg=c.hour+9
     c.log('A schoolboy presses a goose egg under your coat. “Don’t turn it over. She knows which way the sky is.” It knocks once at the breastbone.')
   })
+  if(p==='D2'&&f.hatch&&!c.done('sail:sleeve')) act('school','Take Pearl back to school',{hint:'Learn to save a headwind for a later crossing.'},()=>{
+    c.mark('sleeve','Taught a goose to bring the wind home')
+    c.log('At the sound of the bell Pearl walks straight into the third form and bites a boy on the wrist. He throws both arms round her. “She knows me!” The class give her the long silk sleeve they use to measure the wind. She ties a knot in the mouth of it. The schoolmaster takes notes.')
+    c.log('With Pearl on watch, sail into a headwind to fill the empty sleeve. Open it on a later leg in the stored direction for a fair wind. She can keep it while another takes the watch.')
+  })
   if(p==='E5'){
     if(f.egg) act('hatch','Float the egg in a warm pool',{cost:c.hour>f.egg?{oil:1}:{}},()=>{
       f.hatch=true
@@ -308,6 +333,7 @@ function island(c,add){
       c.mark('hatch','Hatched a navigator')
       c.log('She steps out almost full grown and with an astonishing vocabulary of insults. Her first word of kindness is your boat’s name.')
       sign('gull')
+      c.log('She’ll have nothing to do with school until you mention the boy at Down. Then she wants to go back.')
     })
     if(!f.crew.includes('smith')) act('osa','Buy out Osa’s indenture',{cost:{coin:6},hint:crew.smith[1]},()=>{
       c.log('Osa gives the master potter six coins and the finger. She has been making barrels of hot water here for forty years and would like very much to try cold.')
@@ -410,6 +436,7 @@ const board=['go:green','go:market','go:quay','go:coast','sail:board']
 const run=s=>s.split(' ').map(x=>x==='-'?'wait':'sail:'+x)
 const dive=run('S S W W W W dive deep air deep box up')
 const crossing=run('W W tapN tapE tapW W W listen')
+const school=run('W N egg E S S S hatch osa mategull W N N N school W')
 const wardRun=[board.slice(0,2),'buy:cloth','buy:cloth','buy:rope',board.slice(2),
   run('canvas load W W W N N sellE3 load E S E E S S S sellB1 yard orders load N N N W load load E S')]
 export default {
@@ -443,6 +470,7 @@ export default {
     if(f.air) return 'Bag holds '+(f.bag.map(k=>k==='box'?'pay chest':c.item(k).name.toLowerCase()).join(', ')||'nothing')+'.'
     return (f.towline?lineText(c)+'\n':'')+f.p+' · Hull '+f.hull+'/'+capacity(f)+' · Water '+f.water+'/'+water(f)+' · Hold '+f.hold.length+'/'+(f.rack?5:3)+(f.mate?' · '+crew[f.mate][0]:'')+(f.brace?' · storm watch':'')+(f.reach?' · short reach':'')+
       '\n\nWind toward '+headings[wind(c.hour)].toLowerCase()+' · '+tide(c.hour)+' tide. Both turn in '+(3-c.hour%3)+'h. One water per leg, refill at any port.'+
+      (f.savedWind?' Pearl’s sleeve · '+f.savedWind.toLowerCase()+(f.mate==='gull'?'.':' · give her the watch to use it.'):f.mate==='gull'&&c.done('sail:sleeve')?' Pearl’s sleeve · empty. Sail into the wind to fill it.':'')+
       '\n\nWest to east, rows from north. '+names.slice().sort().map(p=>p+' '+site(p)).join(' · ')+' · C3 The Navel.'+tenderLine(f)
   },
   actions(c,add){
@@ -502,6 +530,7 @@ export default {
     return ['Landings '+f.visits.length+'/7. Express lines '+f.delivered.length+'/7.',
       f.post.chart?'Packet strip waiting '+(f.post.best.E3?'at the next landing.':'at E3.'):f.post.best.E3?'Licensed packets '+names.filter(p=>f.post.best[p]).join(', ')+'.':'',
       f.egg&&(c.hour<=f.egg?'Reach Kiln in '+(f.egg-c.hour)+'h for the egg.':'Cold egg needs oil at Kiln.'),
+      f.hatch&&!c.done('sail:sleeve')&&'Pearl wants to visit the school at Down (D2).',
       f.box&&!f.verdict&&'Drowning list. Choose between E3 customs and A5 navy.',
       f.heard&&!f.end&&'The whale wants to go north. Decide at B1. Boats at C4, bones at A1.',
       f.pilot?'At C3 draw any visited port near.':f.clues.map(p=>fragments[p]).join(' '),notebook(c),postscript(c)
@@ -524,6 +553,9 @@ export default {
     {name:'lost salvage',steps:[board,run('S S W W W W dive deep deep glass'),c=>c.f.air?'sail:up':'wait'],check:c=>c.hp===16&&!c.has('gem')},
     {name:'express',steps:[board,run('load load load W N N W W sellE3')],check:c=>c.count('coin')===27},
     {name:'brood',steps:[board,run('W N egg E S S S hatch')],check:c=>c.f.mate==='gull'},
+    {name:'Pearl brings an east wind home',steps:[board,school,run('fly')],check:c=>c.done('sail:sleeve')&&c.f.p==='D2'&&c.hour===31&&!c.f.savedWind},
+    {name:'Keep the wind below decks and outrun the squall',steps:[board,school,run('E matesmith mategull fly')],check:c=>c.f.p==='E2'&&c.hour===33&&c.f.hull===1&&!c.f.savedWind},
+    {name:'One hour later the same leg sinks her',steps:[board,school,run('E E')],check:c=>c.at==='coast'&&c.hp===15&&c.hour===34},
     {name:'sealed',steps:[board,dive,'sail:spoil'],check:c=>c.f.verdict==='sealed'},
     {name:'list',steps:[board,dive,run('tow board inquest')],check:c=>c.has('sailPeal')},
     {name:'trade wind',steps:[board,crossing,run('N N bone E keeper orchard')],check:c=>c.f.end==='orchard'},

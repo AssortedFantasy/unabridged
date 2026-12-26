@@ -29,7 +29,7 @@ export const people = [
     win:'Kemp gets his leg back in exchange for the ball. Lob takes off into the crowd with nine children in pursuit.',
     loss:'“Mind where you leave your feet!” Kemp says. Lob comes over and puts a paw on yours.',
     job:'Kemp has a mail round with a hard flight of steps at the end. He has been teaching Lob to carry a letter up it. So far the dog brings it back. “If only I could get him to swap.”',
-    at:'quay',road:'Collect the fishmonger’s offcuts',errand:'You bring home a string of gills and leave it in a dish at the top of the stairs. You can hear Lob moving in his sleep all night.',
+    at:'quay',road:'Collect the fishmonger’s offcuts',errand:'You get a string of gills in yesterday’s paper. The ferry dog follows you as far as the bend.',returning:'You leave the gills in a dish at the top of the stairs. You can hear Lob moving in his sleep all night.',
     cost:{fish:1},method:'Put a fish at the head of the stairs',item:'knStep',pass:'Show Lob how the Seven-league boots return',
     solved:'In a week Lob is carrying a dozen letters a day. To get him to leave a parcel, you have to put an address on the street. Kemp shows you where to plant a foot to turn on it.'
   },
@@ -49,7 +49,7 @@ export const people = [
     win:'Odo moves one finger sideways as if to push your last shot off its course. His little son tries it too.',
     loss:'“You gave me a two. Thank you.” Odo’s boy, at his knee, pushes a little tin man into the river.',
     job:'Odo’s son wants a river to play in. The canal has hooks at his eye level. “I thought if we could turn one of those chutes the other way, we’d have a stream right in the house.”',
-    at:'under',road:'Hunt a spring under the quay stones',errand:'A little water eel bites the tip of your finger. You carry it home in your mouth. Where you spit, a spring comes up, with a mouth just large enough for its owner.',
+    at:'under',road:'Hunt a spring under the quay stones',errand:'A little water eel bites the tip of your finger. You carry it in a jar of river water.',returning:'You pour the eel into a crack in the floor. A spring comes up, with a mouth just large enough for its owner.',
     cost:{iron:1},method:'Bend a chute into a rill',item:'barGlass',pass:'Find a seam with the Measuring glass',
     solved:'The boy launches his tin man and races him all the way to the sink. Odo rigs a sluice. “It’s the second push that gets you,” he says. He puts his hand over yours to show you.'
   },
@@ -73,6 +73,7 @@ export function peopleScene(c){
 function teach(c,i){
   const f=c.f,p=people[i]
   f.friends.push(i)
+  f.addresses=f.addresses.filter(k=>k!==i)
   f.who=-1
   c.log(p.solved+' '+p.name+' can partner you now. '+names[i]+' is in the glove box.')
   c.xp('heart',2)
@@ -82,11 +83,37 @@ function teach(c,i){
     c.log('A length of stout red cord hangs from your bedpost. All six of them have put a bit of themselves into the plait. You can pick out Lob’s fur.')
   }
 }
+// A written address survives closing supper. A collected favour comes
+// home on entry, even when the player left the bench on a different page.
+const leads=f=>f.who>=0&&!f.addresses.includes(f.who)&&!f.friends.includes(f.who)?[...f.addresses,f.who]:f.addresses
+export function favourJournal(c){
+  const f=c.f,lines=[]
+  if(f.parcels.length)lines.push('Bring the favours back to Nine Shutters in Twelve Towers for '+f.parcels.map(i=>people[i].name).join(', ')+'.')
+  for(const i of leads(f)){
+    const p=people[i]
+    lines.push(p.full+' · '+c.place(p.at).name+' · '+p.road+'.')
+  }
+  return lines.join(' ')
+}
+export function homecoming(c){
+  for(const i of c.f.parcels){
+    if(people[i].returning)c.log(people[i].returning)
+    teach(c,i)
+  }
+  c.f.parcels=[]
+}
 export function errands(c,add){
   const f=c.f
-  if(f.who<0||!f.started)return
-  const i=f.who,p=people[i]
-  if(c.at===p.at&&!f.friends.includes(i))add('errand',p.road,{group:p.full,hours:2,hint:'Finish the favour. Meet again in Twelve Towers.'},()=>{c.log(p.errand);teach(c,i)})
+  if(!f.started)return
+  for(const i of leads(f)){
+    const p=people[i]
+    if(c.at===p.at)add('errand',p.road,{group:p.full,hours:2,hint:'Bring it back to Nine Shutters in Twelve Towers.'},()=>{
+      c.log(p.errand+' Take it back to '+p.name+' at Nine Shutters.')
+      f.addresses=f.addresses.filter(k=>k!==i)
+      f.parcels.push(i)
+      if(f.who===i)f.who=-1
+    })
+  }
 }
 export function peopleActions(c,add){
   const f=c.f,i=f.who
@@ -99,7 +126,10 @@ export function peopleActions(c,add){
     if(!f.friends.includes(i)){
       add('make',p.method,{cost:p.cost},()=>teach(c,i))
       if(c.state.bag[p.item])add('pass',p.pass,{hours:0,hint:'Keep the item.'},()=>teach(c,i))
-      add('task','Follow the lead to '+c.place(p.at).name,{hours:0,hint:p.road+'. Leave this page open and travel there.'},()=>c.log('You make a note of the address. '+c.place(p.at).name+'. '+p.road+'.'))
+      if(!f.addresses.includes(i))add('task','Take the address in '+c.place(p.at).name,{hours:0,hint:p.road+'. Keep the lead in your journal and return to the table.'},()=>{
+        f.addresses.push(i);f.who=-1
+        c.log('You make a note of the address. '+c.place(p.at).name+'. '+p.road+'.')
+      })
     }
     add('leave','Return to the table',{hours:0},()=>{f.who=-1;c.log('Lolo deals you a hot plate from the stack.')})
   }

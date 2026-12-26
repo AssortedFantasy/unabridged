@@ -3,7 +3,7 @@
 // ballLaces give speed, ballPlate focus & speech. Optional loans in people.mjs.
 import {names,tricks,forms} from './ball/hand.mjs'
 import {start,matchScene,matchActions} from './ball/match.mjs'
-import {people,peopleActions,peopleScene,errands} from './ball/people.mjs'
+import {people,peopleActions,peopleScene,errands,favourJournal,homecoming} from './ball/people.mjs'
 import {tests} from './ball/replay.mjs'
 import {liftActions,liftScene} from './ball/line.mjs'
 import {canHost,standScene,standActions,payStand} from './ball/stand.mjs'
@@ -119,7 +119,7 @@ function actions(c,add){
     menu('people','Supper table','Meet the players and learn their tricks.')
     if(f.friends.length)menu('cup','Founders’ Plate','Take a partner into the knockout.')
     menu('glove','Glove box',names[f.skill]+' · '+tricks[f.skill])
-    if(!f.wind&&!c.trait('speed')&&!c.state.bag.knStep)add('warm','Run the stairs',{hint:'Start every point of the next friendly or ladder game with 4 breath instead of 3. Free with speed or Seven-league boots.'},()=>{f.wind=true;f.started=true;c.log('The boy who carries the coal beats you by a flight. The heat stays in your legs.')})
+    if(!f.wind&&!c.trait('speed')&&!c.state.bag.knStep)add('warm','Run the stairs',{hint:'Start every point of the next match outside the Plate with 4 breath instead of 3. Free with speed or Seven-league boots.'},()=>{f.wind=true;f.started=true;c.log('The boy who carries the coal beats you by a flight. The heat stays in your legs.')})
     return
   }
   if(f.page==='people')peopleActions(c,add)
@@ -174,13 +174,17 @@ export default {
     ballLaces:{name:'Red gallery laces',desc:'A little pinch of dog hair worked into the cord. They strain joyfully at the knot.',tags:'cloth award',slot:'feet',traits:{speed:2,heart:1},value:13}
   },
   init:()=>({...schoolState(),page:'bench',who:-1,started:false,match:null,skill:0,friends:[],w:Array(6).fill(0),l:Array(6).fill(0),played:0,wind:false,order:[3,5,4,1,2,0,6],defended:0,home:6,plates:0,cup:null,champs:[],best:0,aces:0,traps:0,
-    stops:[5],puzzle:null,mate:0,locks:false,run:null,fares:0,record:0,crew:-1,wagers:[]}),
+    stops:[5],puzzle:null,mate:0,locks:false,run:null,fares:0,record:0,crew:-1,wagers:[],addresses:[],parcels:[]}),
   scene,actions,
+  after(c,action,previous){
+    if(c.at===place&&previous.at!==place&&c.f.parcels.length)homecoming(c)
+  },
   journal(c){
     const f=c.f
-    if(f.run||f.puzzle)return 'A '+(f.run?'shift':'lock')+' waits in the laundry lift at Twelve Towers.'
-    if(f.match)return 'Return to Nine Shutters, Twelve Towers. '+(f.match.name||tag(f.match.id))+' · '+f.match.us+'–'+f.match.them+'.'
-    if(f.who>=0&&!f.friends.includes(f.who)){const p=people[f.who];return p.full+' · '+c.place(p.at).name+' · '+p.road+'.'}
+    const leads=favourJournal(c)
+    if(f.run||f.puzzle)return ('A '+(f.run?'shift':'lock')+' waits in the laundry lift at Twelve Towers. '+leads).trim()
+    if(f.match)return ('Return to Nine Shutters, Twelve Towers. '+(f.match.name||tag(f.match.id))+' · '+f.match.us+'–'+f.match.them+'. '+leads).trim()
+    if(leads)return leads
     if(f.started)return 'Nine Shutters · rank '+(rank(f)+1)+' · '+f.friends.length+' friends'+(f.cup?' · next in the Plate, '+tag(row(f)):'')+'.'
   },
   tests

@@ -4,7 +4,7 @@ At Shingle Bay, west of Orr Ferry, choose **Board the Magpie**. Borrowing the bo
 
 ## Play
 
-The chart runs A–E from west to east and 1–5 from north to south. You start at E3. Every course preview shows arrival tide and damage. The wind points where it blows. Following it costs one hour, crossing it two and opposing it three. Wind and tide change together every three hours.
+The chart runs A–E from west to east and 1–5 from north to south. You start at E3. Every course preview shows arrival tide and damage. The wind points where it blows. Following it costs one hour, crossing it two and opposing it three. Every three hours the wind turns clockwise and the tide changes.
 
 | Square | Port | Freight destination |
 |---|---|---|
@@ -114,7 +114,8 @@ For the ward at Shingle Bay, load tiles at Kiln, sail north three times and west
 
 Only the current watch grants a benefit. Switch in port.
 
-- Accept the egg at D2 and float it in a pool at E5. You have eight hours, then need oil. Pearl shortens headwind passages to two hours, as does a jib.
+- Accept the egg at D2 and float it in a pool at E5. You have eight hours, then need oil. Pearl shortens headwind passages to two hours, as does a jib. Bring her back to school at D2 for the wind sleeve.
+- With Pearl on watch, sail into a headwind to fill the empty sleeve. Going west against an eastward wind saves an eastward wind. Use **Open Pearl’s sleeve** for a later eastward leg that would otherwise be slower. It takes one hour plus any tow. Check the earlier arrival for reefs and squalls. An ordinary crossing keeps the wind, even if you change watches. Pearl must be back on watch to release it.
 - Pay 6 coin at Kiln to hire Osa. She cuts squall damage by one and raises water capacity to eight.
 - At Last Anchorage dive, pry off the hinges and surface. Give the two iron to Fenn. She prevents reef damage and adds two air on dives.
 

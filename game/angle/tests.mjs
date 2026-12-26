@@ -3,6 +3,9 @@ const play=s=>s.split(' ').map(k=>k.includes(':')||k==='spin'||k==='rest'||k==='
 const ring=play('pagecast hookcork wind true down')
 const soup=[chair.slice(0,2),'buy:herb',chair.slice(2),play('pagecast hooktie draw true wind')]
 export default [
+  {name:'A mixed lot for the wholesale smoke shed',steps:[chair.slice(0,2),'buy:wood','buy:salt','buy:fish',chair.slice(2),
+    play('pagecast hookcork wind true ice go:quay go:market exchange:enter exchange:browse exchange:list0 exchange:inspectexCure exchange:pairfish_fish_angWholecork')],
+    check:c=>c.count('exCure')===2&&!c.has('angWholecork')&&!c.has('fish')&&!c.has('wood')&&!c.has('salt')},
   {name:'Smoked fish on the road',steps:[chair.slice(0,2),'buy:wood','buy:salt',chair.slice(2),
     play('pagecast hookcork wind true ice pageboard pickcork cooksmoke back pagecast pagestyle setford pagecast hooktie cut go:quay kipper')],
     check:c=>c.hp===c.maxHp&&c.has('angBone')&&!c.has('angKipper')},

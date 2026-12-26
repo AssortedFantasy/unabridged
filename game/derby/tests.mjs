@@ -15,6 +15,7 @@ const redDog=['sse','swssww','wswnnn'].map((s,i)=>['ranch:drove'+i,...Array.from
 const chalkRoad=['go:ranchYard','go:pass','go:market',...gate.slice(2)]
 const returnRoad=['go:spire','go:free','go:quay','go:market',...ranch.slice(2,4),'go:ranchChalk']
 const hear=s=>d('hearing',...Array.from(s,i=>'witness'+i),s.length===2?'quiet':'publish')
+const licensed=[tavern,d('racecard','turn','photo','book'),...['012','012','02','03'].map(s=>d(...Array.from(s,i=>'quote'+i),'settle'))]
 export const tests=[
   {name:'Sell an uncertain forecast after six bells',steps:[gate,'go:derbyKettle',d('racecard','back2','slip21','turn','sell0','photo')],
     check:c=>c.f.net===2&&!c.f.forecasts&&c.count('coin')===14},
@@ -35,8 +36,12 @@ export const tests=[
   {name:'The public seating',steps:[stairs,d('cook','partners','market','milking'),supper,d('public','fromstair'),'go:derbyRoof',open[0]],
     check:c=>c.has('bread',3)&&c.done('derby:grandstand')},
   {name:'The kettle pays twice',steps:tavern,check:c=>c.has('derbyGlass')&&c.f.singles===1&&c.f.net>0},
-  {name:'Kett lends you the pencil',steps:[tavern,d('racecard','turn','photo','book'),...['012','012','02','03'].map(s=>d(...Array.from(s,i=>'quote'+i),'settle'))],
+  {name:'Kett lends you the pencil',steps:licensed,
     check:c=>c.has('derbyPencil')},
+  {name:'Sunday window honours a book after leaving',steps:[licensed,d('sunday','quote0','drawbook'),'go:derbyRoof','go:derbyKettle','derby:paybook'],
+    check:c=>!c.f.bank&&c.f.winner.includes('Sunday book')&&c.count('coin')===20+c.f.net},
+  {name:'Buy out the pea union before the last two bells',steps:[licensed,d('sunday','quote1','drawbook','settleEarly1','paybook')],
+    check:c=>!c.f.bank&&c.f.winner.includes('-1 coin')&&c.count('coin')===20+c.f.net},
   {name:'Moss takes back a note',steps:[gate,d('heat0','ring0','ring2','undo','cards','help','ring1','ring2','ring2','ring0','ring1')],
     check:c=>c.done('derby:first')&&c.f.best[0].y===40},
   {name:'Racing with the union',steps:[gate,open,pea,souls],check:c=>c.has('derbyClock')&&c.has('derbySilks')&&c.has('derbyCup')},

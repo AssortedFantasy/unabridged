@@ -48,7 +48,7 @@ Upstairs you can teach any completed street’s partner line to the club. Downst
 
 The boots give two speed when worn. Try them at the [Whistling Works](glacier.md). A rope, the Tod braid from [Mount Tod](crag.md) or haul 2 helps on the Windward Steps. The braid also extends the rope in the pit. A fire watch from the [Adventurers’ Guild](guild.md) grants the same extra ice as warmth 2.
 
-Your last skate becomes a partner drill on [the floating boards](lists.md) at the backwater boathouse. After a victory there choose **Teach a line** and **Follow the near plank**. The near fencer’s moves repeat, turning at the edges of the rink. This can change your partner’s footwork even if you have never been into the pit.
+Your last skate becomes a partner drill on [the floating boards](lists.md) at the backwater boathouse. A regular partner brings a special call from your visit together. After a victory on the water, choose **Teach a line** and follow either plank. Its fencer’s moves repeat, turning at the edges of the rink. Changing boards changes whose steps you copy. Identical lines appear once.
 
 ## Spoilers
 

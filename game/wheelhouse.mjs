@@ -10,7 +10,7 @@ import {tableText,tableActions,page} from './wheelhouse/floor.mjs'
 import {games} from './wheelhouse/bank.mjs'
 import {officeView,officeActions,nightView,nightActions} from './wheelhouse/watch.mjs'
 import {matchView,matchActions} from './wheelhouse/match.mjs'
-import {oddsView,odds,result,ticketHint} from './wheelhouse/odds.mjs'
+import {oddsView,odds,result,ticketHint,trackTicket,crossing} from './wheelhouse/odds.mjs'
 import {tests} from './wheelhouse/tests.mjs'
 
 export default {
@@ -31,6 +31,7 @@ export default {
     draft:null,slip:null,rulings:[],bookNet:0,
     night:null,chart:false,saved:[],record:0,shifts:0,claim:false,charter:'',match:null}),
   scene(c){
+    if(c.f.slip&&c.at!=='wheelhouseDeck')return trackTicket(c)
     if(c.at!=='wheelhouseDeck')return
     const f=c.f
     if(f.hand)return tableText(c)
@@ -42,6 +43,7 @@ export default {
     return tableText(c)
   },
   actions(c,add){
+    if(c.f.slip&&c.at!=='wheelhouseDeck')return crossing(c,add)
     if(c.at!=='wheelhouseDeck')return
     const f=c.f
     if(f.hand)return tableActions(c,add)

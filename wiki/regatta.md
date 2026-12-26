@@ -9,7 +9,7 @@ Your boats are 1, 2 and 3. Take the ball to the top goal, usually B5. Keep W, X 
 Read the rival call. Choose one of your boats to move first. Each choice ends with the **final** ball position after both strokes and the current. Pick a move that will leave the ball with a number.
 
 - Bump to swap places with a rival, take their ball and cancel their order. Otherwise their order still goes ahead if possible. Getting in the way of a long Pike stroke can mean getting bumped yourself.
-- Pass along an open row, column or diagonal. The boat that moved or threw rests for the next beat. It can still receive a pass and score.
+- Pass along an open row, column or diagonal. The boat that moved or threw rests for the next beat. It can still receive a pass and score. The resting list shows both sides. If you cut a rival’s order, their previous caller will still be ready again next beat.
 - The current moves skiffs off one edge and back onto the other before goals count. Check the next current too. The buoys on the Rent’s pitch move each beat.
 
 In the **Changing room**, choose who starts at A2, B1 and C2. Everyone rows one square straight. Pikes can also row two, Crabs can step diagonally, Gulls can throw anywhere. Dace never rest. A Flea can jump two straight onto an empty square. A Bell can also score from one square straight short of an open goal.

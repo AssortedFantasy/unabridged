@@ -1,6 +1,8 @@
 import {initial,analyse,choose,shove,diff,score,moveName,laws} from './board.mjs'
 import {court,room} from './players.mjs'
 import {notation,position,rules,moveActions,viewBoard,adviser} from './play.mjs'
+import {boardLabel,bills} from './double.mjs'
+import {practiceActions,practiceScene} from './practice.mjs'
 
 // The continuation from each slip has exactly one winning first push.
 // Keep the setup as actual play so revisions of the rules can't strand studies.
@@ -23,6 +25,7 @@ const heading=s=>'You ○ '+score(s)+' ● Column\n'+viewBoard(s)
 export function studyScene(c){
   const f=c.f,g=f.study
   if(g){
+    if(g.practice)return practiceScene(g)
     const s=position(g)
     return g.name+' · '+(g.index===undefined?'Reconstruction. Move either side.':g.over||'Find a win against the strongest defence.')+
       '\n'+heading(s)+(g.line?'\n'+notation(g.start,g.line):'')+
@@ -31,7 +34,12 @@ export function studyScene(c){
   return 'The column is called IN BED WITH THE READER. A penny to the setter, three to the first solver. Pearly has kept the nine letters that made her late for work. Solved '+f.solved.length+'/9.'+
     (f.print?'\nIn print · “'+f.print.title+'”. '+(f.print.when>c.hour?'Next post in '+(f.print.when-c.hour)+'h.':f.print.when?'Letters waiting.':'Post collected.'):'')
 }
-const openStudy=(f,last)=>{f.study={name:last.name,start:last.start,original:last.line,line:last.line}}
+function openStudy(f,record,i=0){
+  const last=record.linked?.boards[i]||record
+  const name=record.linked?boardLabel(record.linked,i):record.name
+  f.study={name,start:last.start,original:last.line,line:last.line,record,board:i}
+}
+const gameName=g=>g.linked?bills[g.linked.bill].name:g.name
 function reply(c,g){
   let s=position(g)
   if(s.left){
@@ -59,6 +67,7 @@ function reply(c,g){
 }
 function studyMoves(c,add,g){
   const f=c.f,s=position(g),review=g.index===undefined
+  if(g.practice)return practiceActions(c,add,g)
   if(s.left){
     moveActions(add,s,'set','Set a '+(s.turn===1?'ring':'button'),m=>{
       g.line+=m
@@ -68,6 +77,13 @@ function studyMoves(c,add,g){
     add('analyse','Read the best line',{hours:0,hint:'Exact with up to five pushes left. Otherwise looks four pushes ahead.'},()=>adviser(c,s,s.left===5?5:4))
   }
   if(review){
+    practiceActions(c,add,g)
+    const linked=g.record?.linked
+    if(linked)linked.boards.forEach((b,i)=>{
+      if(i!==g.board)add('look'+i,'Review '+boardLabel(linked,i)+' · '+score(position(b)),{
+        hours:0,group:'Linked boards',hint:'Open the played result on board '+(i+1)+'. Replaces this variation.'
+      },()=>{openStudy(f,g.record,i);c.log('Pearly turns the page.')})
+    })
     if(g.line)add('back','Step back',{hours:0},()=>{g.line=g.line.slice(0,-1);c.log('One push earlier.')})
     if(g.line.length<g.original.length)add('forward','Follow the record',{hours:0,hint:'Restore the played line through the next push.'},()=>{
       g.line=g.original.slice(0,g.line.length+1);c.log('Pearly reads from the book.')
@@ -102,7 +118,7 @@ export function press(c,add,office){
   add('column',office?'Print a Bolster supplement':'Print your problem',{hours:office?1:2,
     cost:office||c.state.bag.cardsClip||c.rank('craft')>=4?{}:{ink:1},
     input:{label:'Problem title',initial:'A bad night',limit:38},
-    hint:laws[p.start.law][0]+' · '+p.start.left+' pushes. '+(office?'National edition, 12 coin.':'Local edition, 5 coin. Craft 4 or Readers’ clip saves ink.')+
+    hint:laws[p.start.law][0]+' · '+p.start.left+(p.start.left===1?' push. ':' pushes. ')+(office?'National edition, 12 coin.':'Local edition, 5 coin. Craft 4 or Readers’ clip saves ink.')+
       (f.print?' Replaces your last column.':'')+' Hear from the readers in 12h.',
     disabled:reuse?'Already in print':''},title=>{
     f.print={...p,title:title||'A bad night',when:c.hour+12,office}
@@ -116,14 +132,14 @@ export function studyActions(c,add){
   const f=c.f
   if(f.study)return studyMoves(c,add,f.study)
   if(f.last){
-    add('review','Reopen the last game',{hours:0,hint:f.last.name+'. Rewind, branch, or make a problem with five or fewer pushes left for rings to move.'},()=>{
+    add('review','Reopen the last game',{hours:0,hint:gameName(f.last)+'. Replay the finish against the same players, try variations or make a problem.'},()=>{
       openStudy(f,f.last);c.log('The little mistakes come back to you first.')
     })
-    add('keep','File the last game',{hours:0,hint:f.kept?'Replace the saved game with '+f.last.name+'.':'Keep a separate copy to revisit later.'},()=>{
+    add('keep','File the last game',{hours:0,hint:f.kept?'Replace the saved game with '+gameName(f.last)+'.':'Keep a separate copy to revisit later.'},()=>{
       f.kept=f.last;c.log('Pearly files the game in the big drawer.')
     })
   }
-  if(f.kept)add('drawer','Reopen the filed game',{hours:0,hint:f.kept.name},()=>{openStudy(f,f.kept);c.log('Out comes the drawer.')})
+  if(f.kept)add('drawer','Reopen the filed game',{hours:0,hint:gameName(f.kept)},()=>{openStudy(f,f.kept);c.log('Out comes the drawer.')})
   const p=f.print
   if(p&&p.when&&c.hour>=p.when)add('mail','Open your readers’ letters',{hours:0},()=>{
     p.when=0
@@ -132,7 +148,7 @@ export function studyActions(c,add){
   })
   press(c,add,false)
   for(const [i,[law,line,title]] of slips.entries())add('puzzle'+i,title,{group:i<5?'Left-hand page':'Right-hand page',hours:0,
-    hint:(f.solved.includes(i)?'Solved · ':'')+laws[law][0]+' · '+(16-line.length)+' pushes'},()=>{
+    hint:(f.solved.includes(i)?'Solved · ':'')+laws[law][0]+' · '+(16-line.length)+(line.length===15?' push':' pushes')},()=>{
       f.study=setup(i);c.log(slips[i][3])
     })
   room(c,add,'out','Return to the doorstep',court,'Somebody has moved all the chairs into the shade.')

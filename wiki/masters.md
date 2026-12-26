@@ -4,7 +4,7 @@ From Orr Ferry go to the Free City of Lorn and enter the Smoke Parlour. Play Ill
 
 ## Lamp bowls
 
-You play amber with A, B and C. Your opponent plays blue with a, b and c. They're first in each of six exchanges. Check where their last shot ended, then choose your reply. The previews list amber first. You can step away and resume from the parlour.
+You play amber with A, B and C. Your opponent plays blue with a, b and c. They're first in each of six exchanges. Check where their last shot ended, then choose your reply. The previews list amber first. You can step away and resume from the parlour. A paused game keeps its board and rack even if you change them at the bench. Conceding loses a cup fixture and never counts as a completed game for club entry.
 
 Windows 1 to 12 form a ring. + goes up the numbers and − back down. A moving ball turns each window it enters its colour. If A at 1 rolls +3 into a blue ball at 3, A lights 2 amber and stops. The blue ball rolls the two remaining steps, lighting 4 and 5 blue. Nothing happens to 3.
 

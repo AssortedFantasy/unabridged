@@ -88,10 +88,14 @@ function records(g,id,side){return g.teams[side].find(x=>x.id===id)}
 function line(g){
   const p=g.pit
   if(!p)return ''
-  if(p.kind==='rival')return full(p.ours)+' '+worth(records(g,p.ours,0).box)+' v '+full(p.rival)+' '+worth(records(g,p.rival,1).box)
+  if(p.kind==='rival')return full(p.ours)+' '+worth(records(g,p.ours,0).box)+' v '+full(p.rival)+' '+worth(records(g,p.rival,1).box)+
+    (p.ribbons?' · Ribbon stops '+p.ribbons.join('–'):'')
   if(p.kind==='margin')return 'Win by 4 · margin '+(g.score[0]-g.score[1])
   if(p.kind==='long')return 'Win with 2 long goals · '+g.teams[0].reduce((s,x)=>s+x.box.long,0)
   return 'Win clean · '+totalFouls(g)+' fouls'
+}
+export function verdict(g){
+  return g.pit?line(g)+' · '+(keep(g)?'kept':g.pit.broken?'withdrawn':'broken'):''
 }
 export function pressure(g){
   const p=g.pit
@@ -114,12 +118,21 @@ function shift(g,n){
   g.crowd[0]=p.start[0]+Math.max(0,p.noise)*3
   g.crowd[1]=p.start[1]-Math.min(0,p.noise)*(p.job==='ward'?2:4)
 }
-function offer(c,kind,x){
+const nominee=g=>g.captain?'me':runners(g.teams[0]).find(x=>x.id===g.nominee)?.id||g.teams[0][0].id
+function answer(h,p){
+  if(!h)return '“Do me a favour. Put your mother on instead. At least she knows how to hold a baby.”'
+  if(p.ribbons)return '“Left wrist. Keeps the throwing hand free.” Two old women in the front row have brought their sewing. They cut a strip in half and tie the ends round the two left wrists.'
+  if(h.last==='kept')return '“I had to take the long road home last time. My mother lives on the short one.”'
+  if(h.last==='withdrawn')return '“All the way to the end this time? Swear it.”'
+  return '“I was hoping you’d ask. I still have a little space on the other boot.”'
+}
+function offer(c,kind,x,bound=false){
   const f=c.f,g=f.match
   const job=calling[c.job]?c.job:''
-  const hero=g.captain?'me':g.teams[0][0].id
+  const hero=nominee(g)
   const p=g.pit={kind,job,noise:0,broken:false,ours:hero,rival:x?.id||'',start:g.crowd.slice(),turn:false,
     loud:c.fame>=12||!!f.titles,anthem:f.banner||f.title,voice:speaker(c),half:false}
+  if(bound)p.ribbons=[0,0]
   let n=Math.sign(f.thunder)+Number(job==='house')+Number(f.cups.past>0)
   if(f.burns[g.ids[1]])n--
   if(job==='salt')n=Math.max(0,n)
@@ -129,7 +142,7 @@ function offer(c,kind,x){
   f.claims++;g.menu=''
   const rival=clubs[g.ids[1]]
   c.log(p.voice+' takes the horn. '+line(g)+'.\n\n'+(p.rival?
-    full(p.rival)+' snatches it back. “Do me a favour. Put your mother on instead. At least she knows how to hold a baby.”':
+    full(p.rival)+' snatches it back. '+answer(f.slights[p.rival],p):
     heckle[rival.id])+' '+(calling[job]?.[2]||'Every ticket stub in the pit goes up. You said it. They heard it.'))
 }
 export function prelude(c,g){
@@ -145,7 +158,8 @@ export function startNoise(c,g){
   const f=c.f
   if(!g.n&&!g.pit)return 'Call your shot before the first play. A win and the promised feat pay 3 coin and 2 drills. Fail and the stand remembers. Each positive notch cuts rival odds by 3, each negative notch cuts yours by 4.\n\n'+
     'Standing '+f.thunder+' · '+(calling[c.job]?.slice(0,2).join(' · ')||'No special touchline advantage.')+'\n\n'+
-    'Duels compare club star ratings. Points, runs, passes and rebounds count once, stops and assists twice. Subtract fouls and lost balls. Your runner or first starter must beat the named rival.'
+    'Duel for '+full(nominee(g))+'. Points, runs, passes and rebounds count once, stops and assists twice. Subtract fouls and lost balls. '+(c.job==='edge'?'A tie is enough.':'Beat their rating.')+
+    (runners(g.teams[1]).some(x=>f.slights[x.id])?'\n\nRibbons bind two old rivals. Whenever either carries the ball the other must defend, as long as both are on the field. Win the duel with a stop on your rival to take their ribbon.':'')
   return ''
 }
 export function pitActions(c,add){
@@ -155,7 +169,17 @@ export function pitActions(c,add){
     give('promiseClean','Promise a clean win',()=>offer(c,'clean'),'No fouls.')
     give('promiseFour','Promise to bury them',()=>offer(c,'margin'),'Win by at least four points.')
     give('promiseLong','Promise two long goals',()=>offer(c,'long'),'Win and score twice from range 3 or 4.')
-    runners(g.teams[1]).forEach((x,i)=>give('duel'+i,'Call out '+full(x.id),()=>offer(c,'rival',x),'Win and beat this player’s rating.'))
+    if(!g.captain)runners(g.teams[0]).forEach((x,i)=>{
+      if(x.id!==nominee(g))give('nominate'+i,'Give '+full(x.id)+' the horn',()=>{
+        g.nominee=x.id;c.log(full(x.id)+' climbs onto a beer crate. “Which one?”')
+      },'Choose your duellist before calling anyone out.')
+    })
+    runners(g.teams[1]).forEach((x,i)=>{
+      const h=f.slights[x.id],name=full(x.id),past=h?' · '+h.wins+'–'+h.loss:''
+      give('duel'+i,'Call out '+name+past,()=>offer(c,'rival',x),'Win the game. '+full(nominee(g))+' must '+(c.job==='edge'?'match or beat':'beat')+' '+name+'’s rating.')
+      if(h)give('ribbon'+i,'Tie ribbons with '+name,()=>offer(c,'rival',x,true),
+        full(nominee(g))+' and '+name+' must guard one another. Same duel stakes.'+(h.ribbon?' Ribbon won.':' First ribbon earns two more drills.'))
+    })
     give('quiet','Keep quiet',()=>{g.menu='';c.log('You put the horn down.')})
     return true
   }
@@ -212,6 +236,11 @@ export function noiseResult(c,g){
     if(p.rival){
       const h=f.slights[p.rival]??={wins:0,loss:0}
       h[keep(g)?'wins':'loss']++
+      h.last=keep(g)?'kept':p.broken?'withdrawn':'broken'
+      if(keep(g)&&p.ribbons?.[0]&&!h.ribbon){
+        h.ribbon=true;f.drills+=2
+        c.log(full(p.rival)+' offers a wrist. “You’ll have to cut it. They pulled the knot tight with their teeth.” Two extra drills.')
+      }
     }
     if(keep(g)){
       const n=p.job==='barter'?6:3
@@ -224,7 +253,7 @@ export function noiseResult(c,g){
       f.thunder=clamp(f.thunder-(p.broken?1:p.loud?3:2),-9,9)
       c.log(p.broken?'They let you go with one point off your standing.':'“'+tag+' promised us '+(p.rival?'a man beaten':p.kind==='long'?'two from deep':p.kind==='clean'?'a clean win':'a slaughter')+'. Anyone seen it? Check under the benches!”')
     }
-    remember(f,margin+' '+against+' · '+line(g)+' · '+(keep(g)?'kept':p.broken?'withdrawn':'broken'))
+    remember(f,margin+' '+against+' · '+verdict(g))
   }
   if(!g.forfeit&&won&&f.burns[k]&&!broken){
     const old=f.burns[k]
@@ -259,7 +288,7 @@ export function pitScene(c){
     'Shout · '+(f.banner||f.title)+' · name on the terrace · '+speaker(c)+'\n\n'+
     (f.cuttings.join('\n')||'Take the horn before a match’s first play to make a public promise.')+
     (Object.keys(f.burns).length?'\n\nScores hanging over the gate\n'+Object.entries(f.burns).map(([id,x])=>clubs[id].name+' '+x.score).join(' · '):'')+
-    (Object.keys(f.slights).length?'\n\nCallouts · '+Object.entries(f.slights).map(([id,x])=>full(id)+' '+x.wins+'–'+x.loss).join(' · '):'')
+    (Object.keys(f.slights).length?'\n\nCallouts · '+Object.entries(f.slights).map(([id,x])=>full(id)+' '+x.wins+'–'+x.loss+(x.ribbon?' (ribbon)':'')).join(' · '):'')
 }
 export function songs(c,add){
   const f=c.f

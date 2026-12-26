@@ -64,7 +64,9 @@ Check all three crews before using the move. Its hint shows the new prize, brass
 
 Choose **Turn over the green felt** at the Silver Thimble after taking the starter deck. This is solitaire. Both hands belong to you. Each pair has a face from your chosen deck and a back from the local deck. Switch between the starter, your standard twelve and the open deck at the landing. Cards come up in deck order.
 
-Pick a pair and choose a ferry for the face. The second ferry in each label is where the back goes. One ferry ahead follows Oak → Ash → Elm → Oak. The two cards board in the indicated order. A cut exchanges two backs, leaving the displaced one in your hand. The two brass purses are separate. You can pay on either side or both.
+Pick a pair and choose a ferry for the face. The second ferry in each label is where the back goes. One ferry ahead follows Oak → Ash → Elm → Oak. A cut exchanges two backs, leaving the displaced one in your hand.
+
+Each card pays from its own purse when it boards. Check which side goes first. Slag Cart can give the other side 2 brass for a paid passage on the same bell. Rain Tax can spoil that plan. If changing the back or the order leaves you short, cancel the fare or change the pair again.
 
 The sailing ferry faces inspection after both plays, before Wakes. Each case sets its own test. Only **safe** crossings count for rescue. Ordinary points still affect card abilities. The ferry previews show the exact outcome, including any change to which boat sails. Undo one bell or replay from the deal until you sign. Return to the parlour to suspend a voyage.
 

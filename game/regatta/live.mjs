@@ -12,13 +12,14 @@ export function chart(p){
 }
 export function call(p,r){
   const t=forecast(tide(p)),u=forecast(tide(p,1))
-  return (r?who(p,r.i)+' calls '+brief(r):'They hold')+'. Then '+t+'. Next beat '+u+(waters[p.field].gates?', score at '+square(goal(p,0,1)):'')+'.'
+  const resting=p.spent.filter(i=>i>=0).map(i=>ids[i])
+  return (resting.length?'Resting · '+resting.join(', ')+'. ':'')+(r?who(p,r.i)+' calls '+brief(r):'They hold')+'. Then '+t+'. Next beat '+u+(waters[p.field].gates?', score at '+square(goal(p,0,1)):'')+'.'
 }
 const opposing=f=>plan(f.match.p,sides[f.match.i].style)
 export function liveScene(f){
   const {p,i}=f.match
   const goalLine=p.score.join('–')+' vs '+sides[i].name+' · beat '+(p.beat+1)+'/'+(i?12:8)
-  return goalLine+' · ball with '+who(p)+(p.spent[0]>=0?' · '+ids[p.spent[0]]+' resting':'')+'\n'+chart(p)+'\n'+call(p,opposing(f))+'\n'+(i===0?'Numbers are yours. End each beat with the ball in B5 to score. Bump to swap and take the ball.':'You move first. Choices show the ball after their reply and the current.')
+  return goalLine+' · ball with '+who(p)+'\n'+chart(p)+'\n'+call(p,opposing(f))+'\n'+(i===0?'Numbers are yours. End each beat with the ball in B5 to score. Bump to swap and take the ball.':'You move first. Choices show the ball after their reply and the current.')
 }
 export function startGame(c,i,field=sides[i].pitch){
   const f=c.f,s=sides[i]

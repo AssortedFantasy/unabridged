@@ -27,6 +27,11 @@ export const tests=[
   {name:'A turn at the light end',steps:[regular,'go:frost','go:doublesClub',d('school'),line('54L434')],check:c=>c.f.path.sedge==='flight'},
   {name:'The family photograph',steps:[begin,d('jory echo'),line('2454565L'),d('askjory'),'go:frost','go:red',d('pane3 pane5 glass')],check:c=>c.f.path.jory==='glass'},
   {name:'A cut of silver',steps:[begin,d('tal bank'),line('532121133'),d('asktal'),'go:frost',d('test guild knife')],check:c=>c.done('doubles:bank')&&c.f.path.tal==='knife'},
+  {name:'Tal trades boards and brings the far line back to Edie',steps:[
+    road,d('tal school'),line('556435'),d('asktal'),'go:frost',d('vote guild spring'),'go:doublesClub',
+    south,l('crew crewice pairlesson floatturn callslip change floatcut'),'go:listsYard',road,
+    d('book teachfar flags'),line('56L32113')],
+    check:c=>c.done('doubles:flags')&&c.f.taught==='4657643546'&&c.state.flags.lists.reach.tape[1].join()==='cut,slip,1'},
   {name:'Loose marks wash away',steps:[begin,d('bank'),line('54L432323')],check:c=>!c.f.won.bank&&c.f.best.bank===31},
   {name:'Hold the door',steps:[night,d('loaf up book teachbell school stop')],check:c=>c.done('doubles:door')&&c.has('doublesOar')&&c.f.taught==='33213242'},
   {name:'Rewind on the street',steps:[begin,d('pit streetwindow streetRules mine2 unpick'),pairs('24 26'),d('up jory pit back'),pairs('26 35 14 24 32'),d('up book teachself flags')],check:c=>c.has('doublesCoat')&&c.f.run.line==='34345454'},

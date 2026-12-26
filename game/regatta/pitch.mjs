@@ -125,6 +125,7 @@ export function copy(p){return {...p,spots:p.spots.slice(),spent:p.spent.slice()
 // the announced line. A new obstruction can stop or intercept the stroke.
 export function resolve(p,m,r){
   const q=copy(p)
+  q.spent[0]=-1
   order(q,m)
   return answer(q,m?.target===r?.i?null:r)
 }
@@ -149,6 +150,8 @@ function answer(q,r){
     reply=list.find(o=>o.id===r.id)
     if(!reply&&r.n===2&&q.boats[r.i]==='pike')reply=list.find(o=>o.i===r.i&&o.d===r.d)
   }
+  // Recovery lasts a beat even if that side's next order is cut.
+  q.spent[1]=-1
   order(q,reply)
   const t=tide(q)
   q.spots=q.spots.map(i=>drift(i,t))

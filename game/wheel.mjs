@@ -14,7 +14,8 @@ import {road,startRoad,camp,campScene,mile,mileScene,household} from './wheel/ro
 // milk = Milk Cup, market = all four orders. The running net snapshots
 // both ships. Flying fish sales use bins, never the player inventory.
 import {fishPrizes} from './wheel/flying.mjs'
-// The ridge of a tagged house sturgeon. threshold opens the front door,
+// The ridge of a tagged house sturgeon. fishDoor opens the front door
+// (threshold belongs to the Pins’ shared step on the road),
 // cottage is the birth, household restores all rooms. shore = return stop.
 import {house,returnFish,houseText,householdGoods} from './wheel/ridge.mjs'
 import {fishing,fishingView} from './wheel/net.mjs'

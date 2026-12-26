@@ -27,6 +27,10 @@ Stake one or three coin. Select a leader, then back it to win or pick a second p
 
 Watch two races to try bookmaking for free. Start with 14 counters. In four races take at least ten slips and end with 18 or more counters. Check the projected balance range as you take and return slips. A winner and a forecast can both cost you money on the same finish. A negative balance ends the trial. Win eight coin and a licence granting free figures in the kettle.
 
+With a licence, **Take the Sunday window** to keep a book for real coin. You keep all accepted stakes and pay all winning slips. The till holds enough of your coin to cover the worst possible loss. Look for bets that can’t both win. A second customer can actually reduce the amount you need. You can still return every slip until you close the window.
+
+After the draw you see your two possible net results. If settling an uncertain slip for half its payout rounded up improves the worse result, you can do that once before paying out. Walk away and the till stays locked until you return.
+
 ### League bench
 
 Finish or watch two races to hear complaints at the Eel and Abacus. The clerks replay all 24 possible endings to a disputed race. Call a witness to filter those endings by their account. The hint shows the effect of calling or excusing them.

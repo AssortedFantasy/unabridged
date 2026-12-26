@@ -54,7 +54,9 @@ Bet 1, 3 or 5 coin on your own next single heat or Flying Fishery run in [The Cr
 
 A matching event automatically settles your ticket. Leagues, trials, championships and time away leave it open. Withdrawing from the matching event, breaking the net or tearing up the ticket forfeits your stake. In a heat, trailing means ending a sector behind another ship. In fishing, exchanges of the lead count only when the other boat pulls ahead. Ties leave the last leader unchanged.
 
-Win on three different conditions to earn the clerk’s green eyeshade. At six, take a second boat of your own design to the fishery.
+Your ticket travels with you. Check the helm for the return and any conditions you’ve missed. Win on three different conditions to earn the clerk’s green eyeshade. At six, take a second boat of your own design to the fishery.
+
+After earning the eyeshade you can **call the last crossing** before giving orders with two sectors left. This puts the entire ticket at risk for three extra stakes. In a heat, enter the last sector behind and win. A tie at the line counts. In the fishery, the boats must swap the lead in the last sector. All your original conditions still apply. A crossing adds to your payout but doesn’t count towards the six conditions.
 
 ## Spoilers
 

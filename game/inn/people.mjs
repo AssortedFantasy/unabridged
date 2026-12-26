@@ -110,8 +110,8 @@ export function benchActions(c,add){
     if(away(c,id))return
     const friend=id==='war'&&f.path.war===3&&f.branch.war===0
     const free=friend||c.job==='wolf'
-    talk(add,'invite',friend?'Ask his old friend to whistle':'Send a runner','Bring '+names[id]+' back for two days.',()=>{
-      f.invite[id]=c.hour+48+Number(!free)
+    const invitation=talk(add,'invite',friend?'Ask his old friend to whistle':'Send a runner','Bring '+names[id]+' back for two days.',()=>{
+      f.invite[id]=c.hour+invitation.hours+48
       c.log(friend?'The whistle is hardly louder than the kettle. Two wet boots walk in and Warril steps into them.':'The runner comes back with '+names[id]+' close behind.')
     },{cost:free?{}:{coin:1},hours:free?0:1})
     return

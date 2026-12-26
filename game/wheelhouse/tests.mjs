@@ -10,6 +10,8 @@ const voyage=[
 const fish=['go:rim','go:wheelYard','go:wheelNets','wheel:loftfish','wheel:castorchard']
 const orchard='netrun mateshoot tagFish nettow matetack tagFish netsave matesave tagFish netsave matetow tagFish netbrake matetow tagFish'.split(' ').map(k=>'wheel:'+k)
 const counter=['go:wheelYard','go:rim','go:wheelhouseDeck']
+const cork=['go:rim','go:wheelYard','wheel:menupick','wheel:pickcork']
+const comeback=['wheel:press','wheel:save','wheel:shoot','wheel:run','wheel:brake']
 const smoke='castsmoke netshoot matepress tagFish netrun materun tagFish netsave matetack tagFish nettow matestop tagFish netshoot materun tagFish netbrake materun tagFish'.split(' ').map(k=>'wheel:'+k)
 const berth=[
   to,play('odds booknet term0 term4 write1'),fish,orchard,
@@ -17,7 +19,18 @@ const berth=[
   counter,play('odds booknet term2 term6 write1'),fish.slice(0,3),smoke,
   'wheel:netLoft','wheel:loftmates',{id:'wheel:private',answer:'Tressa'},'wheel:netLoft','wheel:loftfish','wheel:castorchard'
 ]
+const shade=[berth.slice(0,9),counter]
+const crossFish=[shade,play('odds booknet term0 write3'),fish.slice(0,3),'wheel:castorchard',
+  orchard.slice(0,9),'wheelhouse:cross',orchard.slice(9,12)]
 export const tests=[
+  {name:'Catch Bette',steps:[to,play('odds bookrace term0 term1 write5'),cork,comeback],
+    check:c=>c.state.flags.wheel.lastHeat.gap===0&&c.f.bookNet===25&&c.f.rulings.includes('race1')},
+  {name:'Two black flags',steps:[shade,play('odds bookrace term1 write5'),cork,comeback.slice(0,3),'wheelhouse:cross',comeback.slice(3)],
+    check:c=>c.f.bookNet===37&&c.f.rulings.includes('race1')&&c.state.flags.wheel.lastHeat.crossed},
+  {name:'Let Don through',steps:[crossFish,'wheel:netsave','wheel:matebrake','wheel:tagFish'],
+    check:c=>c.f.bookNet===25&&c.state.flags.wheel.lastCatch.crossed},
+  {name:'Caught everything except the crossing',steps:[crossFish,orchard.slice(12)],
+    check:c=>c.f.bookNet===4&&!c.f.slip&&!c.state.flags.wheel.lastCatch.crossed},
   {name:'Appeals',steps:[to,play('hall prove0 load0 load0 load0 load1 load1 load1 turn1 draw load1 prove1 dock00 dock10 dock12 dock01 prove2 push')],check:c=>c.done('wheelhouse:bench')&&c.has('wheelhouseGavel')},
   {name:'Clerk',steps:[to,play('game2 bet1 check floor hall study2 pinFile again push shelf hallExit game2 bet0 push')],check:c=>c.f.files[2].locked&&c.f.files[2].deal.mine===8},
   {name:'Two boats',steps:berth,check:c=>c.done('wheelhouse:sponsor')&&c.has('wheelhouseShade')&&c.state.flags.wheel.net.moniker==='Tressa'},
