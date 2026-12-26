@@ -35,7 +35,21 @@ One saint, a completed mystery or a written defense of heresy qualifies you to f
 
 **Parish map and gifts** lets you donate goods or spend eight hours visiting the sick for two of each share. Every council consumes the shares shown, then collects income. Appoint saints to improve it. Establish houses in person as leader. Each adds two of one resource and consumes one of the next after each judgment. You can never owe shares. After six judgments you can adopt a constitution and replay the cases for teaching. Nothing runs down between judgments.
 
+## The Back Wash
+
+Go through the Hall of Faces to **the Back Wash**. Catch a drop from Lem’s tap. No vow or offering needed. You can leave the washing or an errand at any time.
+
+Pull the sheet in a direction to slide all three buildings as far as they’ll go. Guide each down either drain, B for Bay or H for Hill. D, N and T are the Dawn, Noon and Night buildings. Heavy buildings stop after one square. Starch stops a slide on entry. Gates swap after every pull, even a pull where nothing moves. They bar entry, not departure. The hint for a pull shows where everything lands. You can undo as often as you like.
+
+Hang the sheet to settle the ward. Doing Sardine Row first opens the others. They follow the temples in the order in the vow table. Serving the matching god, solving its mystery or leading your own church gives you one pin. Hold a building still for one pull. Focus 3 gives you a single short pull for all buildings.
+
+Step between the stitches to run errands in the **Second City**. Within a ward, stairs connect every building to every other, even across the water. Between wards, stay on the same bank and in the same shift. No repeats on a single walk. Rehouse buildings whenever you’re between errands. Putting an errand aside resets that walk. Completed errands and their rewards stay with you.
+
+Each errand gives a gift, four devotion to its ward’s god and a memory of each window on the walk. After three errands and six settled wards ask Lem about a birthday. Choose a window, then do the ordinary task it describes anywhere outside the Division’s own actions. Return to Lem to pick the next. Where each task finishes determines where you can later observe that holiday. You can unpin the latest square until you bring the day home. After that the three places are permanent. Keep one holiday a day for an item and two devotion to the god of that window. Put the holidays away or take them out again at the Back Wash.
+
 ## Connections
+
+In [the Chapel of Small Portions](gospel.md), the school ice supplies a sprat on every voyage and the hot brick stands in for a hot oven when sealing a boat. Bring Pin ashore to gain one extra pin per sheet. Ib gives a short pull even without Focus. Rescuing Hare lets you cross water once each errand between buildings of the same shift in different wards.
 
 The [Hospice of the Lower Bar](pilgrim.md) recognizes your new congregation as a fifth political party. The six pilgrimage routes also count as testimony for saints at the Green, pass, Lantern Sea, Shingle Bay, Houndfell and Last Court.
 
@@ -46,6 +60,21 @@ The [Hospice of the Lower Bar](pilgrim.md) recognizes your new congregation as a
 - While vowed, some outcomes offer a local gift. Temple gifts and hospitality at a parish share a limit of one per day.
 
 ## Spoilers
+
+### A second city on the Bay
+
+Pull each sheet in these directions to put all streets at the Bay. N is north, S south, E east and W west.
+
+| Ward | Pulls | One walk from the starting building |
+| --- | --- | --- |
+| Sardine Row | NWN | Ice Room, Molly’s |
+| Avenue of Wings | SEEESE | Fish School, Molly’s, Bell Tent |
+| The Red End | WSESWSE | Fire Station, Molly’s, Ice Room, Fish School, Enamel Works |
+| Neck of the Ox | WEWSNEWN | Fish School, Goose Yard, Enamel Works, Linseed Mill, Lace Market, Bridal Chamber, Stable |
+| Threadneedle | NWW SWWSS | Run this errand last after changing banks. |
+| The Married Quarter | NNE SSW SESESE | Fish School, Ice Room, Molly’s, Bell Tent, Goose Yard, Kite Loft, Hot Baths, Enamel Works, Fire Station, Stable, Stock Pen, Scale House, Pledge Bank, Echo Court, Linseed Mill, Cot House, Bridal Chamber |
+
+For A word in private, rehouse Threadneedle using NWSWNWNW to put the mill and court on the Hill and leave the cot on the Bay. From the Cot House go to the Linseed Mill and Echo Court.
 
 ### Six mysteries
 

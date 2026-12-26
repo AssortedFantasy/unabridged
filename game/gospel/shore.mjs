@@ -61,7 +61,7 @@ function chapel(c,add){
 function kitchen(c,add){
   const f=c.f,s=f.sign
   for(const [id,condition,reason,label,verse] of [
-    ['bowl',s.board==='Teeth'&&(s.oven==='Heat'||c.rank('craft')>=4||c.state.bag.fenWax),'Teeth in the block. Seal it with Heat in the oven, Craft 4 or candle rush wax (kept).','Hollow the block',
+    ['bowl',s.board==='Teeth'&&(s.oven==='Heat'||c.rank('craft')>=4||c.state.bag.fenWax||c.state.bag.shTile),'Teeth in the block. Seal it with Heat in the oven, Craft 4, the hot brick or candle rush wax (kept).','Hollow the block',
       'The bowls grow larger. At last one comes out you can sit in with your knees up to your ears. Bet smears the seams with a thumbful of fat. The youngest boy takes a knife and writes BUTTER on the side.'],
     ['skin',s.string==='Breath'&&(s.board==='Heat'||c.trait('focus')>=2||c.has('rope')),'Breath in the skin. Cinch it with Heat in the block, Focus 2 or a coil of rope (kept).','Tie off the pudding',
       'The great pudding bucks and contracts. Bet ties it off in two places. There you are astride the middle, holding fast to a knot, a bladder the size of a bed at either end of you. “All the church will be wanting one.”'],

@@ -27,6 +27,8 @@ You can bake a sacrament with one bread at the hot oven. It restores four stroke
 
 The folding coracle from [Candle Fen](fen.md) can carry two and turn back a page once. Candle rush wax helps seal a boat. A glass nautilus from [the drowned railway](deep.md) adds two strokes. The captain’s conch from [the Division](shrine.md) can stand in for a speaking bell. All these items stay with you.
 
+In the Back Wash at the Division, run A cold supper for school ice and The committee sits for the hot brick. The ice puts a sprat in your boat every trip. The brick can seal a butter boat without a hot oven. In return, Pin, Ib and Hare can help move the city and walk its streets.
+
 ## Spoilers
 
 ### A reliable first voyage

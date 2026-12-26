@@ -3,6 +3,8 @@
 // founder, council, church, province and stir/sleep/walk. Branch-specific
 // marks live at their finish() calls. shBook, shTract and the six relics
 // identify leaders, published dissenters and initiates. No passive membership.
+// Back Wash at shLaundry off shFaces. shrine:linen0..5 free the printed
+// streets, errand0..5 leave permanent gifts, ordinary grants shDay.
 // A character may switch accounts at any time without losing their stories.
 import {gods,ids,bySite,items,account,modify,after,tick,status,page,bonuses} from './shrine/vows.mjs'
 import {liturgy,prayers} from './shrine/office.mjs'
@@ -12,10 +14,15 @@ import {ear,coin,earScene,coinScene,inland} from './shrine/speech.mjs'
 import {canon,canonScene,field,intercede} from './shrine/lives.mjs'
 import {govern,councilScene,parish} from './shrine/church.mjs'
 import {tests} from './shrine/replays.mjs'
+import {laundry,emptyLinen,wash,washScene} from './shrine/linen.mjs'
+import {streetGifts,streetScene,streetsActions} from './shrine/streets.mjs'
+import {linenTests} from './shrine/linenTests.mjs'
+import {birthday,birthdayNote,ordinary} from './shrine/birthday.mjs'
 const rites={night,wing,coal,ox,ear,coin}
 const scenes={night:nightScene,wing:wingScene,coal:coalScene,ox:oxScene,ear:earScene,coin:coinScene}
 const room=(name,desc)=>({name,desc,links:['shNave']})
 const places={
+  ...laundry,
   shNave:{name:'The Division',links:['glass'],desc:'At the end of a walk between two ranks of white pears you step into a paving of enormous blue and yellow tiles. Far below, through a crack in the glaze, you see the outline of a sleeping boy with a city on his back. A priest in a plain brown apron is serving soup.'},
   shTide:room('Ula’s Quay','Waves slap the upper windows of the fish market. Six stories below them the fishermen are playing a game of bowls in the dry.'),
   shMews:room('Mews of the Kite','Long poles sway against the blue. From each hangs a white ribbon with a date of birth and a weight in pounds and ounces.'),
@@ -28,6 +35,8 @@ const places={
 }
 const item=(name,desc)=>({name,desc})
 const allItems={
+  shDay:{name:'A square of ordinary time',desc:'There are a few drops of blue dye left in it. On the Broad Lip off Rimhaven they put it into the wash with the sails.',tags:'cloth linen sacred',slot:'charm',traits:{spirit:2,focus:1}},
+  ...streetGifts,
   ...items,
   shConch:item('The captain’s conch','Tells you stories with its mouth full. Visit the coasts while vowed to press a fish for oil.'),
   shCork:item('Melt’s ring','A little cork gasket. Doubles the product of the three trading dies.'),
@@ -74,11 +83,13 @@ function init() {
     steps:0,prints:[],verse:[],song:[],tithe:0,
     boat:null,rescued:[],line:null,flocks:[],forge:null,dies:[],city:null,casebook:null,auction:null,
     saints:{},bio:'',sources:[],rule:null,draft:null,seats:{},meeting:'',houses:[],round:0,goods:[4,4,4],tally:[0,0,0],policy:'',
-    body:'',answer:false,invested:false
+    body:'',answer:false,invested:false,linen:emptyLinen()
   }
 }
 function scene(c) {
   const f=c.f,k=bySite[c.at]
+  if(c.at==='shLaundry')return [washScene(c),birthdayNote(c)].filter(Boolean).join('\n\n')
+  if(c.at==='shLining')return streetScene(c)
   if(c.at==='shNave')return [
     f.order?status(c):'Read a chapter and take a vow at any of six temples. Outside acts can earn devotion or heresy. Leave freely through Prayer. At the Hall of Faces, make saints. At the Chapter House, found a faith.',
     f.body?'The soup is free, to anyone who will sit and talk with the priest.':f.answer?'“Where was I going?” asks the City Boy.':count(f)+'/6 mysteries. Bring the six relics together to hear the Boy speak.'
@@ -91,8 +102,10 @@ function scene(c) {
 }
 function journal(c) {
   const f=c.f
-  if(!f.order)return
+  const washNote=birthdayNote(c)||(f.linen.started&&!f.linen.birthday?'Back Wash off the Hall of Faces · '+f.linen.town.filter(Boolean).length+'/6 wards, '+f.linen.walks.length+'/6 errands. Lem wants a normal day for her son.':'')
+  if(!f.order)return washNote||undefined
   const lines=[status(c)+' · Pray anywhere to leave. The Division lies off the Glass Marches.']
+  if(washNote)lines.push(washNote)
   if(f.order==='wing'&&f.line)lines.push(wingScene(c))
   if(f.bio)lines.push(canonScene(c))
   if(f.order==='own')lines.push(f.rule.text+' Chapter House · '+f.round+' councils, '+f.houses.length+' houses.')
@@ -107,6 +120,9 @@ function actions(c,add) {
   if(c.at==='shNave')nave(c,add)
   if(c.at==='shFaces')canon(c,add)
   if(c.at==='shChapter')govern(c,add)
+  if(c.at==='shLaundry')wash(c,add)
+  if(c.at==='shLining')streetsActions(c,add)
+  if(f.linen.started)birthday(c,add)
   if(k) {
     liturgy(c,add,k)
     if(f.order===k&&!page(f).end)rites[k](c,add)
@@ -122,6 +138,7 @@ function actions(c,add) {
 }
 function react(c,a,prev) {
   const f=c.f
+  if(f.linen.triptych)ordinary(c,a,prev)
   if(!f.order)return
   after(c,a,prev)
   migrate(c,a,prev)
@@ -131,6 +148,6 @@ function react(c,a,prev) {
   if(f.body==='sleep'&&page(f).fault){page(f).fault--;c.log('A long conversation with a sleeping child. One less heresy on waking.')}
 }
 export default {
-  id:'shrine',title:'The Division',guide:{at:'glass',text:'Take a vow to one of six little gods, defend a heresy, make saints or found a faith.'},
-  items:allItems,places,init,scene,journal,actions,modify,after:react,tick,bonuses,tests
+  id:'shrine',title:'The Division',guide:{at:'glass',text:'Take a vow to one of six little gods, write a faith of your own or lift a city off a sleeping boy.'},
+  items:allItems,places,init,scene,journal,actions,modify,after:react,tick,bonuses,tests:[...tests,...linenTests]
 }

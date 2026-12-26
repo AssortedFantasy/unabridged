@@ -53,7 +53,7 @@ export function launch(c,add){
   const needBook=f.boat==='book'&&!c.state.bag.fenBoat
   const disabled=!f.boat?'Ready a boat on the Kitchen Steps.':!f.gate?'Open a way through the lip.':needBook?'Recover the folding coracle or change boats.':''
   add('launch','Go down the throat',{disabled,hint:disabled?'Your boat and passage are reusable.':duration(c)+' strokes · '+vessels[f.boat].seats+' seat(s). '+(talents[f.hand]||'Carry a miracle on your tongue for an advantage.')+(f.packed?' Bread packed.':'')},()=>{
-    f.trip={boat:f.boat,gate:f.gate,sign:f.hand,left:duration(c),turn:0,p:0,cargo:[],last:0,cool:0,leap:false,boot:false,fish:false,door:false,feast:false,asked:false}
+    f.trip={boat:f.boat,gate:f.gate,sign:f.hand,left:duration(c),turn:0,p:0,cargo:[],last:0,cool:0,leap:false,boot:false,fish:!!c.state.bag.shIce,door:false,feast:false,asked:false}
     c.move('gospelGullet')
     c.log('When your boat goes over the lip the people on the beach close their eyes.\n\nThe sea goes on inside. There is a little more of it than you would expect. A row of landing stages stands above the current. Against each is a number cut deep in the gum.')
   })
