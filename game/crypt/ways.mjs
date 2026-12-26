@@ -84,6 +84,7 @@ export function works(c,add,field) {
     page(c,'','I sweep the fragments aside. The blue cord runs through freely.')
   }
   if(k!=='open') {
+    if(k==='hinge'&&c.has('cryptSnail'))doIt('pearlHinge','Let the pearl snail eat the pins','A silent breach. Keep the snail.',()=>breach('A trail of silver round each bronze pin. The whole thing comes out in my hand.',0))
     const amount=force(c,k)?left:power(c)
     doIt('dig','Excavate · '+Math.min(amount,left)+' of '+left,'Dig, craft and might. +1 Dread. Creates a permanent passage. '+Math.ceil(left/amount)+' strokes.',()=>{
       if(amount>=left) breach('A block the size of a bread oven falls away into the dark.')

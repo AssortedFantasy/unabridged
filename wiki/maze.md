@@ -30,6 +30,8 @@ Each mail run uses a new chart. You can put it aside or return the mailbag for a
 
 ## Connections
 
+Ring the Cut Stair in [The Long Funeral](crypt.md) and complete two scores. Carry Loy’s door chalk to open one adjacent stone wall per ferry board. Help both engineers at the Bridge of Teeth for a direct passage between Whalebone Common and the bridge. Bringing Edda home, saving the class and recovering the Bell from the well all help in the crypt.
+
 At Whalebone Common you can fit one aid at a time. Rope or a surveyor’s chain from [The King’s Survey](atlas.md) lets you step ashore early. Friday’s bell from [The Country Under the Stairs](mirror.md) or Heart 3 lets you turn the pursuer around once and qualifies you for the second bridle. You can also learn the bridle locally. Cloth, Fire gear or Hod supplies a cork lining. Oil, Craft 4 or a tray of eggs unlocks moulting oil.
 
 ## Spoilers

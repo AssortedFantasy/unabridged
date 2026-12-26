@@ -10,7 +10,7 @@ import {tableScene,tableActions,startTable} from './maze/table.mjs'
 import {mail,deliver} from './maze/mail.mjs'
 
 export default {
- id:'maze',title:'A Bed in Madder',tests,
+ id:'maze',title:'A Bed in Madder',tests,needs:['crypt'],
  guide:{at:'glass',text:'Find a missing girl in a red cellar. Follow a giant burrowing worm through the drowned glassworks.'},
  places:{
   mazeHouse:{name:'The red cellar steps',links:['glass'],desc:'Endle has a bedroom at the top of the steps, a kitchen on the half landing and a pew beside the trapdoor. He has been expecting something a very long time.'},
@@ -61,6 +61,9 @@ export default {
      }
    }
    if(c.at!=='mazeTrain'||navigation(c,add))return
+   if(c.done('crypt:jaw')&&c.items.cryptPeg)add('jaw','Ride to the Bridge of Teeth',{group:'Travel',hint:'Enter the refuge at 2B2 in the Long Funeral.'},()=>{
+     c.move('crypt2B2');c.log('The railings of a bridge go by at eye level. Edda helps you up the last three rungs.')
+   })
    mail(c,add)
    add('table','Take a place at the long table',{hours:0,hint:'Dinner with Edda, passenger business and the ferry charter.'},()=>{
      f.table='';c.move('mazeTable');c.log('Edda pulls out the chair next to hers.')

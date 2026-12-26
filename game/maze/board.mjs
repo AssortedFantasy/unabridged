@@ -7,6 +7,7 @@ function paint(m,s,i){
   if(ix>=0)return String(ix+1)
   if(i===s.foot)return '@'
   if(s.boxes.includes(i))return 'O'
+  if(s.door===i)return '.'
   if(s.holes.includes(i))return '#'
   const v=m.tiles[i]
   if('O@123456789'.includes(v)||s.cargo.includes(v))return '.'
@@ -51,7 +52,7 @@ function rules(m,s){
   ].filter(Boolean).join('\n')
 }
 const describe=(m,s)=>[s.walk?'Walk @ '+loc(m,s.foot):'Steer 1 '+loc(m,s.body[0]),
-  !m.hunt?'reversals '+s.flip:'',s.skin?'linings '+s.skin:'',s.shed?'scales '+s.shed:'',
+  !m.hunt?'reversals '+s.flip:'',s.skin?'linings '+s.skin:'',s.shed?'scales '+s.shed:'',s.chalk?'one chalk door':'',
   s.cargo?'aboard '+s.cargo:'', 'beat '+s.t].filter(Boolean).join(' · ')
 export const mapFor=f=>f.run.id==='drift'?f.drift:legs[f.run.id]
 export function boardScene(c){
@@ -75,6 +76,7 @@ function replay(m,r){
   r.s=r.path.reduce((s,k)=>advance(m,s,k),begin(m,r.kit))
 }
 function name(m,s,k,next){
+  if(k.startsWith('draw'))return 'Chalk a door at '+loc(m,next.door)
   if(k==='flip')return 'Reverse · '+loc(m,next.body[0])+' leads'
   if(k==='shed')return 'Shed the tail at '+loc(m,s.body.at(-1))
   if(k==='switch')return s.walk?'Take the reins':'Direct the walker'
@@ -117,7 +119,7 @@ export function boardActions(c,add,finish){
   }
   if(r.path.length<128){
     for(const [k,n] of options(m,s)){
-      const group=k.startsWith('off')?'Go ashore':steps[k]?(s.walk?'Walk':'Steer Madder'):'Maneuvers'
+      const group=k.startsWith('draw')?'Loy’s door chalk':k.startsWith('off')?'Go ashore':steps[k]?(s.walk?'Walk':'Steer Madder'):'Maneuvers'
       add(k,name(m,s,k,n),{group,hours:0,hint:hint(m,s,k,n)},()=>{
         r.path.push(k);r.s=n
         report(c,m,s,k,n)

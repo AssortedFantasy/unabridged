@@ -8,7 +8,12 @@ const well='sailwell n n e e offn n s s e s s s dock '
 const complete=start+lift+lock+heat+fist+well
 const post=['maze:mail',...Array.from({length:15},(_,i)=>c=>'maze:'+c.f.drift.track[i]),'maze:dock']
 const pens=complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock '
+const bridge=[route('',complete+'land go:glass go:ruin go:crypt1A1').steps,'crypt:flights',
+  'crypt:flight0','crypt:fileSwap','crypt:bellUndo','crypt:through','crypt:bellStep1','crypt:bellUndo','crypt:bellStop',
+  ['22100032','100','1222122','112323203210','122230012','140334421'].map((s,i)=>['crypt:flight'+i,...[...s].map(k=>'crypt:bellStep'+k),'crypt:cadence']),
+  ['back','go2','go5','go1','underJaw','bear0','crossJaw3','recallLamp','bear1','crossJaw2','bear1','crossJaw1','bear1','crossJaw1','braceJaw','toMadder'].map(k=>'crypt:'+k)]
 export const tests=[
+ {name:'A stair in the throat',steps:[bridge,'maze:past','maze:saillift','maze:draww','maze:w','maze:pause','maze:discard','maze:jaw'],check:c=>c.at==='crypt2B2'&&c.done('crypt:jaw')},
  {name:'A free ferry, a paid post',steps:[route('',pens+'table dinner askwhy askbait mealdoor sit terms term01 term20 sign street').steps,post,post,post,'maze:stamp'],check:c=>c.has('mazeCoat')&&c.count('mazeStamp')===2&&c.done('maze:post')},
  route('Ladder with comb and bird','sailcellar n n s e e wait s e e n n n w w w w dock',c=>c.f.voyages.cellar.cargo.length===3&&c.f.voyages.cellar.ports.includes('X')),
  route('Calves in the pens',complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock',c=>c.has('mazeBell')&&c.has('mazeMitts')&&c.done('maze:pens')),

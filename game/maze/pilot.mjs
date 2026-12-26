@@ -16,7 +16,7 @@ export function pilot(m,start,goal,limit=3200){
     for(const [k,next] of options(m,s)){
       if(q.length>=limit){stopped=true;break}
       const sig=[next.body.join('.'),next.foot,+next.walk,next.boxes.join('.'),next.holes.join('.'),
-        [...next.cargo].sort().join(''),next.flip,next.still,next.shed,next.skin,steam?next.t%3:0,next.out].join('/')
+        [...next.cargo].sort().join(''),next.flip,next.still,next.shed,next.skin,next.door,steam?next.t%3:0,next.out].join('/')
       if(seen.has(sig))continue
       seen.add(sig)
       q.push(next);parents.push(i);moves.push(k)

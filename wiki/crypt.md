@@ -57,11 +57,38 @@ The **Book of relics** lists all 34 powers and the locations of buried pieces. S
 
 Accept all three commissions if you like. **Freight book** finds a clear route, or suggests the work needed to open one. Order a convoy partway by calling it to your position. Every gap needs a bridge. A barge needs water or a raised path in each intermediate room. Capping the current at 3A1 can spare a lot of work.
 
+### The Cut Stair
+
+At a refuge, the Cut Stair or the Bridge of Teeth, choose **Ring the Cut Stair**. Move two processions on one bell rope. You stay in your room. Each direction shows where Red and White will end up, in that order. Get both to their destinations at once. Each can also visit its own voice along the way. You can replay a score for both voices.
+
+Your tunnels and sluices change the routes. An open passage or gap carries the sound. A wall stops only the blocked file. Hold one side still with a knot, free in sunlight. Undo freely, listen ahead for a hint, or try the plaster cast to hear the original routes. Return to the room to pause. A score lasts up to 96 bells.
+
+Completed scores open two-way stairs between the destinations. After six you can also link any two rooms you’ve visited. Pin one on the survey, stand in the other and compose a private stair. White goes in exactly the opposite direction. You have 16 knots. A new successful composition replaces the old crossing. All stairs carry you alone. The usual arrival hazards apply.
+
 ## Connections
+
+Loy’s door chalk opens a wall on each ferry run in [A Bed in Madder](maze.md). Rescuing Edda lets you exchange the two processions once per score. The Bell from the well lets a bell pull pass through walls once per score. Both abilities are optional.
 
 Carry personal messages for the delegations to Candle Fen, the Ninth Borough and the Jade Estuary. A house in [Aul](after.md) offers another way to help Osric. Pitch from [Copper Delve](deep.md) and tallow hands from Aul fuel the lamp. Active shapes from [Ard](marrow.md) are useful for digging, reaching high relics and enduring the Lower Sky.
 
 ## Spoilers
+
+### Two flights and the living bridge
+
+On the plaster cast, the following Red directions reach both voices on each score. N, E, S and W are compass directions. U means up and D means down.
+
+| Score | Pulls |
+| --- | --- |
+| Two kinds of hunger | N N S S S N E N N W S |
+| A bridge on the back | N N W S E |
+| Under the flotilla | E S S E S E E W S |
+| The first splinter | W W E E S W S W N W S S E N N |
+| Where the road began | N E N N S S S W N N E S |
+| A meeting of hands | E U S N N W W U U S E |
+
+After all six, go south, down and east from 1A1. Get the four people across at 2B2 in 16 beats by having Pel take everyone across one at a time and return alone. Retry for the two optional boxes. A prop allows load 6. A smoke pot adds six beats, water three, daylight two. The singers’ bowl gives four back. Rescue the school in the glassworks for a faster Bree and use the Bell from the well for a free lamp return.
+
+Saving the archive lets you keep two private stairs. The pearl snail opens bronze gates. The repaired bridge becomes a refuge with a passage to Whalebone Common once you’ve brought Edda back.
 
 ### People and doors
 

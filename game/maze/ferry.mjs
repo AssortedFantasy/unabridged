@@ -29,6 +29,7 @@ export function start(c,m){
   const kit=m.hunt?{still:c.state.bag.miBell||c.rank('heart')>=3||f.warbler||f.meal==='truth'?1:0}:
     optionsFor(c).includes(f.rig)?{...outfit(f)[2]}:{}
   if(!m.hunt&&f.meal==='truth')kit.flip=(kit.flip||0)+1
+  if(!m.hunt&&c.state.bag.cryptChalk)kit.chalk=true
   if(m.id==='drift'){
     if(f.bill[0]===1)kit.split=true
     if(f.bill[1]===0)kit.flip=(kit.flip||0)+1

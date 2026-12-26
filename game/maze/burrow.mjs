@@ -14,14 +14,14 @@ export function begin(m,kit={}){
   const body=m.body.slice(0,m.body.length-(kit.short?1:0))
   return {body,foot:m.start,walk:m.start>=0,boxes:m.crates,holes:[],cargo:'',t:0,out:'',
     flip:(m.flip??1)+(kit.flip||0),still:kit.still||0,skin:kit.skin||0,
-    shed:kit.shed||0,split:m.split||!!kit.split}
+    shed:kit.shed||0,split:m.split||!!kit.split,chalk:!!kit.chalk,door:-1}
 }
 export function loc(m,i){return 'ABCDEFGH'[i%m.width]+(Math.floor(i/m.width)+1)}
 export function neighbor(m,i,k){
   const [dx,dy]=steps[k],x=i%m.width+dx,j=i+dx+m.width*dy
   return x>=0&&x<m.width&&j>=0&&j<m.size?j:-1
 }
-const floor=(m,s,i)=>s.holes.includes(i)?'#':m.tiles[i]
+const floor=(m,s,i)=>s.door===i?'.':s.holes.includes(i)?'#':m.tiles[i]
 const occupied=(s,i)=>s.boxes.includes(i)||s.body.includes(i)||s.foot===i
 export const open=(m,s)=>m.plates.every(i=>occupied(s,i))
 function pass(m,s,i,who){
@@ -111,7 +111,12 @@ export const berth=(m,s)=>!m.hunt&&s.foot<0&&ready(m,s)&&'XD'.includes(m.tiles[s
 export function advance(m,state,key){
   if(state.out)return
   const s={...state,t:state.t+1}
-  if(key==='flip'){
+  if(key.startsWith('draw')){
+    if(!s.chalk||m.hunt)return
+    const j=neighbor(m,s.walk?s.foot:s.body[0],key.slice(4))
+    if(j<0||m.tiles[j]!=='#')return
+    s.door=j;s.chalk=false
+  }else if(key==='flip'){
     if(m.hunt||s.walk||!s.flip)return
     s.body=s.body.slice().reverse()
     if(!burn(m,s,s.body[0]))return
@@ -152,6 +157,7 @@ export function options(m,s){
     if(m.tiles.includes('!'))keys.push('wait')
     if(s.foot>=0)keys.push('switch')
     else if(s.split)keys.push(...stepIds.map(k=>'off'+k))
+    if(s.chalk)keys.push(...stepIds.map(k=>'draw'+k))
   }
   return keys.flatMap(key=>{
     const next=advance(m,s,key)
