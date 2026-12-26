@@ -20,7 +20,13 @@ Once you can steer, move head 1 to collect loads and reach a dock. Each letter t
 
 Later you can step ashore from the head. Switch freely to move either walker or worm. A walker can fetch a load without adding length. Walk back into the head or tail to rejoin before docking.
 
-Repeat soundings to recover missed finds. The first successful landing at the glass nursery sets the calves’ home permanently. All the puzzles can be solved with bare reins.
+Repeat soundings to recover missed finds. The first successful landing at the glass nursery sets the calves’ home permanently. All the puzzles can be solved with bare reins. You have 128 commands on each board.
+
+### The long table
+
+Visit the passengers in Whalebone Common between voyages. Personal effects unlock stories and equipment. After the nursery, choose a fare, route and owner. The preview gives the resulting purse and votes. Each must be zero or higher. Signing permanently sets your terms on the mail runs.
+
+Each mail run uses a new chart. You can put it aside or return the mailbag for another job. Aim to take the three letters in the posted order within 15 beats. A star earns a lost property stamp, worth 3 coins at the inn in Whalebone Common. Collect all three different guild orders for the postmaster’s coat.
 
 ## Connections
 
@@ -35,3 +41,9 @@ At Scree Lift, go east, south, west twice, south. Reverse, go south, east twice,
 For the upper gate at the well, fetch the smith on foot first. Push the cask north and then east onto the right plate. Take the clapper and mould in Madder’s mouth. Approach the left plate from the west so your tail holds it down.
 
 For the deep nursery landing, take the white calf by mouth first, reverse immediately and send a walker west from C1 to collect the red calf. Return down the D column and turn west through the steam to the cracked floor. The deep landing gives swim shoes. The upland pens give calving gloves.
+
+### The charter
+
+Have dinner to improve Folt’s vote. Discuss the comb and bill of sale together to publish Edda’s book and gain another reversal. The other dinner arrangements offer healing or a direct trip from the Glass Marches. Opening the strike fund improves the purse. Combining the white flag and time book lets you support either Tul or Nack.
+
+The dog from the lock and hare beds from the greenhouse earn a whistle at the table. Use it on each mail run for a full route from the start in guild order.

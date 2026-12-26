@@ -6,7 +6,10 @@ const heat='sailheat e s e e n e s s dock '
 const fist='sailfist n n e n n offw w w s s e e e e e dock '
 const well='sailwell n n e e offn n s s e s s s dock '
 const complete=start+lift+lock+heat+fist+well
+const post=['maze:mail',...Array.from({length:15},(_,i)=>c=>'maze:'+c.f.drift.track[i]),'maze:dock']
+const pens=complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock '
 export const tests=[
+ {name:'A free ferry, a paid post',steps:[route('',pens+'table dinner askwhy askbait mealdoor sit terms term01 term20 sign street').steps,post,post,post,'maze:stamp'],check:c=>c.has('mazeCoat')&&c.count('mazeStamp')===2&&c.done('maze:post')},
  route('Ladder with comb and bird','sailcellar n n s e e wait s e e n n n w w w w dock',c=>c.f.voyages.cellar.cargo.length===3&&c.f.voyages.cellar.ports.includes('X')),
  route('Calves in the pens',complete+'sailcradle n n n n wait offw w e e flip e e e offs s n n n n dock',c=>c.has('mazeBell')&&c.has('mazeMitts')&&c.done('maze:pens')),
  route('Debt from the well',start+lift+lock+'sailwell n n e e offn n s s e flip w s s e n w n e s s w w w n n e e n n w w dock',c=>c.f.voyages.well.cargo.length===4&&c.f.voyages.well.ports.includes('X')),

@@ -25,7 +25,16 @@ export const equipment={
 }
 export function outfit(f){return equipment[f.rig]??equipment.plain}
 export function start(c,m){
-  const kit=m.hunt?{still:c.state.bag.miBell||c.rank('heart')>=3||c.f.warbler?1:0}:outfit(c.f)[2]
+  const f=c.f
+  const kit=m.hunt?{still:c.state.bag.miBell||c.rank('heart')>=3||f.warbler||f.meal==='truth'?1:0}:
+    optionsFor(c).includes(f.rig)?{...outfit(f)[2]}:{}
+  if(!m.hunt&&f.meal==='truth')kit.flip=(kit.flip||0)+1
+  if(m.id==='drift'){
+    if(f.bill[0]===1)kit.split=true
+    if(f.bill[1]===0)kit.flip=(kit.flip||0)+1
+    if(f.bill[2]===0)kit.skin=(kit.skin||0)+2
+    if(f.bill[2]===2)kit.shed=(kit.shed||0)+1
+  }
   c.f.menu=''
   launch(c,m,kit)
 }

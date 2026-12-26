@@ -62,8 +62,10 @@ export function boardScene(c){
   return [m.name+' · '+m.goal,heading(m,s),describe(m,s)+'\n'+note(m,s),
     tasks.length?'Find '+tasks.join(' · '):'',under.length?'Underfoot '+under.join(', '):'',
     s.out==='swallowed'&&!ready(m,s)?'Edda is still there. Undo or start over.':'',
+    rLimit(run),
     run.help?rules(m,s):''].filter(Boolean).join('\n')
 }
+const rLimit=r=>r.path.length>=118?'Commands left '+(128-r.path.length)+' of 128. Undo or restart to recover them.':''
 export function launch(c,m,kit){
   c.f.run={id:m.id,kit,path:[],s:begin(m,kit)}
   c.move('mazeRun')
@@ -138,6 +140,9 @@ export function boardActions(c,add,finish){
     const path=pilot(m,s,()=>true,3800)
     c.log(path?.length?'Try “'+name(m,s,path[0],advance(m,s,path[0]))+'”. I can see a way out in '+path.length+' commands.':
       path===false?'“That’s a blind pocket. Back up a little.”':'“Too many turns to see ahead. '+(tips[m.id]||'Try carrying your loads on foot.')+'”')
+  })
+  if(m.track&&c.has('mazeWhistle'))add('dog','Call Tul’s finder',{...tools,hint:'Follow a 15-beat path to all four loads, with bare reins.'},()=>{
+    c.log('The dog comes running back and traces the route from the start. '+m.track.map(k=>steps[k][2]).join(' · ')+'.')
   })
   add('pause','Pause and go back',tools,()=>{c.move(m.hunt?'mazeHouse':'mazeTrain');c.log('You leave a thread tied to the last nail.')})
 }
