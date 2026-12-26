@@ -19,7 +19,7 @@ const arrive={
   pin:'Bet looks at the tiny woman standing on your knuckle. “You,” she says, and puts her hand over the pocket of her apron. “I remember you.”',
   ib:'A man in a clean shirt with a great stain of gravy on his back walks straight up the beach to the kitchen. Nobody remarks on it until one of the younger women says, “That was my dad.”',
   cat:'The first eyes to meet the cat’s belong to a little girl. Both drop at once to their hands and knees. They go up the beach like that, never looking away.',
-  let:'Bet, who was married for a time to a priest, drops a stitch she has held on a needle for the best part of seven years.',
+  let:'Bet, who was married for a time to a priest, drops a stitch she has held on a needle for the best part of seven years. Letty wants you in the Priest’s Pocket on the Kitchen Steps.',
   hare:'Bet catches him under the armpits. He is still growing. You can see her adjust her idea of the length of him as she goes to put his feet on the beach.\n\n“Mama,” he says, “they’ve got a kettle on in there.”'
 }
 const usedSeats=t=>t.cargo.filter(k=>k!=='pin').length

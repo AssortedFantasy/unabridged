@@ -77,6 +77,11 @@ export const gods = {
 }
 
 export const ids = Object.keys(gods)
+// An optional written chapter from gospel, never a seventh temple or a
+// seventh relic. Keep the six mystery checks bound to ids.
+export const authors={...gods,supper:{
+  name:'Sweeting',skill:'heart',gift:'Turn fish to bread, lay three tables anywhere and feed each from the other two.'
+}}
 export const bySite = Object.fromEntries(ids.map(k=>[gods[k].site,k]))
 // Votive objects are unique keepsakes. Their prayer uses still work in the
 // bag, their ordinary uses (magnifier, ligature, lamp...) need a free slot.
@@ -93,6 +98,7 @@ export const items = Object.fromEntries(ids.map(k=>{
   return [g.relic,{name:g.relicName,desc:g.desc,slot,traits,tags:'relic sacred'}]
 }))
 export const dignities={
+  supper:['Bread cutter','heart','spirit'],
   night:['Watcher','wild','sight'],
   wing:['Courier','guile','speed'],
   coal:['Charcoal porter','craft','fire'],
@@ -149,6 +155,7 @@ function weigh(c,a,prev) {
     ox: a.id==='rest' && (prev ? prev.hp===prev.maxHp : c.hp===c.maxHp),
     ear: xp && f.verse.includes(xp),
     coin: delta>=4,
+    supper: prev&&['bread','fish'].some(k=>(prev.bag[k]||0)>0&&!c.has(k)),
   }[fear]
   const merit={
     night: a.hours && !['rest','wait'].includes(a.id) && (hour>=19 || hour<=4) ? 1 : 0,
@@ -157,6 +164,7 @@ function weigh(c,a,prev) {
     ox: prev ? Math.min(3,lostHealth(c,prev)) : 0,
     ear: xp && !f.verse.includes(xp) ? f.verse.length===2 ? 3 : 1 : 0,
     coin: delta<0&&!evenTrade(c,a) ? Math.min(3,Math.ceil(-delta/2)) : 0,
+    supper: prev&&(c.count(f.course||'bread')>(prev.bag[f.course||'bread']||0))?(f.course==='fish'?2:1):0,
   }[love]
   return {score:demerit ? -1 : merit,xp,to,seen,back}
 }
@@ -213,6 +221,7 @@ export function after(c,a,prev) {
   if(!f.order || a.id.startsWith('shrine:'))return
   const applies = k => chapter(f)===k || chapter(f,'fear')===k
   const {score,xp,to,seen,back}=weigh(c,a,prev)
+  if(chapter(f)==='supper'&&score>0)f.course=f.course==='fish'?'bread':'fish'
   if(to && applies('wing')) {
     f.steps=seen ? 0 : (f.steps+1)%3
     f.prints=[...f.prints,to].slice(-5)
@@ -265,6 +274,7 @@ export function tick(c,from,to) {
 }
 
 export function reset(f) {
+  f.course='bread'
   f.wind=f.guard=f.sale=f.sparks=f.steps=0
   f.tutor=f.open=''
   f.prints=[]
@@ -277,6 +287,8 @@ export function status(c) {
   bits.push(title(f)+' · '+p.dev+'/'+maxDev(f)+' devotion',orthodox(f)?p.fault+'/3 heresy':'dissent · '+p.zeal+' transgressions')
   if(observes('ear'))bits.push('verse '+(f.verse.join(', ')||'empty')+(f.song.length ? ' · last '+f.song.join(', ') : ''))
   if(observes('wing'))bits.push('flight '+f.steps+'/3 · '+f.prints.map(k=>c.place(k).name).join(' → '))
+  if(chapter(f)==='supper')bits.push('next gain '+(f.course||'bread'))
+  if(chapter(f,'gift')==='supper'&&f.tables.length)bits.push(f.tables.map(t=>c.place(t.at).name+' ('+t.gifts.length+'/2)').join(' · '))
   if(f.wind)bits.push(f.wind+' free roads')
   if(f.guard)bits.push(f.guard+' brace')
   if(f.sale)bits.push(f.sale+' discounts')

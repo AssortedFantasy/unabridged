@@ -1,10 +1,11 @@
-import {gods,ids,page,bless,barred} from './vows.mjs'
+import {authors as gods,ids,page,bless,barred} from './vows.mjs'
 import {lives,jobs} from './lives.mjs'
 import {join,enlist,dismissal} from './office.mjs'
 
 // Drafts do nothing until signed. The same virtue, transgression and rite
 // functions govern a written rule and its parent chapters.
 const chapters={
+  supper:['Gain bread (+1), then fish (+2), alternating by turn','lose the last of your bread or fish on a turn'],
   night:['Start a timed turn from 19 to 04 (+1)','start a timed turn from 10 to 14 (exclude Wait and Rest from both)'],
   wing:['Three ordinary roads outside the last five prints (+2) without a repeat','step straight back to the preceding footprint on an ordinary road'],
   coal:['Pay materials without coin (+1 per kind spent after sparks, up to 3)','pay a coin cost'],
@@ -14,7 +15,8 @@ const chapters={
 }
 const nouns=['Watch','Flight','Hearth','Company','Choir','Family']
 const epithets=['the Drowned Star','the Missing Mile','the Last Match','the Fallen Roof','the Inner Room','the Long Penny']
-function name(d) {return 'The '+nouns[ids.indexOf(d.love)]+' of '+epithets[ids.indexOf(d.fear)]}
+function name(d) {return 'The '+(d.love==='supper'?'Supper':nouns[ids.indexOf(d.love)])+' of '+(d.fear==='supper'?'the Long Hunger':epithets[ids.indexOf(d.fear)])}
+const gospel=c=>['guest','pair','last','body'].some(id=>c.done('gospel:'+id))
 function text(d) {return chapters[d.love][0]+'. Taboo · '+chapters[d.fear][1]+'. Taboo wins ties. Rest and Wait are exempt from all hour-of-day tests. Miracles of '+gods[d.gift].name+'.'}
 const keys=['love','fear','gift']
 const stages=['Choose the observance','Choose the taboo','Choose the miracles','Seal the rule']
@@ -119,7 +121,7 @@ function draft(c,add) {
       c.log('You dictate the first rule to Maya. “And the spelling?” she asks. You wave your hand. For the next six hundred years it will be a matter of controversy.')
     } else c.log('The founding hand stays under the new strokes, quite legible in the sunlight.')
   })
-  else for(const k of ids) {
+  else for(const k of gospel(c)?[...ids,'supper']:ids) {
     const g=gods[k]
     add('write'+k,g.name,{group,hours:0,hint:[chapters[k][0],chapters[k][1],g.gift][d.step]},()=>{
       d[keys[d.step]]=k;d.step++
@@ -149,8 +151,8 @@ function policies(c,add) {
 export function govern(c,add) {
   const f=c.f, group='Chapter house'
   if(f.draft)return draft(c,add)
-  const ready=Object.keys(f.saints).length || ids.some(k=>f.accounts[k].end) || c.has('shTract')
-  if(!f.rule||f.order==='own')add('draft',f.rule?'Amend the written rule…':'Write a rule for a new faith…',{group,hours:0,disabled:ready?'':'Canonize a saint, finish a temple mystery or write a tract',hint:'Borrow one observance, one taboo and one set of prayers. Amendments cost one ink to sign.'},()=>{
+  const ready=Object.keys(f.saints).length || ids.some(k=>f.accounts[k].end) || c.has('shTract') || gospel(c)
+  if(!f.rule||f.order==='own')add('draft',f.rule?'Amend the written rule…':'Write a rule for a new faith…',{group,hours:0,disabled:ready?'':'Canonize a saint, finish a temple mystery, write a tract or finish the Gospel at Rimhaven',hint:'Borrow one observance, one taboo and one set of prayers. Amendments cost one ink to sign.'},()=>{
     f.draft={step:0}
     c.log('Maya lays a fresh sheet on the seat of the cart. Which acts will you honor?')
   })

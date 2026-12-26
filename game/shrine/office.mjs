@@ -1,4 +1,5 @@
-import {gods,page,title,chapter,orthodox,barred,bless,status,reset,dignities} from './vows.mjs'
+import {authors as gods,page,title,chapter,orthodox,barred,bless,status,reset,dignities} from './vows.mjs'
+import {tables} from './tables.mjs'
 
 export function leave(c) {
   const f=c.f
@@ -42,6 +43,7 @@ const schools=['blade','lore','craft','guile','wild','heart']
 function miracle(c,add,k) {
   const f=c.f
   const ask=(id,label,n,opts,doit)=>say(c,add,id,label,n,opts,doit)
+  if(k==='supper')return tables(c,ask)
   if(k==='night') {
     ask('net','Dip a net in shade',2,{hint:'Two fish at once. Double in sunlight from 05 to 18.'},()=>{
       const n=c.time>=5 && c.time<19 ? 4:2
@@ -115,6 +117,7 @@ function miracle(c,add,k) {
 }
 
 const forbidden={
+  supper:['Eat the last mouthful','fish','They open the doors to show you the enormous dark pantry and its last three scales of silver.'],
   night:['Eat the noon sun','oil','He tumbles back down the sky, trailing flax and little orange beads.'],
   wing:['Damn the good road','rope','They plant a little orchard of gibbets. By evening the fruit begins to swing.'],
   coal:['Mint the teeth','iron','With the money you could buy a fire of your own and enough kindling for a year.'],

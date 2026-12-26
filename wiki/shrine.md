@@ -31,7 +31,17 @@ Equip a temple relic for its ordinary uses. Its prayer benefit works from your b
 
 In the Hall of Faces, choose a life. Visit two witnesses in person or use deeds you already accomplished as evidence. The first two witnesses determine which offices that saint can hold. Bring 3 devotion back to the hall. You can ask your saints for favors while serving any faith, even in dissent.
 
-One saint, a completed mystery or a written defense of heresy qualifies you to found a religion in the Chapter House. Pick an observance, taboo and set of miracles independently. If an action would both earn devotion and break the rule, the taboo wins. Sign an amendment for one ink whenever you want to change the rule.
+One saint, a completed mystery, a written defense of heresy or the last chapter of [the Gospel According to the Hungry](gospel.md) qualifies you to found a religion in the Chapter House. Pick an observance, taboo and set of miracles independently. If an action would both earn devotion and break the rule, the taboo wins. Sign an amendment for one ink whenever you want to change the rule.
+
+Finishing the Gospel at Rimhaven adds Sweeting to all three choices. The observance alternates between gaining bread and gaining fish, starting with bread. Each gain must be on a different turn. They earn one and two devotion respectively. The taboo is losing the last of your bread or fish. As with other rules, actions of the Division itself are exempt.
+
+Sweeting’s miracles turn one fish into two bread and 4 health for one devotion. You can also set three tables anywhere for two devotion each. You need a different place and a different party for each. Serve a bread or a fish at one table for one devotion to send it to the others. Each has room for two gifts. Collect in person for 3 health per gift, then pack up the empty table to move it. Tables survive changes of faith.
+
+| Guests | Receive bread | Receive fish |
+| --- | --- | --- |
+| Labourers | Wood | Ore |
+| Brides | Cloth | Oil |
+| Scholars | Ink | Herb |
 
 **Parish map and gifts** lets you donate goods or spend eight hours visiting the sick for two of each share. Every council consumes the shares shown, then collects income. Appoint saints to improve it. Establish houses in person as leader. Each adds two of one resource and consumes one of the next after each judgment. You can never owe shares. After six judgments you can adopt a constitution and replay the cases for teaching. Nothing runs down between judgments.
 
@@ -49,7 +59,7 @@ Each errand gives a gift, four devotion to its ward’s god and a memory of each
 
 ## Connections
 
-In [the Chapel of Small Portions](gospel.md), the school ice supplies a sprat on every voyage and the hot brick stands in for a hot oven when sealing a boat. Bring Pin ashore to gain one extra pin per sheet. Ib gives a short pull even without Focus. Rescuing Hare lets you cross water once each errand between buildings of the same shift in different wards.
+In [the Chapel of Small Portions](gospel.md), the school ice supplies a sprat on every voyage and the hot brick stands in for a hot oven when sealing a boat. The square from the City Boy’s birthday and the red reef knot help answer questions in the Priest’s Pocket. Bring Pin ashore to gain one extra pin per sheet. Ib gives a short pull even without Focus. Rescuing Hare lets you cross water once each errand between buildings of the same shift in different wards.
 
 The [Hospice of the Lower Bar](pilgrim.md) recognizes your new congregation as a fifth political party. The six pilgrimage routes also count as testimony for saints at the Green, pass, Lantern Sea, Shingle Bay, Houndfell and Last Court.
 

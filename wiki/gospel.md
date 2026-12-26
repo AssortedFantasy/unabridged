@@ -29,6 +29,8 @@ The folding coracle from [Candle Fen](fen.md) can carry two and turn back a page
 
 In the Back Wash at the Division, run A cold supper for school ice and The committee sits for the hot brick. The ice puts a sprat in your boat every trip. The brick can seal a butter boat without a hot oven. In return, Pin, Ib and Hare can help move the city and walk its streets.
 
+Write the last chapter to qualify for a new faith in the Division’s Chapter House. You can use Sweeting’s observance, taboo or miracles in your rule. Sweeting’s tables let you share meals between distant places.
+
 ## Spoilers
 
 ### A reliable first voyage
@@ -38,6 +40,16 @@ Take Teeth from the seine on the Broad Lip. Give them to the block on the Kitche
 Go down the throat. Row in twice, hold fast, row in again. Take Hare, hold fast again, drift to 7. Feel for the key and lift Hare to the fanlight. Bite outward seven times to land.
 
 Pin at 1 rides for free and keeps you clear of the scraping tooth. Take a boot from 4 to Ib at 2 for two more strokes on later trips. A sprat from 4, Heat or a sacrament brings the cat aboard at 3. Letty at 5 will jump on a still or outward current, or with Speech.
+
+### The Priest’s Pocket
+
+Bring Letty ashore and enter the booth on the Kitchen Steps. Each answer is final. You can listen to everybody first by leaving each question open. Silence keeps the seal. Repeating a confession breaks it. To answer all three without giving away a confidence, gather evidence after hearing each question.
+
+- Steam the kitchen window with Heat in the block and Breath in the sausage skin. The hot brick works in place of Heat.
+- On the Lip put Speech in the seine and Teeth in the cloth, or bring the red reef knot from the Division.
+- Eat three different suppers on the Kitchen Steps. Ib can supply one if you rescued him. Instead you can wash a square of ordinary time from the City Boy’s birthday on the Broad Lip.
+
+Once all three have an answer, open a guest bed for a key or brick up the booth for its bolt. Showing all three pieces of evidence also lets you grant absolution and take a little of the tide.
 
 ### The first winter
 

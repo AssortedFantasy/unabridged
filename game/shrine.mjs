@@ -83,7 +83,7 @@ function init() {
     steps:0,prints:[],verse:[],song:[],tithe:0,
     boat:null,rescued:[],line:null,flocks:[],forge:null,dies:[],city:null,casebook:null,auction:null,
     saints:{},bio:'',sources:[],rule:null,draft:null,seats:{},meeting:'',houses:[],round:0,goods:[4,4,4],tally:[0,0,0],policy:'',
-    body:'',answer:false,invested:false,linen:emptyLinen()
+    body:'',answer:false,invested:false,linen:emptyLinen(),course:'bread',tables:[]
   }
 }
 function scene(c) {
