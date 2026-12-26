@@ -1,6 +1,6 @@
 # The Inshore Stars
 
-At **Orr Ferry**, look under the ferry. You can do this after making contact with Lilt or entering the nursery in [The other side of March](void.md), or after bringing tomorrow to the lost cities in [The Knife Tide](tide.md). Answer the knock. The barge is your base for settling newcomers, recovering memories, trading with March and sailing beyond the batteries.
+At **Orr Ferry**, look under the ferry. You can do this after making contact with Lilt or entering the nursery in [The other side of March](void.md), bringing tomorrow to the lost cities in [The Knife Tide](tide.md) or rescuing one person from [Vanishing Street](signal.md). Answer the knock. The barge is your base for settling newcomers, recovering memories, trading with March and sailing beyond the batteries.
 
 ## Rooms, work and trade
 
@@ -31,9 +31,28 @@ The first dispatch or personal delivery to a buyer after 48 quiet hours adds thr
 
 Prices also respond to how you settled affairs in March. Craft plus Haul 4, a fleet mast and a complete [Pear Sea](sail.md) survey each add one transit slot to the starting two. Guile, Speech and active escorts reduce postage. Sky weather, Rain, Wild, Sail and escorts affect transit time.
 
+## The ballast room
+
+Ask about the ballast on the relief barge. Tip a bottle to move **all** its water (O) in the direction of gravity. Vapour (V) goes the other way. Drops slide until they hit an edge, a wall (#) or one another. Two drops trying to meet in an empty square both stop. A drop entering H is home. A drain (!) removes one from play. Stop on a star to gather a memory, on F to boil or on C to cool. A drop on a switch (+) at the start of a tilt opens the gate for that whole tilt.
+
+Pour once enough drops reach home. Each new voice puts one penny in the common purse. For a bottled rain and a stronger crew member, also get all the stars without losing a drop to a drain. You can retry bottles, undo, try whole sequences or ask the pilot for one more step on a full route. Two voices unlock the river and middle shelf and give a Spirit level for Sleet Four. Four voices unlock the bottom shelf.
+
+If you’ve rescued a voice in [Vanishing Street](signal.md), the wireless lets you move either water or vapour independently. Stationary drops still block the others. In saved records lowercase letters move water only, and 1 through 4 tilt north, east, south and west with vapour alone. The sequence box uses ordinary gravity.
+
+## The river between cups
+
+Pick two or three voices and launch. Each voyage has three reaches with two possible channels each. You can leave a voyage in progress from the bank. Losing the boat or abandoning the voyage keeps your previous routes and friendships.
+
+Each crew member rolls one die per round. Row to cover the distance, or answer all the knocks in order. Finish **either** before spending the last die to escape the blow. Even finishing on the last die works. If neither is done by the fourth blow the river carries you back. Use the previews to check special rules.
+
+- A matching knock also adds two shield. The mist current answers any knock. Six different friends earn a Speaking knocker. Answer all three reaches in one voyage to earn an hour pearl once per route.
+- Turn all remaining dice over once per round. A 1 becomes 6, a 2 becomes 5 and so on. Your shield usually lasts one round. Mend repairs hull, which lasts the whole voyage.
+- A house for Ven and an escort from Oar each add two hull. A rescue at Sleet Four lets you answer one knock per voyage without a die.
+- Bring the Green Linnet home to assign three permanent berths. Visit each trade at its new address for supplies once a day. A personal right in that ward doubles the gift.
+
 ## Beyond the ferry
 
-Unlock the convoy to Oar by **any one** of three routes. Settle two household disputes, hear all three witnesses after the fever or supply two different buyers and ask the broker about the fifth address.
+Unlock the convoy to Oar by **any one** of four routes. Settle two household disputes, hear all three witnesses after the fever, bring back the Green Linnet or supply two different buyers and ask the broker about the fifth address.
 
 At Oar, rehearse on the oilskin for free. Write orders for each launch, then advance one bell. All boats move before the guns fire. Orders reset to Row every bell. Each launch needs a clear path to 0. Collect shore parties by landing and bring their boat safely home. Your [calling](path.md) gives a special intervention once per exercise. You can restart or put the exercise aside. **Sending the real launches makes the result final.**
 
@@ -42,6 +61,21 @@ If a launch sinks, its passengers cling to the wreck. Check the oilskin for thei
 After agreeing terms, go beyond the batteries and sign the deep watch. Home time and outer years are separate. Each first crossing to a new sun advances Bem’s age. Repeated crossings between lit stations take one home hour without advancing her clock. Each watch takes four hours at home and six outer years. You can stand several watches together until the next visit at the Forge. A letter gets an answer after six outer years, even if it’s from the archive.
 
 ## Spoilers
+
+### Twelve seas
+
+Use **Try a sequence** with these directions. Each route recovers the memory.
+
+| Upper shelf | Middle shelf | Bilge |
+| --- | --- | --- |
+| Dab · NES | Tuesday · EENWSE | Anvil · NESWNWNWSENWS |
+| Scald · ESWNW | Nine · WSSWS | Lace · EENWSEWNSWEN |
+| Linnet · WSESNW | Fey · SENWSWSE | Seventh · SENSWSNESWNWSES |
+| Calf · SSEWSEN | Admiral · NEWSESE | Last Light · SWSENWEEWWESWNEN |
+
+Restore Linnet, Admiral and Last Light. Crew them together and use Translate repeatedly to make friends despite bad dice. Admiral starts one knock ahead. Last Light answers two with an exact match. For raw speed use Scald, Calf and Seventh and Surge with all three.
+
+At the Green Linnet, the singers supply two bottled rain, two cloth or three salt in Rain Street, Spoke Orchard or Charcoal Terrace respectively. The ferrymen give three fish, two rope or one iron. The carpenters give three wood, four bread or one pressure glass.
 
 ### Settlement and the fever
 

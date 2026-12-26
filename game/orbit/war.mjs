@@ -236,7 +236,7 @@ export default {
   },
   actions(c,add){
     const f=c.f
-    if(c.at==='orbitBarge'&&f.landed)add('oar','Join the convoy to Oar',{hours:f.treaty?2:6,hint:'Reach the outer batteries and the uncharted sky.',disabled:!f.manifest&&friends(f)<2&&!c.done('orbit:witness')?'Supply two March buyers and read the dead letter, settle two disputes or hear all three fever witnesses':''},()=>{
+    if(c.at==='orbitBarge'&&f.landed)add('oar','Join the convoy to Oar',{hours:f.treaty?2:6,hint:'Reach the outer batteries and the uncharted sky.',disabled:!f.manifest&&friends(f)<2&&!c.done('orbit:witness')&&!c.done('orbit:river2')?'Supply two buyers and read the dead letter, settle two disputes, hear all three fever witnesses or bring the Green Linnet home':''},()=>{
       c.move('orbitOar')
       c.log(f.ran?'The crews have taken to using the old gun platforms for washing lines.':'Six ships leave in single file. They go up like sparks, one at a time disappearing into a strip of low cloud. When you come through it the bay of Oar is already under fire.')
     })

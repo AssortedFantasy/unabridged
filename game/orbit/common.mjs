@@ -9,7 +9,7 @@ export const leave=(c,add,to,label,line,id='out')=>opt(c,add,id,label,()=>{
 },{group:'Back'})
 export const March=c=>c.state.flags.void||{}
 export const Knife=c=>c.state.flags.tide||{}
-export const visited=c=>c.done('void:contact')||c.done('void:cradle')||c.done('tide:tomorrow')
+export const visited=c=>c.done('void:contact')||c.done('void:cradle')||c.done('tide:tomorrow')||c.done('signal:life')
 export const count=f=>f.houses.filter(Boolean).length
 export const friends=f=>f.citizens.filter(Boolean).length
 export const villages=[

@@ -1,4 +1,5 @@
-// After void:contact, void:cradle or tide:tomorrow, at quay.
+// After void:contact, void:cradle, signal:life or tide:tomorrow, at quay.
+// orbit:mouths gives orbitSpirit for Sleet Four. :river2 opens Oar.
 // orbit:landing, orbit:houses and orbit:charter. Exports orbitRain.
 import {accounts,siteNames} from './orbit/common.mjs'
 import neighbours from './orbit/neighbours.mjs'
@@ -10,12 +11,14 @@ import riders from './orbit/riders.mjs'
 import forge from './orbit/forge.mjs'
 import lo from './orbit/lo.mjs'
 import civic from './orbit/civic.mjs'
-const campaigns=[neighbours,fever,exchange,war,outer,riders,forge,lo,civic]
+import hold from './orbit/hold.mjs'
+import river from './orbit/river.mjs'
+const campaigns=[neighbours,fever,exchange,war,outer,riders,forge,lo,civic,hold,river]
 const places={},items={}
 for(const p of campaigns){Object.assign(places,p.places);Object.assign(items,p.items)}
 export default {
   id:'orbit',title:'The Inshore Stars',places,items,needs:['void','tide','path'],
-  guide:{at:'quay',text:'After meeting the ocean of Lilt, finding the dark nursery or saving the lost day, look under the ferry for the first arrivals from March.'},
+  guide:{at:'quay',text:'After hearing Lilt, finding the dark nursery, saving the lost day or rescuing a voice at Sleet Four, look under the ferry for arrivals from March.'},
   init:()=>Object.assign({},...campaigns.map(p=>p.init?.())),
   bonuses(c){
     if(!c.f.lo&&!(c.f.fare>=0))return
@@ -37,9 +40,9 @@ export default {
       f.outer?'Take a rider from Wrack and light the Forge to reach Lo.':
       f.treaty?'Pass beyond the batteries at Oar.':
       f.ran?'Return to Oar to hear the testimony and set terms.':
-      f.manifest||f.citizens.filter(Boolean).length>=2||c.done('orbit:witness')?'The convoy to Oar is sailing from the barge.':
+      f.manifest||f.citizens.filter(Boolean).length>=2||c.done('orbit:witness')||c.done('orbit:river2')?'The convoy to Oar is sailing from the barge.':
       'Trade at the Cloth Market or house a family and visit the fever beds above the inn.'
-    return ['Relief barge at Orr Ferry.',accounts(f),tracking(c),tasks&&tasks+'.',lead].filter(Boolean).join(' ')
+    return ['Relief barge at Orr Ferry.',accounts(f),tracking(c),tasks&&tasks+'.',lead,f.brine.freed.length&&!f.brine.settled?'Ballast room · '+f.brine.freed.length+'/12 voices · '+f.brine.routes.length+'/3 river passages.':''].filter(Boolean).join(' ')
   },
   tests:campaigns.flatMap(p=>p.tests||[])
 }
